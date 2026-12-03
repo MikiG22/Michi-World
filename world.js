@@ -25,7 +25,7 @@ export const levels=[
 ["Santuario de los eclipses","#7d85b6","#dbc4e8","#9293c2","🌙","Encendé los altares en orden con E.","altar",3],
 ["Castillo del Rey Sombra","#a88bc3","#efd0e6","#a58bb6","🌸","Derrotá al Rey Sombra y devolvé la luz al reino.","boss",1]];
 export function build(n){
-let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0;
+let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0;
 const ground=(w,y=G,y2=y)=>{let a=x;o.surfaces.push({x:a,w,y,y2,ground:true});x+=w;return a};
 const pf=(x,y,w,dx=0,dy=0,form)=>o.surfaces.push({x,y,w,dx,dy,form});
 const wall=(x,y,w,h)=>{let b={x,y,w,h,solid:true};o.walls.push(b);o.surfaces.push(b)};
@@ -93,6 +93,50 @@ function crossing(variant=0){
  x+=n>=8?150:115;let b=ground(145);route.end=o.surfaces.at(-1);o.routes.push(route);
  extra(b+47,G-28,"gem");if(n>=5)extra(b+100,G-28,"heart");
 }
+const villageThemes=[
+ ["Aldea de los pétalos","Floristería","Panadería","Casa de té","Conejo","Pipa","Semillas","¡El aroma de las flores llega hasta el final del jardín!"],
+ ["Villa Campanita","Pastelería","Tienda de cintas","Posada","Pájaro","Pío","Miel","Las campanas sagradas resuenan en las alturas."],
+ ["Aldea de los hongos","Herbolario","Casa de setas","Refugio","Ardilla","Avellana","Bellotas","Mis ramas favoritas tienen pequeños tesoros."],
+ ["Villa Engranaje","Taller","Relojería","Almacén","Búho","Oliva","Herramientas","La paciencia vale más que la velocidad en una prensa."],
+ ["Puerto Nenúfar","Puesto de pesca","Casa flotante","Cafetería","Rana","Lili","Nenúfares","El guardián de la laguna está bajo un hechizo."],
+ ["Aldea de las copas","Casa de aves","Carpintería","Guardería","Zorro","Canela","Frutas","¡Los gatitos necesitan tu ayuda!"],
+ ["Villa de las nubes","Observatorio","Tienda de cometas","Posada celeste","Pájaro","Nube","Cometas","El cielo no tiene suelo: confiá en tus patitas."],
+ ["Pueblo Amatista","Joyería","Taller de gemas","Botica","Conejo","Ópalo","Cristales","Las gemas brillan incluso cuando todo parece oscuro."],
+ ["Aldea del eclipse","Biblioteca","Casa lunar","Tienda de velas","Búho","Selene","Velas","Los tres altares esperan su turno."],
+ ["Villa de la corona","Posada real","Forja","Refugio de luz","Mapache","Mora","Provisiones","El Rey Sombra no siempre fue un monstruo. Liberalo."]
+ ][n-1];
+const species={Conejo:"rabbit",Pájaro:"bird",Ardilla:"squirrel",Búho:"owl",Rana:"frog",Zorro:"fox",Mapache:"raccoon"};
+const xBonus=(x,y,type)=>o.items.push({x,y,type,id:"v10-"+xId++,got:false});
+function animal(x,y,name,text,kind,color){o.npcs.push({x,y,name,text,kind,color})}
+function tree(x,y,h,w,style,climb=false){
+ const tr={x,y,h,w,style,decor:!climb,branches:[]};o.trees.push(tr);
+ if(climb){
+ const b1={x:x-w*.49,y:y-h*.36,w:w*.46},b2={x:x+3,y:y-h*.65,w:w*.45},b3={x:x-w*.29,y:y-h*.83,w:w*.42};
+ tr.branches=[b1,b2,b3];for(let b of tr.branches)o.surfaces.push({...b,treeBranch:true});
+ xBonus(b3.x+b3.w/2,b3.y-26,"moon");xBonus(b2.x+b2.w/2,b2.y-26,"coin");
+ }
+ return tr
+}
+function villageZone(second=false){
+ const theme=villageThemes,base=ground(second?620:840),count=second?2:3;
+ o.decorations.push({type:"welcome",x:base+48,y:G,name:second?"Descanso de viajeros":theme[0]});
+ const kinds=second?["stall","inn"]:["shop","cottage","stall"];
+ for(let i=0;i<count;i++){
+ let hx=base+103+i*224,hy=G-[99,130,88][i],ww=[138,140,126][i];
+ o.houses.push({x:hx,y:hy,w:ww,name:theme[second?2+i:1+i],kind:n,variant:kinds[i]});
+ o.surfaces.push({x:hx-9,y:hy,w:ww+18,houseRoof:true});
+ if(i===1){pf(hx+22,hy-75,92,0,0,["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1]);xBonus(hx+68,hy-103,"coin")}
+ let colors=["#f0cfb5","#c5b7dc","#c9d7b2"];
+ animal(hx+ww+31,G-37,i===0?(second?"Viajero":theme[5]):i===1?(second?"Tilo":"Miel"):"Pompón",
+ i===0?(second?"Descansá un poquito. ¡Te queda aventura por delante!":theme[7]):i===1?(second?"¡Qué lindo verte, Michi!":"Subí al techo: guardamos un regalito allí."):"Hoy tenemos "+theme[6].toLowerCase()+" para todos los vecinos.",
+ i===0?species[theme[4]]:i===1?"cat":["bird","rabbit","squirrel","fox"][n%4],colors[i]);
+ o.decorations.push({type:"lamp",x:hx-21,y:G},{type:"pot",x:hx+ww-8,y:G});
+ if(i<count-1)o.decorations.push({type:"bunting",x:hx+ww-4,x2:hx+224+2,y:G-151});
+ }
+ tree(base+(second?568:791),G,second?146:175,second?114:140,["sakura","pine","oak","willow","fruit","oak","pine","crystal","willow","twisted"][n-1],true);
+ animal(base+(second?548:767),G-37,second?"Bimba":"Chispa",second?"Las ramas de este árbol son plataformas.":"¡Hay un tesoro en la copa del árbol!",second?"squirrel":"bird","#d7b88f");
+ o.flags.push({x:base+19,active:false});
+}
 function house(){
  let a=ground(400),hx=a+105,hy=G-106;
  o.houses.push({x:hx,y:hy,w:150,name:village[0],kind:n});
@@ -111,7 +155,7 @@ function grove(w){
  o.trees.push({x:a+43,y:G,h:126,w:90,decor:true});
  let trunk={x:b-19,y:G-91,w:38,h:91,solid:true,tree:true};o.walls.push(trunk);o.surfaces.push(trunk);
  o.trees.push({x:b,y:G,h:175,w:126,decor:false});
- pf(b-92,G-67,76);pf(b+13,G-144,104);
+ let tr=o.trees.at(-1);tr.style="oak";tr.branches=[{x:b-92,y:G-67,w:76},{x:b+13,y:G-144,w:104}];for(let br of tr.branches)o.surfaces.push({...br,treeBranch:true});
  bonus(b+65,G-172,"star");bonus(a+w-48,G-28,"coin");
 }
 function ridge(w){
@@ -152,19 +196,19 @@ function trail(count){
  }
 }
 
-ground(270);item(52,G-28,"gem");item(115,G-28,"star");item(194,G-28,"coin");sign(140,"↑ Saltar / trepar · X disparar");house();crossing();
+ground(270);item(52,G-28,"gem");item(115,G-28,"star");item(194,G-28,"coin");sign(140,"↑ Saltar / trepar · X disparar");house();villageZone();crossing();
 switch(n){
 case 1:hill();saws();mark();tunnel();arena(["snail"]);pit();branches();break;
 case 2:tower("chime",225);trail(1);hill("chime");arena(["frog"]);mark();trail(2);spring("chime");pit();break;
 case 3:arena(["snail"],true);trail(1);tunnel();arena(["frog"],true);mark();trail(2);branches();arena(["ghost"],true);break;
 case 4:tower("lever",245,true);trail(1);saws(3);tunnel();mark();trail(1);tower("lever",255);bridge();trail(1);spring("lever",245);break;
-case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);boss();break;
+case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);villageZone(true);boss();break;
 case 6:branches("kitten");trail(2);tunnel();arena(["spider","frog"]);mark();trail(2);tower("kitten",260);islands("kitten");trail(1);break;
 case 7:islands("fragment");trail(1);bridge();arena(["bat","crystal"]);trail(1);mark();islands("fragment");trail(1);tower(null,240,true);bridge("fragment");trail(1);break;
 case 8:arena(["crystal"],true);trail(2);tunnel();tower(null,245,true);trail(1);arena(["crystal"],true);mark();trail(2);saws(3);bridge();trail(1);arena(["crystal"],true);break;
 case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);mark();tower("altar",250,true);trail(2);islands();spring("altar",260);trail(2);break;
-case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);boss();break}
-if(n>=7&&n<10)crossing(1);let a=ground(220);item(a+58,G-28,"star");o.length=x;return o}
+case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);villageZone(true);boss();break}
+if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10)villageZone(true);let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
 export function activeSurface(s,t){return !s.crumble||s.fallAt===null||t<s.fallAt}
 export function pos(s,t){let q=(1-Math.cos(t*.73))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
 export function hazardState(h,t){
