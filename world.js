@@ -52,9 +52,9 @@ function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.pu
 function saws(c=2){let a=ground(c*155+145);for(let i=0;i<c;i++)o.saws.push({x:a+92+i*155,y:G-20,amp:8+n*3});item(a+165,G-28,"coin");item(x-40,G-28,"star");sign(a+60,"¡Serruchos! Saltá a tiempo")}
 function pit(g=140){let a=ground(120),b=x;x+=g+35+n*3;let end=ground(145);item(end+70,G-28,"star");o.hazards.push({type:"airSaw",x:b+(end-b)/2,y:G-48,r:14+n*.6,dx:22,dy:20,rate:1.1+n*.12,phase:n});}
 function bridge(obj){ground(150);let b=x;x+=550+n*9;let c=ground(175);pf(b-35,G-23,115,c-b-45);item(c+45,G-28,"star");item(c+118,G-28,obj||"moon");sign(b-75,"Esperá el puente móvil")}
-function branches(obj){let a=ground(590);[76,147,217,282].forEach((h,i)=>pf(a+25+i*140,G-h,112));item(a+215,G-175,"star");item(a+500,G-310,obj||"moon");foe("spider",a+320,false,G-150);item(a+510,G-28,"coin")}
+function branches(obj){let a=ground(590);[76,147,217,282].forEach((h,i)=>pf(a+25+i*140,G-h,112,0,0,"branch"));o.saws.push({x:a+110,y:G-20,amp:16+n*2});o.hazards.push({type:"crusher",x:a+398,y:35,w:57,h:91,phase:n*.43});item(a+215,G-175,"star");item(a+500,G-310,obj||"moon");foe("spider",a+320,false,G-150);item(a+510,G-28,"coin")}
 function islands(obj){ground(120);let a=x;pf(a+35,G-77,115);pf(a+183,G-155,115);pf(a+344,G-84,117);x+=570;let b=ground(180);item(a+240,G-183,"star");item(a+400,G-112,obj||"moon");foe("bat",a+245,false,G-230);item(b+75,G-28,"coin")}
-function arena(types,required=false){let a=ground(260+types.length*235);item(a+30,G-28,"gem");types.forEach((type,i)=>{let b=a+165+i*235;foe(type,b,required,type==="bat"?G-150:G-36);pf(b+65,G-90,95)});item(x-55,G-28,"star");item(x-110,G-28,"coin");if(n>=3)item(a+75,G-28,"heart")}
+function arena(types,required=false){let a=ground(260+types.length*235);o.hazards.push({type:"airSaw",x:a+105,y:G-110,r:13+n*.6,dx:20+n*2,dy:25,phase:n*.6,rate:1.15+n*.07});item(a+30,G-28,"gem");types.forEach((type,i)=>{let b=a+165+i*235;foe(type,b,required,type==="bat"?G-150:G-36);pf(b+65,G-90,95)});item(x-55,G-28,"star");item(x-110,G-28,"coin");if(n>=3)item(a+75,G-28,"heart")}
 function boss(){let a=ground(860);o.flags.push({x:a+25,active:false});item(a+68,G-28,"gem");item(a+120,G-28,"gem");item(a+180,G-28,"heart");item(a+245,G-28,"shield");pf(a+320,G-95,105);pf(a+650,G-125,115);pf(a+465,G-192,95);foe("boss",a+510,true);o.enemies.at(-1).arena=a;item(a+808,G-28,"star")}
 function mark(){o.flags.push({x:x-35,active:false})}
 const bonus=(x,y,type)=>o.items.push({x,y,type,id:"v8-"+newId++,got:false});
@@ -176,7 +176,7 @@ function challenge(kind){
   o.surfaces.push(s1,s2);o.springPads.push({x:s1.x+18,y:s1.y,w:62,power:780});
   o.springPads.push({x:s2.x+18,y:s2.y,w:62,power:690});
   o.hazards.push({type:"airSaw",x:b+295,y:173,r:15+n*.5,dx:20,dy:25,rate:1.1+n*.09,phase:n});
-  if(n>=4){foe("crystal",s2.x+25,false,s2.y-54);let e=o.enemies.at(-1);e.platform=s2;e.x=s2.x+25;e.y=s2.y-e.h;}
+  if(n>=3){foe("crystal",s2.x+25,false,s2.y-54);let e=o.enemies.at(-1);e.platform=s2;e.x=s2.x+25;e.y=s2.y-e.h;}
   x=b+610;let end=ground(180);reward(end+70,G-28,"star");
   o.signs.push({x:a+30,text:"Encadená los trampolines"});
  }else if(kind===1){
@@ -268,7 +268,7 @@ function hazard(w,type){
  if(type==="pendulum"){o.hazards.push({type,x:middle,y:48,r:23,len:252,phase:n*.53});}
  if(type==="rocks"){for(let i=0;i<(n>=8?3:2);i++)o.hazards.push({type,x:a+w*(.28+i*.23),y:35,r:23,phase:i*1.33+n*.4});}
  if(type==="laser"){o.hazards.push({type,x:a+w*.27,y:G-58,w:w*.50,h:12,phase:n*.61});}
- if(type==="wind"){o.hazards.push({type,x:a+w*.20,y:G-215,w:w*.60,h:240,phase:n*.33,dir:n%2?1:-1});}
+ if(type==="wind"){o.hazards.push({type,x:a+w*.20,y:G-215,w:w*.60,h:240,phase:n*.33,dir:n%2?1:-1});o.hazards.push({type:"crusher",x:a+w*.42,y:35,w:54,h:90,phase:n*.67});o.hazards.push({type:"airSaw",x:a+w*.60,y:G-92,r:15+n*.5,dx:24,dy:24,phase:n,rate:1.5});}
  // Raised alternate route: enough height to evade a beam, but not every trap.
  pf(a+w*.12,G-85,80);if(type!=="crusher")pf(a+w*.67,G-125,86);
  bonus(a+w*.16+17,G-113,"star");bonus(a+w*.83,G-28,"gem");
