@@ -196,11 +196,11 @@ function denseMine(){
 }
 function challenge(kind){
  const a=ground(130),b=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1];
- const reward=(x,y,type)=>o.items.push({x,y,type,id:"v13-"+xiiiId++,got:false});
+ const reward=(x,y,type)=>o.items.push({x,y,type,id:"v13-"+({2:0,0:1,1:2}[kind]),got:false});
  if(kind===0){
   // Mandatory linked bounce islands across a real gap.
   o.springPads.push({x:a+58,y:G,w:56,power:740});
-  const s1={x:b+137,y:235,w:100,form},s2={x:b+365,y:135,w:100,form};
+  const springLayouts=[[137,235,365,135],[115,205,345,95],[150,260,380,145],[120,210,365,105],[145,255,355,170],[125,195,370,110],[155,255,390,155],[145,205,375,100],[130,245,385,115],[150,220,390,95]][n-1];const s1={x:b+springLayouts[0],y:springLayouts[1],w:100,form},s2={x:b+springLayouts[2],y:springLayouts[3],w:100,form};
   o.surfaces.push(s1,s2);o.springPads.push({x:s1.x+18,y:s1.y,w:62,power:715});
   o.springPads.push({x:s2.x+18,y:s2.y,w:62,power:650});
   o.hazards.push({type:"airSaw",x:b+295,y:173,r:15+n*.5,dx:20,dy:25,rate:1.1+n*.09,phase:n});
