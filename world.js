@@ -13,6 +13,13 @@ export const skins=Object.fromEntries([
 ["ocean","Guardián del océano","guard","#d7edf0","#6b9eb3","#548cac",7,"Coraza marina","2 escudos iniciales",6],
 ["gold","Guardián real","guard","#f5da9e","#bc9254","#d5ad53",9,"Escudo de la corona","Contraataque +2 daño",6]
 ].map(([id,name,family,fur,mark,color,cost,perk,desc,price])=>[id,{id,name,family,fur,mark,color,cost,perk,desc,price}]));
+for(const s of Object.values(skins)){if(s.cost)s.cost+=2;s.price+=1}
+for(const [id,name,family,second,fur,mark,color,cost,starCost,perk,desc,price] of [
+["celestial","Hechicero celestial","mage","wing","#e9ddfa","#a89ccc","#967bcf",15,12,"Aurora doble","Más magia y vuelo",9],
+["seraph","Ángel protector","wing","guard","#fff4d8","#d8b68a","#d8b45b",17,15,"Alas de oro","Vuelo y barrera extendidos",10],
+["arcane","Tigre arcano","tiger","mage","#f3c28f","#ad754f","#b77dcc",16,13,"Garra astral","Ataque y onda reforzados",9],
+["eclipse","Guardián del eclipse","guard","mage","#75658e","#514564","#bea0e6",20,20,"Corona lunar","Barrera y magia reforzadas",11]
+])skins[id]={id,name,family,second,fur,mark,color,cost,starCost,perk,desc,price};
 export const levels=[
 ["Jardín de los recuerdos","#f3c8df","#fff0d7","#b5d0a7","🌷","Recuperá al menos cuatro estrellas. Todas desbloquean al mago.","star",4],
 ["Colinas campanilleras","#e5c5ed","#fff1e7","#cdb3d2","🌸","Encontrá las tres campanas sagradas.","chime",3],
@@ -25,19 +32,25 @@ export const levels=[
 ["Santuario de los eclipses","#7d85b6","#dbc4e8","#9293c2","🌙","Encendé los altares en orden con E.","altar",3],
 ["Castillo del Rey Sombra","#a88bc3","#efd0e6","#a58bb6","🌸","Derrotá al Rey Sombra y devolvé la luz al reino.","boss",1]];
 export function build(n){
-let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],oneWays:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0,xiId=0;
+let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],oneWays:[],ropes:[],builds:[],springPads:[],mechanisms:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0,xiId=0,xiiiId=0;
 const ground=(w,y=G,y2=y)=>{let a=x;o.surfaces.push({x:a,w,y,y2,ground:true});x+=w;return a};
 const pf=(x,y,w,dx=0,dy=0,form)=>o.surfaces.push({x,y,w,dx,dy,form});
 const wall=(x,y,w,h)=>{let b={x,y,w,h,solid:true};o.walls.push(b);o.surfaces.push(b)};
 const item=(x,y,type)=>{if(type)o.items.push({x,y,type,id:oldId++,order:type==="altar"?order++:0,got:false})};
 const sign=(x,text)=>{if(n<=2)o.signs.push({x,text})};
-const foe=(type,x,required=false,y=G-36)=>{let boss=type==="boss",h=boss?88:type==="crystal"?54:type==="bat"?32:36,hp=boss?(n===5?24:48):Math.ceil((type==="crystal"?3:1)+n*.59)+(required?1:0);o.enemies.push({type,x,y:boss||type==="crystal"||type==="snail"||type==="frog"?G-h:y,w:boss?94:40,h,hp,max:hp,min:x-(boss?105:65+n*7),maxX:x+(boss?180:65+n*7),dir:1,required,hit:0,fire:2,drop:5,baseY:y,attack:0})};
+const foe=(type,x,required=false,y=G-36)=>{let boss=type==="boss",h=boss?88:type==="crystal"?54:type==="bat"?32:36,hp=boss?(n===5?28:56):Math.ceil((type==="crystal"?3:1)+n*.66)+(required?1:0);o.enemies.push({type,x,y:boss||type==="crystal"||type==="snail"||type==="frog"?G-h:y,w:boss?94:40,h,hp,max:hp,min:x-(boss?105:65+n*7),maxX:x+(boss?180:65+n*7),dir:1,required,hit:0,fire:2,drop:5,baseY:y,attack:0})};
+function leverWorks(a,b,y){
+ let index=o.mechanisms.length,platform={x:b+113,y:y+35,w:92,form:"gear",disabled:true,dx:0,dy:0};
+ o.surfaces.push(platform);
+ let gate={x:b+152,y:G-105,w:20,h:105,solid:true,disabled:false,mechanical:true};o.walls.push(gate);o.surfaces.push(gate);
+ a.mechanism=index;o.mechanisms.push({lever:a,platform,gate,active:false});
+}
 function hill(obj){let a=ground(150,G,G-100),b=ground(175,G-100);ground(150,G-100,G);ground(75);pf(b+20,G-170,120);item(b+65,G-198,"star");item(b+110,G-198,obj||"moon");item(b+140,G-128,"coin")}
 function tunnel(){let a=ground(465);wall(a+115,G-215,220,150);pf(a+22,G-75,85);pf(a+22,G-150,85);pf(a+24,G-215,90);item(a+195,G-28,"star");item(a+270,G-28,"coin");item(a+215,G-243,"moon");sign(a+70,"Pasadizo: explorá arriba y abajo")}
-function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower",requires:obj||null});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
-function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring",requires:obj||null});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
+function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower",requires:obj||null});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,y);item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
+function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring",requires:obj||null});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,G-h);item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
 function saws(c=2){let a=ground(c*155+145);for(let i=0;i<c;i++)o.saws.push({x:a+92+i*155,y:G-20,amp:8+n*3});item(a+165,G-28,"coin");item(x-40,G-28,"star");sign(a+60,"¡Serruchos! Saltá a tiempo")}
-function pit(g=140){ground(120);x+=g+12+Math.floor(n/2);let a=ground(145);item(a+70,G-28,"star")}
+function pit(g=140){let a=ground(120),b=x;x+=g+35+n*3;let end=ground(145);item(end+70,G-28,"star");o.hazards.push({type:"airSaw",x:b+(end-b)/2,y:G-48,r:14+n*.6,dx:22,dy:20,rate:1.1+n*.12,phase:n});}
 function bridge(obj){ground(150);let b=x;x+=550+n*9;let c=ground(175);pf(b-35,G-23,115,c-b-45);item(c+45,G-28,"star");item(c+118,G-28,obj||"moon");sign(b-75,"Esperá el puente móvil")}
 function branches(obj){let a=ground(590);[76,147,217,282].forEach((h,i)=>pf(a+25+i*140,G-h,112));item(a+215,G-175,"star");item(a+500,G-310,obj||"moon");foe("spider",a+320,false,G-150);item(a+510,G-28,"coin")}
 function islands(obj){ground(120);let a=x;pf(a+35,G-77,115);pf(a+183,G-155,115);pf(a+344,G-84,117);x+=570;let b=ground(180);item(a+240,G-183,"star");item(a+400,G-112,obj||"moon");foe("bat",a+245,false,G-230);item(b+75,G-28,"coin")}
@@ -153,6 +166,35 @@ const lore=[
  ["Villa de la Corona fue la última aldea que el rey visitó antes del eclipse.","Lo vi llorar frente a la Gran Estrella. Tenía miedo de perder su hogar y a su familia.","La sombra le prometió un reino eterno y terminó encerrándolo dentro de su corona.","Todos los recuerdos que recuperaste son la luz que faltaba en este castillo.","El Rey Sombra es poderoso, pero su hechizo se sostiene en el miedo.","Las aldeas están esperando que el amanecer vuelva a cruzar sus ventanas.","No estás peleando solo. Cada vecino que conociste está contigo.","Rompé el hechizo de la corona, Michi. Que el rey vuelva a ver el cielo."]
  ][n-1];
 function xiBonus(x,y,type){o.items.push({x,y,type,id:"v11-"+xiId++,got:false})}
+function challenge(kind){
+ const a=ground(130),b=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1];
+ const reward=(x,y,type)=>o.items.push({x,y,type,id:"v13-"+xiiiId++,got:false});
+ if(kind===0){
+  // Mandatory linked bounce islands across a real gap.
+  o.springPads.push({x:a+58,y:G,w:56,power:820});
+  const s1={x:b+137,y:235,w:100,form},s2={x:b+365,y:135,w:100,form};
+  o.surfaces.push(s1,s2);o.springPads.push({x:s1.x+18,y:s1.y,w:62,power:780});
+  o.springPads.push({x:s2.x+18,y:s2.y,w:62,power:690});
+  o.hazards.push({type:"airSaw",x:b+295,y:173,r:15+n*.5,dx:20,dy:25,rate:1.1+n*.09,phase:n});
+  if(n>=4){foe("crystal",s2.x+25,false,s2.y-54);let e=o.enemies.at(-1);e.platform=s2;e.x=s2.x+25;e.y=s2.y-e.h;}
+  x=b+610;let end=ground(180);reward(end+70,G-28,"star");
+  o.signs.push({x:a+30,text:"Encadená los trampolines"});
+ }else if(kind===1){
+  // Suspended trolley: E grabs/releases, arrow keys guide the pulley.
+  const span=460+n*10,rope={x:b-45,y:75,len:155,travel:span+90,phase:n*.2};
+  o.ropes.push(rope);x=b+span;let end=ground(175);
+  o.hazards.push({type:"pendulum",x:b+span*.54,y:30,len:155,r:15+n*.45,rate:1.25+n*.06,phase:n*.4});
+  pf(b+span*.45,310,78,0,0,form);reward(end+65,G-28,"moon");
+  o.signs.push({x:a+25,text:"Saltá al agarre · E para colgarte"});
+ }else{
+  // Collect blocks at the bank; use E on each glowing socket to build the bridge.
+  let count=n<4?2:n<7?3:4,span=160+count*83,site={x:b-40,y:G-28,count,stock:0,placed:0,slots:[]};
+  for(let i=0;i<count;i++){let s={x:b+65+i*83,y:G-35-(i%2)*30,w:76,form:"gear",disabled:true,built:true};site.slots.push(s);o.surfaces.push(s)}
+  o.builds.push(site);x=b+span;let end=ground(170);reward(end+62,G-28,"star");
+  o.signs.push({x:a+15,text:"E: recoger bloque · E: construir"});
+ }
+ if(kind!==2){let z=x;ground(210+n*8);o.hazards.push({type:"crusher",x:z+90,y:35,w:58,h:100,phase:n*.53});}
+}
 function expedition(){
  // New terrain rather than merely stretching old sections. No extra mandatory mission targets.
  let count=n-1;
@@ -244,7 +286,7 @@ function trail(count){
  }
 }
 
-ground(270);item(52,G-28,"gem");item(115,G-28,"star");item(194,G-28,"coin");sign(140,"↑ Saltar / trepar · X disparar");house();villageZone();crossing();
+ground(270);item(52,G-28,"gem");item(115,G-28,"star");item(194,G-28,"coin");sign(140,"↑ Saltar / trepar · X disparar");house();villageZone();crossing();challenge(2);challenge(0);challenge(1);
 switch(n){
 case 1:hill();saws();mark();tunnel();arena(["snail"]);pit();branches();break;
 case 2:tower("chime",225);trail(1);hill("chime");arena(["frog"]);mark();trail(2);spring("chime");pit();break;
@@ -256,8 +298,8 @@ case 7:islands("fragment");trail(1);bridge();arena(["bat","crystal"]);trail(1);m
 case 8:arena(["crystal"],true);trail(2);tunnel();tower(null,245,true);trail(1);arena(["crystal"],true);mark();trail(2);saws(3);bridge();trail(1);arena(["crystal"],true);break;
 case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);mark();tower("altar",250,true);trail(2);islands();spring("altar",260);trail(2);break;
 case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);expedition();villageZone(true);boss();break}
-if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let i=0;i<o.npcs.length;i++){let a=o.npcs[i];a.text=lore[i%lore.length];a.homeX=a.x;a.activity=["garden","sweep","read","carry","water","wander","repair","rest"][i%8];a.phase=i*.91+n*.6;a.range=a.activity==="wander"?25:a.activity==="carry"?14:0}for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
-export function activeSurface(s,t){return !s.crumble||s.fallAt===null||t<s.fallAt}
+if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;const limit=n<=3?1:n<=6?2:3;let candidates=o.flags.filter(f=>o.surfaces.some(s=>s.ground&&s.y===G&&s.y2===G&&f.x>=s.x+15&&f.x<=s.x+s.w-15));let chosen=[];for(let i=1;i<=limit;i++){let target=o.length*i/(limit+1),options=candidates.filter(f=>!chosen.includes(f));if(options.length)chosen.push(options.sort((a,b)=>Math.abs(a.x-target)-Math.abs(b.x-target))[0]);}o.flags=chosen.sort((a,b)=>a.x-b.x);for(let i=0;i<o.npcs.length;i++){let a=o.npcs[i];a.text=lore[i%lore.length];a.homeX=a.x;a.activity=["garden","sweep","read","carry","water","wander","repair","rest"][i%8];a.phase=i*.91+n*.6;a.range=a.activity==="wander"?25:a.activity==="carry"?14:0}for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
+export function activeSurface(s,t){return !s.disabled&&(!s.crumble||s.fallAt===null||t<s.fallAt)}
 export function pos(s,t){let q=(1-Math.cos(t*.80))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
 export function hazardState(h,t){
  let phase=t+(h.phase||0);
