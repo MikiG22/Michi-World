@@ -171,10 +171,10 @@ function challenge(kind){
  const reward=(x,y,type)=>o.items.push({x,y,type,id:"v13-"+xiiiId++,got:false});
  if(kind===0){
   // Mandatory linked bounce islands across a real gap.
-  o.springPads.push({x:a+58,y:G,w:56,power:820});
+  o.springPads.push({x:a+58,y:G,w:56,power:740});
   const s1={x:b+137,y:235,w:100,form},s2={x:b+365,y:135,w:100,form};
-  o.surfaces.push(s1,s2);o.springPads.push({x:s1.x+18,y:s1.y,w:62,power:780});
-  o.springPads.push({x:s2.x+18,y:s2.y,w:62,power:690});
+  o.surfaces.push(s1,s2);o.springPads.push({x:s1.x+18,y:s1.y,w:62,power:715});
+  o.springPads.push({x:s2.x+18,y:s2.y,w:62,power:650});
   o.hazards.push({type:"airSaw",x:b+295,y:173,r:15+n*.5,dx:20,dy:25,rate:1.1+n*.09,phase:n});
   if(n>=3){foe("crystal",s2.x+25,false,s2.y-54);let e=o.enemies.at(-1);e.platform=s2;e.x=s2.x+25;e.y=s2.y-e.h;}
   x=b+610;let end=ground(180);reward(end+70,G-28,"star");
@@ -183,12 +183,12 @@ function challenge(kind){
   // Suspended trolley: E grabs/releases, arrow keys guide the pulley.
   const span=460+n*10,rope={x:b-45,y:75,len:155,travel:span+90,phase:n*.2};
   o.ropes.push(rope);x=b+span;let end=ground(175);
-  o.hazards.push({type:"pendulum",x:b+span*.54,y:30,len:155,r:15+n*.45,rate:1.25+n*.06,phase:n*.4});
+  o.hazards.push({type:"pendulum",x:b+span*.54,y:30,len:225,r:15+n*.45,rate:1.25+n*.06,phase:n*.4});
   pf(b+span*.45,310,78,0,0,form);reward(end+65,G-28,"moon");
   o.signs.push({x:a+25,text:"Saltá al agarre · E para colgarte"});
  }else{
   // Collect blocks at the bank; use E on each glowing socket to build the bridge.
-  let count=n<4?2:n<7?3:4,span=160+count*83,site={x:b-40,y:G-28,count,stock:0,placed:0,slots:[]};
+  let count=n<4?2:n<7?3:4,span=125+count*83,site={x:b-40,y:G-28,count,stock:0,placed:0,slots:[]};
   for(let i=0;i<count;i++){let s={x:b+65+i*83,y:G-35-(i%2)*30,w:76,form:"gear",disabled:true,built:true};site.slots.push(s);o.surfaces.push(s)}
   o.builds.push(site);x=b+span;let end=ground(170);reward(end+62,G-28,"star");
   o.signs.push({x:a+15,text:"E: recoger bloque · E: construir"});
