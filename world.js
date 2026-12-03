@@ -74,7 +74,7 @@ const village=[
 const extra=(x,y,type)=>o.items.push({x,y,type,id:"v9-"+ixId++,got:false});
 function crossing(variant=0){
  const layout=[
- [[82,280,125],[84,210,118],[100,268,132]],
+ [[108,278,90],[137,202,82],[127,265,91],[120,185,85]],
  [[105,265,103],[116,174,86],[115,232,93],[104,295,100]],
  [[118,258,92],[129,145,75],[135,200,82],[130,112,82],[115,258,90]],
  [[134,265,86],[123,165,75],[135,72,75],[145,190,80],[128,282,78]],
@@ -95,14 +95,14 @@ function crossing(variant=0){
   x+=gap;let left=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1];
   let moving=(k===1&&n<7)||(n>=7&&(k===2||k===5));
   let brittle=n>=4&&k===3||n>=8&&k===4;
-  let surface={x:left,y,w:width,form,route:true,dx:moving?(n>=6?42:26):0,dy:moving?(n>=6?39:27):0};
+  let surface={x:left,y,w:width,form,route:true,dx:moving?(n===1?42:n>=6?42:26):0,dy:moving?(n===1?-28:n>=6?39:27):0};
   if(brittle)Object.assign(surface,{crumble:true,delay:n>=8?.70:1.05,fallAt:null});
   o.surfaces.push(surface);route.steps.push(surface);x+=width;
   // Stable rewards only, never on the moving or falling platform.
   if(k===0)extra(left+width/2,y-28,"moon");
   if(k===layout.length-1)extra(left+width/2,y-28,"star");
-  if(n>=3&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:Math.max(-35,y-185),r:n>=8?23:17,len:165,phase:n*.7+variant,rate:1.35+n*.08});}
-  if(k===0){o.hazards.push({type:"airSaw",x:left+width+Math.max(30,Math.round(layout[1][0]*.5)),y:y-20,r:12+n*.7,dx:12+n*2,dy:18+n,phase:k+n*.7,rate:1.0+n*.10});}
+  if(n===1&&k===2){o.hazards.push({type:"pendulum",x:left+width+55,y:55,r:20,len:132,phase:1.2,rate:1.8});}if(n>=3&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:Math.max(-35,y-185),r:n>=8?23:17,len:165,phase:n*.7+variant,rate:1.35+n*.08});}
+  if(k===0){o.hazards.push({type:"airSaw",x:left+width+Math.max(30,Math.round(layout[1][0]*.5)),y:y-20,r:n===1?23:12+n*.7,dx:n===1?47:12+n*2,dy:n===1?64:18+n,phase:k+n*.7,rate:n===1?1.8:1.0+n*.10});}
   if(n>=6&&k===3){let altY=Math.min(310,y+135);let alt={x:left-30,y:altY,w:width+38,form,routeAlternate:true,dx:n>=8?24:0,dy:0};o.surfaces.push(alt);route.alternates??=[];route.alternates.push(alt);o.hazards.push({type:"pendulum",x:left+width/2,y:y-10,r:18+n*.3,len:94,phase:n*.8+variant,rate:1.25+n*.1});}
   if(n>=8&&k===4){o.hazards.push({type:"laser",x:left+width+10,y:Math.max(140,y-52),w:Math.max(60,layout[k+1][0]-25),h:10,phase:n*.42+variant});}
   k++;
@@ -181,7 +181,7 @@ function secretDoor(){
  let gateX=x+170;
  let bank=ground(390);
  // Full-height door cannot be bypassed by flight. Key can only be acquired inside the concealed chamber.
- let door={x:gateX,y:G-152,w:30,h:152,solid:true,door:true,disabled:false,key:"key-"+n};o.doors.push(door);o.walls.push(door);o.surfaces.push(door);
+ let door={x:gateX,y:-160,w:56,h:G+160,solid:true,door:true,disabled:false,key:"key-"+n};o.doors.push(door);o.walls.push(door);o.surfaces.push(door);
  let secret={...entrance,id:"secret-"+n,key:door.key,door,found:false,returnX:kind==="pit"?a+500:entrance.x,returnY:G-38};
  o.secrets.push(secret);
  // A second ordinary tube is a decoy; it gives no reward or passage.
@@ -216,13 +216,13 @@ function challenge(kind){
   o.signs.push({x:a+25,text:"Saltá al agarre · E para colgarte"});
  }else{
   // Collect blocks at the bank; use E on each glowing socket to build the bridge.
-  let word=["LUZ","LUNA","BOSQUE","VALOR","CORONA","BRILLANTE","ESTRELLA","CRISTAL","ESPERANZA","RECUERDO"][n-1],count=word.length,span=70+count*76;
+  let word=["LUZ","LUNA","BOSQUE","VALOR","CORONA","BRILLANTE","ESTRELLA","CRISTAL","ESPERANZA","RECUERDO"][n-1],count=word.length,span=count*64;
   // Small collection yard before the gap; each letter is a physical object.
   let yard=ground(120+count*43),gap=x;
   let letters=[...word].map((letter,i)=>({letter,i}));for(let i=letters.length-1;i>0;i--){let j=(n*13+i*17+i*i)% (i+1);[letters[i],letters[j]]=[letters[j],letters[i]]}
   if(letters.map(z=>z.letter).join("")===word)letters.reverse();
-  let site={x:yard+35,y:G-28,count,word,placed:0,slots:[],letters:letters.map((z,i)=>({letter:z.letter,x:yard+38+i*43,y:G-22,held:false,used:false})),stock:0};
-  for(let i=0;i<count;i++){let s={x:gap+38+i*76,y:G-28-(i%2)*18,w:72,form:"gear",disabled:true,built:true,letter:word[i]};site.slots.push(s);o.surfaces.push(s)}
+  let site={x:yard+35,y:G-28,count,word,placed:0,slots:[],gap,letters:letters.map((z,i)=>({letter:z.letter,x:yard+38+i*43,y:G-22,held:false,used:false})),stock:0};
+  for(let i=0;i<count;i++){let s={x:gap+i*64,y:G,w:64,form:"gear",disabled:true,built:true,letter:word[i],socketIndex:i};site.slots.push(s);o.surfaces.push(s)}
   o.builds.push(site);x=gap+span;let end=ground(170);reward(end+62,G-28,"star");
   o.signs.push({x:yard+35,text:"Armá: "+word+" · E: agarrar / colocar · R: soltar"});
  }
