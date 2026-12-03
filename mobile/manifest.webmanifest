@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Michi World",
+  "short_name": "Michi World",
+  "description": "La memoria de las sombras · aventura de plataformas",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#eadcf3",
+  "theme_color": "#eadcf3",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
