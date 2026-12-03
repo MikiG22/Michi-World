@@ -33,7 +33,7 @@ export const levels=[
 ["Santuario de los eclipses","#7d85b6","#dbc4e8","#9293c2","🌙","Encendé los altares en orden con E.","altar",3],
 ["Castillo del Rey Sombra","#a88bc3","#efd0e6","#a58bb6","🌸","Derrotá al Rey Sombra y devolvé la luz al reino.","boss",1]];
 export function build(n){
-let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],oneWays:[],ropes:[],builds:[],springPads:[],mechanisms:[],secrets:[],pipes:[],doors:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0,xiId=0,xiiiId=0,xivId=0;
+let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],oneWays:[],ropes:[],builds:[],springPads:[],mechanisms:[],secrets:[],pipes:[],doors:[],mazes:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0,xiId=0,xiiiId=0,xivId=0;
 const ground=(w,y=G,y2=y)=>{let a=x;o.surfaces.push({x:a,w,y,y2,ground:true});x+=w;return a};
 const pf=(x,y,w,dx=0,dy=0,form)=>o.surfaces.push({x,y,w,dx,dy,form});
 const wall=(x,y,w,h)=>{let b={x,y,w,h,solid:true};o.walls.push(b);o.surfaces.push(b)};
@@ -47,7 +47,13 @@ function leverWorks(a,b,y){
  a.mechanism=index;o.mechanisms.push({lever:a,platform,gate,active:false});
 }
 function hill(obj){let a=ground(150,G,G-100),b=ground(175,G-100);ground(150,G-100,G);ground(75);pf(b+20,G-170,120);item(b+65,G-198,"star");item(b+110,G-198,obj||"moon");item(b+140,G-128,"coin")}
-function tunnel(){let a=ground(465);wall(a+115,G-215,220,150);pf(a+22,G-75,85);pf(a+22,G-150,85);pf(a+24,G-215,90);item(a+195,G-28,"star");item(a+270,G-28,"coin");item(a+215,G-243,"moon");sign(a+70,"Pasadizo: explorá arriba y abajo")}
+function tunnel(){
+ let a=ground(780),left=a+70,right=a+710,m={x:left,w:right-left,y:85,blocks:[]};
+ function rock(x,y,w,h){let b={x,y,w,h,solid:true,mazeRock:true};o.walls.push(b);o.surfaces.push(b);m.blocks.push(b)}
+ rock(left,-160,right-left,270);
+ rock(left+100,110,70,135);rock(left+230,G-58,62,58);rock(left+355,110,72,128);rock(left+490,G-67,64,67);
+ o.mazes.push(m);item(left+195,G-28,"star");item(left+315,G-28,"coin");item(left+520,G-95,"moon");sign(a+35,"Pasadizo de raíces|Buscá la salida entre los obstáculos")
+}
 function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower",requires:obj||null});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,y);item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
 function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring",requires:obj||null});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,G-h);item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
 function saws(c=2){let a=ground(c*155+145);for(let i=0;i<c;i++)o.hazards.push({type:"airSaw",x:a+92+i*155,y:G-105,r:23+n*.5,dx:8,dy:82,rate:1.8+n*.08,phase:i*Math.PI/(1.8+n*.08),rail:true});item(a+165,G-28,"coin");item(x-40,G-28,"star");sign(a+60,"¡Serruchos! Saltá a tiempo")}
@@ -55,7 +61,7 @@ function pit(g=140){let a=ground(120),b=x;x+=g+35+n*3;let end=ground(145);item(e
 function bridge(obj){ground(150);let b=x;x+=550+n*9;let c=ground(175);pf(b-35,G-23,115,c-b-45);item(c+45,G-28,"star");item(c+118,G-28,obj||"moon");sign(b-75,"Esperá el puente móvil")}
 function branches(obj){let a=ground(590);[76,147,217,282].forEach((h,i)=>pf(a+25+i*140,G-h,112,0,0,"branch"));o.hazards.push({type:"thorns",x:a+110,y:G-27,w:49,h:27});o.hazards.push({type:"crusher",x:a+398,y:35,w:57,h:91,phase:n*.43});item(a+215,G-175,"star");item(a+500,G-310,obj||"moon");foe("spider",a+320,false,G-150);item(a+510,G-28,"coin")}
 function islands(obj){ground(120);let a=x;pf(a+35,G-77,115);pf(a+183,G-155,115);pf(a+344,G-84,117);x+=570;let b=ground(180);item(a+240,G-183,"star");item(a+400,G-112,obj||"moon");foe("bat",a+245,false,G-230);item(b+75,G-28,"coin")}
-function arena(types,required=false){let a=ground(260+types.length*235);o.hazards.push({type:"airSaw",x:a+105,y:G-110,r:13+n*.6,dx:20+n*2,dy:25,phase:n*.6,rate:1.15+n*.07});item(a+30,G-28,"gem");types.forEach((type,i)=>{let b=a+165+i*235;foe(type,b,required,type==="bat"?G-150:G-36);pf(b+65,G-90,95)});item(x-55,G-28,"star");item(x-110,G-28,"coin");if(n>=3)item(a+75,G-28,"heart")}
+function arena(types,required=false){let a=ground(260+types.length*235);o.hazards.push({type:"airSaw",x:a+105,y:G-105,r:22+n*.6,dx:12,dy:80,phase:n*.6,rate:1.55+n*.07,rail:true});item(a+30,G-28,"gem");types.forEach((type,i)=>{let b=a+165+i*235;foe(type,b,required,type==="bat"?G-150:G-36);pf(b+65,G-90,95)});item(x-55,G-28,"star");item(x-110,G-28,"coin");if(n>=3)item(a+75,G-28,"heart")}
 function boss(){let a=ground(860);o.flags.push({x:a+25,active:false});item(a+68,G-28,"gem");item(a+120,G-28,"gem");item(a+180,G-28,"heart");item(a+245,G-28,"shield");pf(a+320,G-95,105);pf(a+650,G-125,115);pf(a+465,G-192,95);foe("boss",a+510,true);o.enemies.at(-1).arena=a;item(a+808,G-28,"star")}
 function mark(){o.flags.push({x:x-35,active:false})}
 const bonus=(x,y,type)=>o.items.push({x,y,type,id:"v8-"+newId++,got:false});
@@ -203,7 +209,7 @@ function challenge(kind){
   const springLayouts=[[137,235,365,135],[115,205,345,95],[150,260,380,145],[120,210,365,105],[145,255,355,170],[125,195,370,110],[155,255,390,155],[145,205,375,100],[130,245,385,115],[150,220,390,95]][n-1];const s1={x:b+springLayouts[0],y:springLayouts[1],w:100,form},s2={x:b+springLayouts[2],y:springLayouts[3],w:100,form};
   o.surfaces.push(s1,s2);o.springPads.push({x:s1.x+18,y:s1.y,w:62,power:715});
   o.springPads.push({x:s2.x+18,y:s2.y,w:62,power:650});
-  o.hazards.push({type:"airSaw",x:b+295,y:173,r:15+n*.5,dx:20,dy:25,rate:1.1+n*.09,phase:n});
+  o.hazards.push({type:"pendulum",x:s2.x-38,y:35,len:Math.max(95,s2.y+20),r:24+n*.5,rate:1.65+n*.08,phase:n,full:n>=4});
   if(n>=3){foe("crystal",s2.x+25,false,s2.y-54);let e=o.enemies.at(-1);e.platform=s2;e.x=s2.x+25;e.y=s2.y-e.h;}
   x=b+610;let end=ground(180);reward(end+70,G-28,"star");
   o.signs.push({x:a+30,text:n%2?"Encadená los trampolines":"Rebotá y buscá la siguiente isla"});
@@ -343,14 +349,14 @@ case 7:islands("fragment");trail(1);bridge();arena(["bat","crystal"]);trail(1);m
 case 8:arena(["crystal"],true);trail(2);tunnel();tower(null,245,true);trail(1);arena(["crystal"],true);mark();trail(2);saws(3);bridge();trail(1);arena(["crystal"],true);break;
 case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);mark();tower("altar",250,true);trail(2);islands();spring("altar",260);trail(2);break;
 case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);expedition();villageZone(true);boss();break}
-if(n===8){denseMine();denseMine()}if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;
+if(n===8){denseMine();denseMine()}if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let pipe of o.pipes){let b={x:pipe.x-25,y:G-52,w:50,h:52,solid:true,pipe:true};o.walls.push(b);o.surfaces.push(b);pipe.surface=b;}for(let s of o.secrets)if(s.kind==="pipe")s.returnY=G-52-38;
  // Increase foreground vegetation on genuinely flat safe ground, with climbable branches.
  let flat=o.surfaces.filter(s=>s.ground&&s.y===G&&s.y2===G&&s.w>=380);
- for(let i=0;i<flat.length;i++){let s=flat[i];if(i% (n===8?1:2)!==0)continue;let tx=s.x+s.w*.32;if(o.houses.some(h=>Math.abs(h.x+h.w/2-tx)<125)||o.trees.some(t=>Math.abs(t.x-tx)<125)||o.doors.some(d=>Math.abs(d.x-tx)<100))continue;let h=180+(i%3)*35,w=142;let tr={x:tx,y:G,h,w,style:["oak","sakura","willow","fruit","crystal"][i%5],decor:false,foreground:true,branches:[]};for(let k=0;k<3;k++){let br={x:tx+(k%2?6:-70),y:G-h*(.28+k*.27),w:67};tr.branches.push(br);o.surfaces.push({...br,treeBranch:true})}o.trees.push(tr)}
+ for(let i=0;i<flat.length;i++){let s=flat[i];if(i% (n===8?1:2)!==0)continue;let tx=s.x+s.w*.32;if(o.mazes.some(m=>tx>m.x-100&&tx<m.x+m.w+100)||o.houses.some(h=>Math.abs(h.x+h.w/2-tx)<125)||o.trees.some(t=>Math.abs(t.x-tx)<125)||o.doors.some(d=>Math.abs(d.x-tx)<100))continue;let h=180+(i%3)*35,w=142;let tr={x:tx,y:G,h,w,style:["oak","sakura","willow","fruit","crystal"][i%5],decor:false,foreground:true,branches:[]};for(let k=0;k<3;k++){let br={x:tx+(k%2?6:-70),y:G-h*(.28+k*.27),w:67};tr.branches.push(br);o.surfaces.push({...br,treeBranch:true})}o.trees.push(tr)}
  // Signs are decorative only. Prevent nearby tree branches from visually impersonating sign tops.
  for(let s of o.signs)s.decorative=true;
  for(let [i,h] of o.hazards.entries()){
- if(h.type==="crusher"){h.y=-160;h.h=390;h.overhead=true;h.w=Math.max(68,h.w);}
+ if(h.type==="airSaw"&&!h.rail&&o.surfaces.some(s=>s.ground&&s.y===G&&s.y2===G&&h.x>s.x+35&&h.x<s.x+s.w-35)&&h.y<G-75){h.y=G-100;h.dy=82;h.r=Math.max(h.r,21);h.rail=true;}if(h.type==="crusher"){h.y=-160;h.h=390;h.overhead=true;h.w=Math.max(68,h.w);}
  if(h.type==="airSaw"&&!h.rail){let tr=o.trees.find(tr=>Math.abs(tr.x-h.x)<tr.w*.55&&h.y>G-tr.h-20);if(tr){h.type="thornPod";h.r=Math.max(15,h.r||16);h.dx=0;h.dy=27;h.rate=1.6;}}
 if(h.type==="pendulum"&&n>=3&&(i%3===0||n===4&&i%2===0))h.full=true;if(h.type==="wind"){h.force=n===6?490:Math.max(340,270+n*28);h.strong=true}}
  const limit=n<=3?1:n<=6?2:3;let candidates=o.flags.filter(f=>o.surfaces.some(s=>s.ground&&s.y===G&&s.y2===G&&f.x>=s.x+15&&f.x<=s.x+s.w-15));let chosen=[];for(let i=1;i<=limit;i++){let target=o.length*i/(limit+1),options=candidates.filter(f=>!chosen.includes(f));if(options.length)chosen.push(options.sort((a,b)=>Math.abs(a.x-target)-Math.abs(b.x-target))[0]);}o.flags=chosen.sort((a,b)=>a.x-b.x);for(let i=0;i<o.npcs.length;i++){let a=o.npcs[i];a.text=lore[i%lore.length]+(i===2?" "+o.secretHint:"");a.homeX=a.x;a.activity=["garden","sweep","read","carry","water","wander","repair","rest"][i%8];a.phase=i*.91+n*.6;a.range=a.activity==="wander"?25:a.activity==="carry"?14:0}for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
