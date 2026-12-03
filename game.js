@@ -34,7 +34,7 @@ function enterSecret(s){p.secretRoom={secret:s,x:65,y:268,vy:0,ground:true,got:f
 function leaveSecret(){let s=p.secretRoom.secret;p.secretRoom=null;p.x=s.returnX-17;p.y=s.returnY;p.vy=0;p.ground=false;p.surface=null;clear();cam=Math.max(0,Math.min(o.length-W,p.x-W*.34))}
 function dropLetter(){if(!p.letter)return;let {site,letter}=p.letter;letter.held=false;p.letter=null;msg("Letra devuelta a su lugar.")}
 function use(){if(paused||shop||won||panel||cinema||injury||!profile.catName)return;
-if(p.secretRoom){let r=p.secretRoom;if(Math.abs(r.x-760)<70){leaveSecret();return}return}
+if(p.secretRoom){let r=p.secretRoom;if(Math.abs(r.x-760)<70){if(!p.keysFound.includes(r.secret.key)){msg("Todavía falta encontrar la llave de la cámara.");return}leaveSecret();return}return}
 if(o.dialogue){o.dialogue=null;clear();return}
 let secret=o.secrets.find(s=>s.kind!=="pit"&&Math.abs(p.x+17-s.x)<43&&Math.abs(p.y+19-s.y)<48);
 if(secret){enterSecret(secret);return}
@@ -48,7 +48,7 @@ for(let site of o.builds){
  if(p.letter){let slot=site.slots.find(s=>s.disabled);if(p.letter.site===site&&slot&&Math.abs(p.x+17-slot.x)<145&&Math.abs(p.y+38-slot.y)<110){let letter=p.letter.letter;if(letter.letter!==slot.letter){msg("Esa letra no corresponde. R para devolverla.");return}slot.disabled=false;site.placed++;letter.used=true;letter.held=false;p.letter=null;msg(site.word.slice(0,site.placed)+" · "+site.placed+"/"+site.count);return}}
  else {let letter=site.letters.find(l=>!l.used&&!l.held&&Math.abs(p.x+17-l.x)<34&&Math.abs(p.y+19-l.y)<42);if(letter){letter.held=true;p.letter={site,letter};msg("Llevás la letra "+letter.letter+". E para colocar · R para devolver");return}}
 }
-if(o.dialogue){o.dialogue=null;clear();return}let a=o.items.find(a=>!a.got&&["lever","altar"].includes(a.type)&&Math.abs(a.x-p.x-17)<48&&Math.abs(a.y-p.y-19)<45);if(a){collect(a);return}let f=o.flags.find(f=>Math.abs(f.x-p.x-17)<55&&Math.abs(p.y+38-G)<40);if(f){f.active=true;checkpoint=f.x-17;msg("¡Bandera izada! Punto seguro guardado.");return}let npc=nearNPC();if(npc){o.dialogue={npc,age:0,duration:Math.max(4.8,Math.min(10,2+npc.text.length*.055)),face:p.x+17<npc.x?-1:1};clear();msg(npc.name+": "+npc.text);return}msg("Acercate a un personaje, bandera, palanca o altar.")}
+if(o.dialogue){o.dialogue=null;clear();return}let a=o.items.find(a=>!a.got&&["lever","altar"].includes(a.type)&&Math.abs(a.x-p.x-17)<48&&Math.abs(a.y-p.y-19)<45);if(a){collect(a);return}let f=o.flags.find(f=>Math.abs(f.x-p.x-17)<55&&Math.abs(p.y+38-G)<40);if(f){f.active=true;checkpoint=f.x-17;msg("¡Bandera izada! Punto seguro guardado.");return}let npc=nearNPC();if(npc){o.dialogue={npc,age:0,duration:Math.max(4.8,Math.min(10,2+npc.text.length*.055)),face:p.x+17<npc.x?-1:1};clear();msg(npc.name+": "+npc.text);return}msg("E: interactuar · R: devolver la letra que llevás.")}
 function respawn(){dropLetter();p.secretRoom=null;p.rope=null;for(let r of o.ropes)r.offset=0;for(let gate of o.oneWays)if(checkpoint<gate.x-17)gate.passed=false;for(let s of o.surfaces)if(s.crumble)s.fallAt=null;o.dialogue=null;p.x=checkpoint;p.y=G-38;p.vy=0;p.ground=true;p.surface=null;p.ladder=null;p.flight=p.barrier=0;p.air=false;p.immune=1.7;shots=[];bad=[];cam=Math.max(0,Math.min(o.length-W,p.x-W*.34))}
 function hurt(fall=false){if(injury||!fall&&(p.immune>0||p.barrier>0))return false;let shield=!fall&&p.shield>0;if(shield)p.shield--;else p.hp--;injury={age:0,fall,shield};clear();hud();return true}
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -66,14 +66,14 @@ function enemyAI(e,dt){
   let phase=e.type==="boss"?(e.hp/e.max<.34?3:e.hp/e.max<.67?2:1):1;
   let multiplier=e.type==="boss"?1.6+phase*.23:e.type==="bat"?1.28:e.type==="frog"&&e.attack>0?1.6:1;
   if(e.type==="snail"&&n>=6&&near)multiplier=1.45;
-  if(near&&e.type!=="boss")multiplier*=1.45;if(!e.platform)e.x+=e.dir*speed*multiplier*dt;
+  if(near&&e.type!=="boss")multiplier*=1.45;if(!e.platform){let next=e.x+e.dir*speed*multiplier*dt,blocked=o.walls.some(b=>!b.disabled&&next+e.w>b.x&&next<b.x+b.w&&e.y+e.h>b.y&&e.y<b.y+b.h);if(!blocked)e.x=next;}
   if(!e.platform){let min=e.min-(near&&e.type!=="boss"?165:0),max=e.maxX+(near&&e.type!=="boss"?165:0);if(e.x<min||e.x>max){e.x=Math.max(min,Math.min(max,e.x));e.dir*=-1}}
  }
  if(e.type==="frog"){if(near&&e.fire<=0){e.attack=.7;e.fire=Math.max(1.1,3.2-n*.17)}e.y=G-e.h-Math.max(0,Math.sin(t*(3+n*.31)))*(65+n*6+(e.attack>0?22:0))}
- if(e.type==="ghost")e.y=G-e.h-15+Math.sin(t*(2+n*.18))*(12+n*2);
+ if(e.type==="ghost"){let target=near?p.y:G-e.h-15;e.y+=(target-e.y)*Math.min(1,dt*3);e.y+=Math.sin(t*(2+n*.18))*dt*18;}
  if(e.type==="spider")e.y=G-e.h-(1+Math.cos(t*(1+n*.12)))*(64+n*5);
  if(e.type==="bat")e.y+=((near&&Math.sin(t*(1.5+n*.18))>.12?Math.min(G-e.h,p.y):e.baseY)-e.y)*dt*(1.5+n*.22);
- if(near&&!e.platform&&e.type==="spider")e.y+=(p.y-e.y)*Math.min(1,dt*4);let shoot=(y,vx,vy=0)=>bad.push({x:e.x+e.w/2,y,vx,vy,life:3.5,source:e.type});
+ if(near&&!e.platform&&e.type==="spider")e.y+=(p.y-e.y)*Math.min(1,dt*12);let shoot=(y,vx,vy=0)=>bad.push({x:e.x+e.w/2,y,vx,vy,life:3.5,source:e.type});
  if((e.type==="crystal"||e.type==="ghost"&&n>=5||e.type==="spider"&&n>=7||e.type==="bat"&&n>=9)&&Math.abs(delta)<(270+n*12)&&e.fire<=0){
   e.fire=Math.max(.95,2.86-n*.19);let v=163+n*15,d=Math.sign(delta||1);
   let dy=p.y+19-(e.y+e.h/2),dx=Math.max(50,Math.abs(delta));shoot(e.y+e.h/2,d*v,Math.max(-140,Math.min(140,dy/dx*v)));
@@ -99,7 +99,7 @@ cd=Math.max(0,cd-dt);fireCD=Math.max(0,fireCD-dt);p.immune=Math.max(0,p.immune-d
 if(p.rope){let r=p.rope;r.offset=Math.max(0,Math.min(r.travel,(r.offset||0)+((keys.right?1:0)-(keys.left?1:0))*180*dt));p.x=r.x+r.offset-17;p.y=r.y+r.len+4;p.vy=0;p.ground=false;if(r.offset>=r.travel-1){p.rope=null;p.vy=0;}for(let h of o.hazards){if(h.type!=="pendulum")continue;let z=hazardState(h,t);if(Math.hypot(p.x+17-z.x,p.y+19-z.y)<z.r+17&&p.immune<=0&&!p.barrier){p.rope=null;hurt(true);return}}cam+=(Math.max(0,Math.min(o.length-W,p.x-W*.34))-cam)*Math.min(1,dt*9);return;}let l=p.ladder||nearLadder();if(l&&!p.flight&&((keys.up&&p.y+38>l.top+2)||(keys.down&&p.y+38<G-2)))p.ladder=l;
 let bottom=p.y+38;if(p.ladder){l=p.ladder;p.x=l.x-17;p.vy=0;p.y=Math.max(l.top-38,Math.min(G-38,p.y+((keys.down?1:0)-(keys.up?1:0))*180*dt));p.ground=false;if((keys.up&&p.y+38<=l.top+.1)||(keys.down&&p.y+38>=G-.1)){p.ladder=null;p.ground=true;was=true;p.air=false}else if((keys.left||keys.right)&&!keys.up&&!keys.down){p.ladder=null;p.ground=false;was=false}}
 if(!p.ladder){let ox=p.x,oy=p.y,speed=265*(profile.wear==="normal"&&perk()?1.12:1)*(profile.wear==="moon"&&perk()&&p.flight?1.3:1);if(keys.left){p.x-=speed*dt;p.face=-1}if(keys.right){p.x+=speed*dt;p.face=1}for(let h of o.hazards){if(h.type!=="wind")continue;let z=hazardState(h,t);if(z.active&&hit(p,z))p.x+=z.dir*(z.force||65+n*4)*dt}
-p.x=Math.max(0,Math.min(o.length-34,p.x));for(let d of o.doors){if(!d.disabled&&ox+17<d.x&&p.x+17>=d.x)p.x=d.x-17.1;}
+p.x=Math.max(0,Math.min(o.length-34,p.x));for(let d of o.doors){if(!d.disabled&&ox+17<d.x&&p.x+17>=d.x)p.x=d.x-17.1;}for(let site of o.builds){let end=site.slots.at(-1).x+site.slots.at(-1).w+20;if(site.placed<site.count&&ox+17<end&&p.x+17>=end){p.x=end-17.1;msg("Completá la palabra antes de cruzar.");}}
 for(let gate of o.oneWays){
  let required=o.items.find(a=>!a.got&&a.type===gate.requires&&a.x>=gate.wallX&&a.x<=gate.wallX+105&&Math.abs(a.y-(gate.y-28))<4);
  if(required&&["chime","lever","altar","kitten","fragment"].includes(required.type)&&ox<gate.x-17&&p.x>=gate.x-17){p.x=gate.x-17-.1;msg("Antes de cruzar, completá la misión de esta torre.");}
