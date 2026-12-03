@@ -36,8 +36,8 @@ function hill(obj){let a=ground(150,G,G-100),b=ground(175,G-100);ground(150,G-10
 function tunnel(){let a=ground(465);wall(a+115,G-215,220,150);pf(a+22,G-75,85);pf(a+22,G-150,85);pf(a+24,G-215,90);item(a+195,G-28,"star");item(a+270,G-28,"coin");item(a+215,G-243,"moon");sign(a+70,"Pasadizo: explorá arriba y abajo")}
 function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower",requires:obj||null});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
 function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring",requires:obj||null});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
-function saws(c=2){let a=ground(c*155+145);for(let i=0;i<c;i++)o.saws.push({x:a+92+i*155,y:G-20,amp:n>2?20+n*2:0});item(a+165,G-28,"coin");item(x-40,G-28,"star");sign(a+60,"¡Serruchos! Saltá a tiempo")}
-function pit(g=140){ground(120);x+=g;let a=ground(145);item(a+70,G-28,"star")}
+function saws(c=2){let a=ground(c*155+145);for(let i=0;i<c;i++)o.saws.push({x:a+92+i*155,y:G-20,amp:8+n*3});item(a+165,G-28,"coin");item(x-40,G-28,"star");sign(a+60,"¡Serruchos! Saltá a tiempo")}
+function pit(g=140){ground(120);x+=g+12+Math.floor(n/2);let a=ground(145);item(a+70,G-28,"star")}
 function bridge(obj){ground(150);let b=x;x+=550+n*9;let c=ground(175);pf(b-35,G-23,115,c-b-45);item(c+45,G-28,"star");item(c+118,G-28,obj||"moon");sign(b-75,"Esperá el puente móvil")}
 function branches(obj){let a=ground(590);[76,147,217,282].forEach((h,i)=>pf(a+25+i*140,G-h,112));item(a+215,G-175,"star");item(a+500,G-310,obj||"moon");foe("spider",a+320,false,G-150);item(a+510,G-28,"coin")}
 function islands(obj){ground(120);let a=x;pf(a+35,G-77,115);pf(a+183,G-155,115);pf(a+344,G-84,117);x+=570;let b=ground(180);item(a+240,G-183,"star");item(a+400,G-112,obj||"moon");foe("bat",a+245,false,G-230);item(b+75,G-28,"coin")}
@@ -76,18 +76,19 @@ function crossing(variant=0){
  o.signs.push({x:a+62,text:n>=8?"Salto doble · calculá el momento":n>=4?"¡Sin suelo! Saltá entre las islas":"Saltá de isla en isla"});
  let k=0;
  for(let [gap,y,width] of layout){
+  gap+=8+Math.floor(n/3);width=Math.max(48,width-6-Math.floor(n/3));
   if(variant===1){y=Math.min(305,Math.max(55,y+(k%2?15:-12)));gap=Math.max(70,gap-8);}
   x+=gap;let left=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1];
-  let moving=(n>=2&&k===1&&n<7)||(n>=7&&(k===2||k===5));
+  let moving=(k===1&&n<7)||(n>=7&&(k===2||k===5));
   let brittle=n>=4&&k===3||n>=8&&k===4;
-  let surface={x:left,y,w:width,form,route:true,dx:moving?(n>=6?36:22):0,dy:moving?(n>=6?35:24):0};
-  if(brittle)Object.assign(surface,{crumble:true,delay:n>=8?.78:1.15,fallAt:null});
+  let surface={x:left,y,w:width,form,route:true,dx:moving?(n>=6?42:26):0,dy:moving?(n>=6?39:27):0};
+  if(brittle)Object.assign(surface,{crumble:true,delay:n>=8?.70:1.05,fallAt:null});
   o.surfaces.push(surface);route.steps.push(surface);x+=width;
   // Stable rewards only, never on the moving or falling platform.
   if(k===0)extra(left+width/2,y-28,"moon");
   if(k===layout.length-1)extra(left+width/2,y-28,"star");
   if(n>=3&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:Math.max(-35,y-185),r:n>=8?23:17,len:165,phase:n*.7+variant,rate:1.35+n*.08});}
-  if(n>=4&&k===0){o.hazards.push({type:"airSaw",x:left+width+52,y:y-44,r:18+n*.55,dx:26+n*3,dy:24,phase:k+n*.7,rate:1.1+n*.11});}
+  if(k===0){o.hazards.push({type:"airSaw",x:left+width+Math.max(30,Math.round(layout[1][0]*.5)),y:y-20,r:12+n*.7,dx:12+n*2,dy:18+n,phase:k+n*.7,rate:1.0+n*.10});}
   if(n>=6&&k===3){let altY=Math.min(310,y+135);let alt={x:left-30,y:altY,w:width+38,form,routeAlternate:true,dx:n>=8?24:0,dy:0};o.surfaces.push(alt);route.alternates??=[];route.alternates.push(alt);o.hazards.push({type:"pendulum",x:left+width/2,y:y-10,r:18+n*.3,len:94,phase:n*.8+variant,rate:1.25+n*.1});}
   if(n>=8&&k===4){o.hazards.push({type:"laser",x:left+width+10,y:Math.max(140,y-52),w:Math.max(60,layout[k+1][0]-25),h:10,phase:n*.42+variant});}
   k++;
@@ -167,8 +168,8 @@ function expedition(){
    const route={name:"Paso de las sombras",start:o.surfaces.at(-1),steps:[]};
    for(let j=0;j<steps;j++){
     x+=Math.min(175,80+n*8+j*4);let y=G-[65,135,84,176,108,196][j%6],ww=Math.max(64,108-n*4);
-    let s={x,y,w:ww,form,route:true,dx:j===1?24+n*2:0,dy:j===1?24:0};
-    if(j===2&&n>=5)Object.assign(s,{crumble:true,delay:1.5-n*.06,fallAt:null});
+    let s={x,y,w:ww,form,route:true,dx:j===1?28+n*2:0,dy:j===1?28:0};
+    if(j===2&&n>=5)Object.assign(s,{crumble:true,delay:1.36-n*.06,fallAt:null});
     o.surfaces.push(s);route.steps.push(s);x+=ww;
     if(j===1&&n>=4)o.hazards.push({type:"airSaw",x:x+45,y:y-40,r:17+n*.6,dx:30,dy:26,rate:1+n*.12,phase:k});
     if(j===3&&n>=6){o.surfaces.push({x:s.x-12,y:Math.min(306,y+105),w:ww+25,form,routeAlternate:true});o.hazards.push({type:"pendulum",x:s.x+ww/2,y:y-5,r:18,len:82,phase:k+n,rate:1.7})}
@@ -195,7 +196,7 @@ function house(){
  bonus(a+359,G-28,"coin");
 }
 function crumble(x,y,w){
- o.surfaces.push({x,y,w,crumble:true,delay:Math.max(.55,1.65-n*.11),fallAt:null});
+ o.surfaces.push({x,y,w,crumble:true,delay:Math.max(.50,1.53-n*.11),fallAt:null});
 }
 function grove(w){
  let a=ground(w),b=a+w*.40;
@@ -257,7 +258,7 @@ case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);m
 case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);expedition();villageZone(true);boss();break}
 if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let i=0;i<o.npcs.length;i++){let a=o.npcs[i];a.text=lore[i%lore.length];a.homeX=a.x;a.activity=["garden","sweep","read","carry","water","wander","repair","rest"][i%8];a.phase=i*.91+n*.6;a.range=a.activity==="wander"?25:a.activity==="carry"?14:0}for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
 export function activeSurface(s,t){return !s.crumble||s.fallAt===null||t<s.fallAt}
-export function pos(s,t){let q=(1-Math.cos(t*.73))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
+export function pos(s,t){let q=(1-Math.cos(t*.80))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
 export function hazardState(h,t){
  let phase=t+(h.phase||0);
  if(h.type==="crusher"){let q=phase%4.8,down=q<1.65?0:q<2.0?(q-1.65)/.35:q<2.65?1:q<3.45?1-(q-2.65)/.8:0;return {...h,y:h.y+down*(G-h.h-h.y),active:q>=1.65&&q<3.45,warn:q>=.85&&q<1.65,down}}
