@@ -219,7 +219,7 @@ function challenge(kind){
   let word=["LUZ","LUNA","BOSQUE","VALOR","CORONA","BRILLANTE","ESTRELLA","CRISTAL","ESPERANZA","RECUERDO"][n-1],count=word.length,span=70+count*76;
   // Small collection yard before the gap; each letter is a physical object.
   let yard=ground(120+count*43),gap=x;
-  let letters=[...word].map((letter,i)=>({letter,i})).sort((a,b)=>((a.i*7+3)%count)-((b.i*7+3)%count));
+  let letters=[...word].map((letter,i)=>({letter,i}));for(let i=letters.length-1;i>0;i--){let j=(n*13+i*17+i*i)% (i+1);[letters[i],letters[j]]=[letters[j],letters[i]]}
   if(letters.map(z=>z.letter).join("")===word)letters.reverse();
   let site={x:yard+35,y:G-28,count,word,placed:0,slots:[],letters:letters.map((z,i)=>({letter:z.letter,x:yard+38+i*43,y:G-22,held:false,used:false})),stock:0};
   for(let i=0;i<count;i++){let s={x:gap+38+i*76,y:G-28-(i%2)*18,w:72,form:"gear",disabled:true,built:true,letter:word[i]};site.slots.push(s);o.surfaces.push(s)}
@@ -296,7 +296,7 @@ function brokenBridge(w,wind=false){
  sign(a-47,"¡Tablas frágiles! Saltá rápido");
 }
 function hazard(w,type){
- let a=ground(w),middle=a+w*.50;
+ let a;if(type==="wind"&&n===6){a=ground(Math.round(w*.30));let gap=x; x+=Math.round(w*.29);let land=ground(w-Math.round(w*.30)-Math.round(w*.29));pf(gap+18,G-64,72,0,0,"branch");pf(land-90,G-128,70,16,0,"branch");}else a=ground(w);let middle=a+w*.50;
  if(type==="crusher"){o.hazards.push({type,x:middle-37,y:35,w:74,h:112,phase:n*.41});if(w>520)o.hazards.push({type,x:a+w*.78-30,y:35,w:60,h:100,phase:1.9+n*.2});}
  if(type==="pendulum"){o.hazards.push({type,x:middle,y:48,r:23,len:252,phase:n*.53});}
  if(type==="rocks"){for(let i=0;i<(n>=8?3:2);i++)o.hazards.push({type,x:a+w*(.28+i*.23),y:35,r:23,phase:i*1.33+n*.4});}
@@ -335,7 +335,7 @@ if(n===8){denseMine();denseMine()}if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){ex
  // Increase foreground vegetation on genuinely flat safe ground, with climbable branches.
  let flat=o.surfaces.filter(s=>s.ground&&s.y===G&&s.y2===G&&s.w>=380);
  for(let i=0;i<flat.length;i++){let s=flat[i];if(i% (n===8?1:2)!==0)continue;let tx=s.x+s.w*.32;if(o.houses.some(h=>Math.abs(h.x+h.w/2-tx)<125)||o.trees.some(t=>Math.abs(t.x-tx)<125)||o.doors.some(d=>Math.abs(d.x-tx)<100))continue;let h=180+(i%3)*35,w=142;let tr={x:tx,y:G,h,w,style:["oak","sakura","willow","fruit","crystal"][i%5],decor:false,foreground:true,branches:[]};for(let k=0;k<3;k++){let br={x:tx+(k%2?6:-70),y:G-h*(.28+k*.27),w:67};tr.branches.push(br);o.surfaces.push({...br,treeBranch:true})}o.trees.push(tr)}
- for(let [i,h] of o.hazards.entries()){if(h.type==="pendulum"&&n>=3&&i%3===0)h.full=true;if(h.type==="wind"){h.force=n===6?490:Math.max(340,270+n*28);h.strong=true}}
+ for(let [i,h] of o.hazards.entries()){if(h.type==="pendulum"&&n>=3&&(i%3===0||n===4&&i%2===0))h.full=true;if(h.type==="wind"){h.force=n===6?490:Math.max(340,270+n*28);h.strong=true}}
  const limit=n<=3?1:n<=6?2:3;let candidates=o.flags.filter(f=>o.surfaces.some(s=>s.ground&&s.y===G&&s.y2===G&&f.x>=s.x+15&&f.x<=s.x+s.w-15));let chosen=[];for(let i=1;i<=limit;i++){let target=o.length*i/(limit+1),options=candidates.filter(f=>!chosen.includes(f));if(options.length)chosen.push(options.sort((a,b)=>Math.abs(a.x-target)-Math.abs(b.x-target))[0]);}o.flags=chosen.sort((a,b)=>a.x-b.x);for(let i=0;i<o.npcs.length;i++){let a=o.npcs[i];a.text=lore[i%lore.length]+(i===2?" "+o.secretHint:"");a.homeX=a.x;a.activity=["garden","sweep","read","carry","water","wander","repair","rest"][i%8];a.phase=i*.91+n*.6;a.range=a.activity==="wander"?25:a.activity==="carry"?14:0}for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
 export function activeSurface(s,t){return !s.disabled&&(!s.crumble||s.fallAt===null||t<s.fallAt)}
 export function pos(s,t){let q=(1-Math.cos(t*.80))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
