@@ -25,17 +25,17 @@ export const levels=[
 ["Santuario de los eclipses","#7d85b6","#dbc4e8","#9293c2","🌙","Encendé los altares en orden con E.","altar",3],
 ["Castillo del Rey Sombra","#a88bc3","#efd0e6","#a58bb6","🌸","Derrotá al Rey Sombra y devolvé la luz al reino.","boss",1]];
 export function build(n){
-let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0;
+let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],oneWays:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0,xiId=0;
 const ground=(w,y=G,y2=y)=>{let a=x;o.surfaces.push({x:a,w,y,y2,ground:true});x+=w;return a};
 const pf=(x,y,w,dx=0,dy=0,form)=>o.surfaces.push({x,y,w,dx,dy,form});
 const wall=(x,y,w,h)=>{let b={x,y,w,h,solid:true};o.walls.push(b);o.surfaces.push(b)};
 const item=(x,y,type)=>{if(type)o.items.push({x,y,type,id:oldId++,order:type==="altar"?order++:0,got:false})};
 const sign=(x,text)=>{if(n<=2)o.signs.push({x,text})};
-const foe=(type,x,required=false,y=G-36)=>{let boss=type==="boss",h=boss?88:type==="crystal"?54:type==="bat"?32:36,hp=boss?(n===5?18:34):type==="crystal"?5:2+Math.floor(n/3)+(required?1:0);o.enemies.push({type,x,y:boss||type==="crystal"?G-h:y,w:boss?94:40,h,hp,max:hp,min:x-(boss?105:80),maxX:x+(boss?180:80),dir:1,required,hit:0,fire:2,drop:5,baseY:y})};
+const foe=(type,x,required=false,y=G-36)=>{let boss=type==="boss",h=boss?88:type==="crystal"?54:type==="bat"?32:36,hp=boss?(n===5?24:48):Math.ceil((type==="crystal"?3:1)+n*.59)+(required?1:0);o.enemies.push({type,x,y:boss||type==="crystal"?G-h:y,w:boss?94:40,h,hp,max:hp,min:x-(boss?105:65+n*7),maxX:x+(boss?180:65+n*7),dir:1,required,hit:0,fire:2,drop:5,baseY:y,attack:0})};
 function hill(obj){let a=ground(150,G,G-100),b=ground(175,G-100);ground(150,G-100,G);ground(75);pf(b+20,G-170,120);item(b+65,G-198,"star");item(b+110,G-198,obj||"moon");item(b+140,G-128,"coin")}
 function tunnel(){let a=ground(465);wall(a+115,G-215,220,150);pf(a+22,G-75,85);pf(a+22,G-150,85);pf(a+24,G-215,90);item(a+195,G-28,"star");item(a+270,G-28,"coin");item(a+215,G-243,"moon");sign(a+70,"Pasadizo: explorá arriba y abajo")}
-function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.ladders.push({x:b+123,top:y});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
-function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65,a+300);item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
+function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower"});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
+function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring"});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
 function saws(c=2){let a=ground(c*155+145);for(let i=0;i<c;i++)o.saws.push({x:a+92+i*155,y:G-20,amp:n>2?20+n*2:0});item(a+165,G-28,"coin");item(x-40,G-28,"star");sign(a+60,"¡Serruchos! Saltá a tiempo")}
 function pit(g=140){ground(120);x+=g;let a=ground(145);item(a+70,G-28,"star")}
 function bridge(obj){ground(150);let b=x;x+=550+n*9;let c=ground(175);pf(b-35,G-23,115,c-b-45);item(c+45,G-28,"star");item(c+118,G-28,obj||"moon");sign(b-75,"Esperá el puente móvil")}
@@ -78,7 +78,7 @@ function crossing(variant=0){
  for(let [gap,y,width] of layout){
   if(variant===1){y=Math.min(305,Math.max(55,y+(k%2?15:-12)));gap=Math.max(70,gap-8);}
   x+=gap;let left=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1];
-  let moving=n>=3&&k===1&&n<7||n>=7&&k===2;
+  let moving=(n>=2&&k===1&&n<7)||(n>=7&&(k===2||k===5));
   let brittle=n>=4&&k===3||n>=8&&k===4;
   let surface={x:left,y,w:width,form,route:true,dx:moving?(n>=6?36:22):0,dy:moving?(n>=6?35:24):0};
   if(brittle)Object.assign(surface,{crumble:true,delay:n>=8?.78:1.15,fallAt:null});
@@ -86,7 +86,9 @@ function crossing(variant=0){
   // Stable rewards only, never on the moving or falling platform.
   if(k===0)extra(left+width/2,y-28,"moon");
   if(k===layout.length-1)extra(left+width/2,y-28,"star");
-  if(n>=5&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:20,r:n>=8?19:17,len:Math.min(245,y+25),phase:n*.7+variant});}
+  if(n>=3&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:Math.max(-35,y-185),r:n>=8?23:17,len:165,phase:n*.7+variant,rate:1.35+n*.08});}
+  if(n>=4&&k===0){o.hazards.push({type:"airSaw",x:left+width+52,y:y-44,r:18+n*.55,dx:26+n*3,dy:24,phase:k+n*.7,rate:1.1+n*.11});}
+  if(n>=6&&k===3){let altY=Math.min(310,y+135);let alt={x:left-30,y:altY,w:width+38,form,routeAlternate:true,dx:n>=8?24:0,dy:0};o.surfaces.push(alt);route.alternates??=[];route.alternates.push(alt);o.hazards.push({type:"pendulum",x:left+width/2,y:y-10,r:18+n*.3,len:94,phase:n*.8+variant,rate:1.25+n*.1});}
   if(n>=8&&k===4){o.hazards.push({type:"laser",x:left+width+10,y:Math.max(140,y-52),w:Math.max(60,layout[k+1][0]-25),h:10,phase:n*.42+variant});}
   k++;
  }
@@ -136,6 +138,51 @@ function villageZone(second=false){
  tree(base+(second?568:791),G,second?146:175,second?114:140,["sakura","pine","oak","willow","fruit","oak","pine","crystal","willow","twisted"][n-1],true);
  animal(base+(second?548:767),G-37,second?"Bimba":"Chispa",second?"Las ramas de este árbol son plataformas.":"¡Hay un tesoro en la copa del árbol!",second?"squirrel":"bird","#d7b88f");
  o.flags.push({x:base+19,active:false});
+}
+const lore=[
+ ["La Gran Estrella protegía las diez tierras. Una noche se apagó y cayó en pedacitos sobre el jardín.","Soy Pipa. Vi al rey partir hacia la torre aquella noche. No parecía un villano: parecía asustado.","Los recuerdos del reino viven en esas estrellas. Si las reunís, nadie olvidará quiénes éramos.","Antes, el jardín florecía hasta de noche. Ahora las sombras esconden sus raíces.","Los guardianes juraron custodiar la Estrella, pero el hechizo llegó también a ellos.","Los caracoles no eran enemigos. La oscuridad los volvió desconfiados y agresivos.","Las campanas de la próxima aldea pueden despertar a quienes olvidaron la luz.","Llevá nuestros recuerdos contigo, Michi. No estás solo en este viaje."],
+ ["Las tres campanas llamaban a los viajeros cuando caía la noche. Desde el eclipse, no suenan.","Mi abuela decía que la luz tenía tres voces: memoria, esperanza y valor.","El rey buscó una forma de detener el tiempo. Temía perder lo que amaba.","Cuando la corona tocó la Estrella, su luz se partió. Las sombras nacieron de ese miedo.","Una campana sola no basta; las tres juntas pueden abrir el camino del bosque.","Las tablas viejas ya no soportan el peso. El reino se está deshaciendo poco a poco.","Los guardianes del bosque todavía recuerdan la canción de las campanas.","Que vuelvan a sonar, Michi. Que todos sepan que todavía hay esperanza."],
+ ["Los guardianes del bosque eran nuestros amigos. Desde la caída de la Estrella, no nos reconocen.","Las raíces conservan voces antiguas. Dicen que el rey hizo un pacto con su propia sombra.","Liberar a un guardián no es destruirlo. Es romper la magia que lo aprisiona.","La oscuridad crece cuando alguien intenta guardar toda la luz para sí.","Los guardianes protegían una ruta hacia la montaña mecánica.","Las máquinas de la montaña distribuían la luz por todo el reino.","Si los tres guardianes despiertan, el bosque recordará el camino.","No olvides que incluso un monstruo puede tener un corazón asustado."],
+ ["Esta montaña albergaba el reloj que regulaba los amaneceres del reino.","Las máquinas dejaron de obedecer cuando la corona absorbió la Gran Estrella.","Tres palancas aún funcionan. Cada una puede devolver un latido al reloj.","El rey creyó que, si detenía el tiempo, jamás perdería a quienes quería.","Las prensas son parte del reloj roto. Se mueven sin escuchar a nadie.","La laguna guardaba la primera corona, antes de que la sombra la corrompiera.","Al otro lado de la torre no habrá retorno. Reuní lo que necesites antes de cruzar.","Poné el reloj en marcha, Michi. El reino merece un nuevo amanecer."],
+ ["El guardián de la laguna custodiaba una promesa: ninguna luz pertenece a un solo corazón.","Cuando el rey arrebató la Estrella, la laguna reflejó por primera vez una sombra sin dueño.","El guardián intentó detenerlo, pero la corona lo encerró en su propio reflejo.","Dicen que, al liberarlo, recuperarás una parte de la antigua magia del cielo.","La laguna no quiere venganza. Solo que su protector vuelva a ser libre.","Los pequeños gatitos huyeron al bosque cuando las aguas se oscurecieron.","Enfrentá al guardián con valentía. Bajo su hechizo sigue estando nuestro amigo.","Si el guardián despierta, sus patitas te enseñarán a alcanzar alturas imposibles."],
+ ["Los gatitos se escondieron entre las ramas cuando la sombra atravesó el bosque.","Escuchamos tres voces pequeñas. No pudieron encontrar el camino de regreso.","La luz que recuperaste en la laguna te permite saltar incluso en pleno aire.","El miedo del rey se extendió al reino entero. Muchos olvidaron que podían pedir ayuda.","Los fragmentos lunares viajaron hacia las islas suspendidas en el cielo.","Rescatar a los pequeños es recordar por qué vale la pena devolver la luz.","Las ramas guardan refugios. Mirá arriba y escuchá con atención.","Una vez a salvo los gatitos, seguí hacia el archipiélago. La luna te espera."],
+ ["Las islas celestes flotaban gracias a la luz lunar. Tres fragmentos siguen suspendidos allí.","El viento trae ecos de la noche en que la Estrella se quebró.","La luna no desapareció: dividió su luz para que la sombra no pudiera tomarla toda.","El rey busca esos fragmentos. Con ellos podría cerrar el reino para siempre.","Al recuperar los tres fragmentos, la luz volverá a señalar el camino de las minas.","Los cristales de las minas guardan la verdad de aquella noche.","No hay suelo bajo las nubes. La confianza también se aprende saltando.","Cuando vuelvas a ver la luna completa, recordarás el valor de este viaje."],
+ ["Estas minas eran el corazón luminoso del reino. Ahora los cristales obedecen a la corona.","Los centinelas fueron creados para proteger la luz, no para atacar a sus vecinos.","La Gran Estrella se alimentaba de los recuerdos compartidos, nunca del poder de un rey.","Los cristales registraron el pacto. La sombra le prometió al rey que nada cambiaría jamás.","Pero todo cambió: la corona lo convirtió en su prisionero.","Los tres centinelas sostienen el hechizo de las minas. Hay que liberarlos.","En el santuario existen tres altares que pueden deshacer el pacto.","Llevá esta verdad contigo: no se puede proteger la vida impidiendo que avance."],
+ ["Los altares representan memoria, esperanza y valor. Deben despertar en ese orden.","La corona no se romperá solo con fuerza. Hace falta recordar quién era el rey.","Antes de las sombras, él cuidaba a cada habitante del reino.","El primer altar conserva los recuerdos; el segundo, el futuro que aún es posible.","El tercero enciende la valentía necesaria para dejar ir el miedo.","El castillo está más allá del eclipse. Allí la sombra es más fuerte.","Los altares restaurarán la luz que la corona intentó encerrar.","Cuando enfrentes al rey, recordá: queremos liberarlo, no borrar su historia."],
+ ["Villa de la Corona fue la última aldea que el rey visitó antes del eclipse.","Lo vi llorar frente a la Gran Estrella. Tenía miedo de perder su hogar y a su familia.","La sombra le prometió un reino eterno y terminó encerrándolo dentro de su corona.","Todos los recuerdos que recuperaste son la luz que faltaba en este castillo.","El Rey Sombra es poderoso, pero su hechizo se sostiene en el miedo.","Las aldeas están esperando que el amanecer vuelva a cruzar sus ventanas.","No estás peleando solo. Cada vecino que conociste está contigo.","Rompé el hechizo de la corona, Michi. Que el rey vuelva a ver el cielo."]
+ ][n-1];
+function xiBonus(x,y,type){o.items.push({x,y,type,id:"v11-"+xiId++,got:false})}
+function expedition(){
+ // New terrain rather than merely stretching old sections. No extra mandatory mission targets.
+ let count=n-1;
+ for(let k=0;k<count;k++){
+  let a=ground(128);o.flags.push({x:a+38,active:false});
+  if((k+n)%3===0){
+   let b=ground(390+n*28);let types=["snail","frog","bat","spider","ghost","crystal"].slice(0,Math.min(6,2+Math.floor(n/2)));
+   foe(types[(k+n)%types.length],b+130,false,G-100);
+   if(n>=5)foe(types[(k+n+2)%types.length],b+315,false,G-115);
+   pf(b+55,G-83,96,0,0,"branch");pf(b+236,G-133,90,0,0,"crystal");xiBonus(b+280,G-161,"star");xiBonus(b+44,G-28,"gem");
+  }else if((k+n)%3===1){
+   let b=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1],steps=3+Math.floor(n/3),yy=G-65;
+   const route={name:"Paso de las sombras",start:o.surfaces.at(-1),steps:[]};
+   for(let j=0;j<steps;j++){
+    x+=Math.min(175,80+n*8+j*4);let y=G-[65,135,84,176,108,196][j%6],ww=Math.max(64,108-n*4);
+    let s={x,y,w:ww,form,route:true,dx:j===1?24+n*2:0,dy:j===1?24:0};
+    if(j===2&&n>=5)Object.assign(s,{crumble:true,delay:1.5-n*.06,fallAt:null});
+    o.surfaces.push(s);route.steps.push(s);x+=ww;
+    if(j===1&&n>=4)o.hazards.push({type:"airSaw",x:x+45,y:y-40,r:17+n*.6,dx:30,dy:26,rate:1+n*.12,phase:k});
+    if(j===3&&n>=6){o.surfaces.push({x:s.x-12,y:Math.min(306,y+105),w:ww+25,form,routeAlternate:true});o.hazards.push({type:"pendulum",x:s.x+ww/2,y:y-5,r:18,len:82,phase:k+n,rate:1.7})}
+    if(j===steps-1)xiBonus(s.x+ww/2,y-28,"star");
+   }
+   x+=115;let end=ground(155);route.end=o.surfaces.at(-1);o.routes.push(route);xiBonus(end+45,G-28,"gem");
+  }else{
+   let w=440+n*36;let b=ground(w);
+   let h1=G-85,h2=G-152;pf(b+62,h1,90,0,0,"branch");pf(b+210,h2,85,26,20,"crystal");
+   o.hazards.push({type:n<4?"rocks":"crusher",x:b+Math.round(w*.55),y:35,w:62,h:100,r:n<4?20:undefined,phase:k*.8+n*.3});
+   if(n>=7)o.hazards.push({type:"laser",x:b+75,y:G-56,w:w-150,h:10,phase:n*.4+k});
+   xiBonus(b+100,h1-28,"moon");xiBonus(b+w-50,G-28,"gem");
+  }
+ }
 }
 function house(){
  let a=ground(400),hx=a+105,hy=G-106;
@@ -202,20 +249,21 @@ case 1:hill();saws();mark();tunnel();arena(["snail"]);pit();branches();break;
 case 2:tower("chime",225);trail(1);hill("chime");arena(["frog"]);mark();trail(2);spring("chime");pit();break;
 case 3:arena(["snail"],true);trail(1);tunnel();arena(["frog"],true);mark();trail(2);branches();arena(["ghost"],true);break;
 case 4:tower("lever",245,true);trail(1);saws(3);tunnel();mark();trail(1);tower("lever",255);bridge();trail(1);spring("lever",245);break;
-case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);villageZone(true);boss();break;
+case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);expedition();villageZone(true);boss();break;
 case 6:branches("kitten");trail(2);tunnel();arena(["spider","frog"]);mark();trail(2);tower("kitten",260);islands("kitten");trail(1);break;
 case 7:islands("fragment");trail(1);bridge();arena(["bat","crystal"]);trail(1);mark();islands("fragment");trail(1);tower(null,240,true);bridge("fragment");trail(1);break;
 case 8:arena(["crystal"],true);trail(2);tunnel();tower(null,245,true);trail(1);arena(["crystal"],true);mark();trail(2);saws(3);bridge();trail(1);arena(["crystal"],true);break;
 case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);mark();tower("altar",250,true);trail(2);islands();spring("altar",260);trail(2);break;
-case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);villageZone(true);boss();break}
-if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10)villageZone(true);let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
+case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);expedition();villageZone(true);boss();break}
+if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let i=0;i<o.npcs.length;i++){let a=o.npcs[i];a.text=lore[i%lore.length];a.homeX=a.x;a.activity=["garden","sweep","read","carry","water","wander","repair","rest"][i%8];a.phase=i*.91+n*.6;a.range=a.activity==="wander"?25:a.activity==="carry"?14:0}for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
 export function activeSurface(s,t){return !s.crumble||s.fallAt===null||t<s.fallAt}
 export function pos(s,t){let q=(1-Math.cos(t*.73))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
 export function hazardState(h,t){
  let phase=t+(h.phase||0);
  if(h.type==="crusher"){let q=phase%4.8,down=q<1.65?0:q<2.0?(q-1.65)/.35:q<2.65?1:q<3.45?1-(q-2.65)/.8:0;return {...h,y:h.y+down*(G-h.h-h.y),active:q>=1.65&&q<3.45,warn:q>=.85&&q<1.65,down}}
  if(h.type==="rocks"){let q=phase%4.4;return {...h,y:q<1.4?h.y:h.y+Math.min(G-h.r-h.y,(q-1.4)**2*370),active:q>=1.4&&q<2.55,warn:q>=.65&&q<1.4,show:q<2.55}}
- if(h.type==="pendulum"){let a=Math.sin(phase*1.65)*.86;return {...h,anchorX:h.x,anchorY:h.y,x:h.x+Math.sin(a)*h.len,y:h.y+Math.cos(a)*h.len,active:true}}
+ if(h.type==="airSaw")return {...h,x:h.x+Math.sin(phase*(h.rate||1.8))*(h.dx||0),y:h.y+Math.cos(phase*(h.rate||1.8))*(h.dy||0),active:true};
+ if(h.type==="pendulum"){let a=Math.sin(phase*(h.rate||1.65))*.86;return {...h,anchorX:h.x,anchorY:h.y,x:h.x+Math.sin(a)*h.len,y:h.y+Math.cos(a)*h.len,active:true}}
  if(h.type==="laser"){let q=phase%4.3;return {...h,active:q>=1.15&&q<2.45,warn:q>=.55&&q<1.15}}
  if(h.type==="wind"){let q=phase%5;return {...h,active:q>=1.3&&q<3.3,warn:q>=.8&&q<1.3}}
  return h
