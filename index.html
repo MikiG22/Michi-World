@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Michi World X · Las aldeas encantadas</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#f8e2ed,#e6d8f4);color:#514062;font:14px system-ui,sans-serif;min-height:100vh;padding:15px}main{max-width:1120px;margin:auto;background:#fcf5fa;border:1px solid #d7c2df;border-radius:18px;padding:13px;outline:none;user-select:none}header,.row,.mission{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:25px;color:#694781;margin:0}header p{margin:3px 0 8px;color:#856794}#stats{font-weight:750;display:flex;gap:12px;flex-wrap:wrap}button{font:650 13px system-ui;border:1px solid #bda5ce;border-radius:8px;background:#fffafd;color:#65497c;padding:8px;cursor:pointer;touch-action:none}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){transform:translateY(2px)}[hidden]{display:none!important}nav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:9px 0}nav button{padding:7px 0}.active{background:#dec5f0;border-color:#a17abe}.done{background:#d7ead4;border-color:#8eb18c}.mission{background:#eee1f5;border-left:4px solid #a17ac5;border-radius:7px;padding:8px;margin-bottom:7px}#stage{position:relative;overflow:hidden;border:1px solid #a389b9;border-radius:12px;isolation:isolate}canvas{display:block;width:100%;height:auto;touch-action:none}.controls{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px 0 4px}.controls button{min-height:43px}.controls [data-hold]{width:45px;font-size:23px;padding:0;background:#e6d8f3;box-shadow:0 3px #bfa8d1}.controls [data-hold=up]{background:#d8ebd0;color:#456d49}#fire{background:#ddd5f6}#power,#shop{background:#f7e0ac;color:#805929}#use{background:#d4ebea;color:#436c76}#message{text-align:center;min-height:30px;padding:6px;font-weight:650}.equipment,#store{background:#f0e5f5;border:1px solid #e0cde9;border-radius:10px;padding:10px}.meter{height:8px;border-radius:8px;background:#dacbe7;overflow:hidden;margin:7px 0}#fill{height:100%;background:linear-gradient(90deg,#9776c8,#e9b65f)}#ability,#perks,#progress,.help,footer{font-size:12px;color:#765e85;line-height:1.5}#store{margin-top:8px;background:#fffafd}#store h2{font-size:17px;margin:0}.ammo{background:#eee8f7;padding:9px;border-radius:9px}#skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}.skin{display:flex;align-items:center;flex-direction:column;gap:5px;text-align:center;background:#f8f1fb;border:1px solid #e0cfe8;border-radius:9px;padding:8px;font-size:12px}.skin.selected{border:2px solid #a37dc4;background:#ebdcf7}.skin svg{width:72px;height:72px}.skin button{width:100%;font-size:11px}.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.branches>div{background:#f5edfa;border:1px solid #e0cde9;padding:10px;border-radius:9px}.branches button{background:#e5def8}#story{background:#fff9ef;border:1px solid #ead9ce;border-radius:8px;padding:9px;font-size:13px}.help,footer{text-align:center}footer button{font-size:11px}#overlay{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#39274daa;padding:5px}.crest{width:81%;max-width:480px;max-height:96%;overflow:auto;text-align:center;background:radial-gradient(ellipse at top,#fff6c8,#f9e5f0 63%,#e0c8ee);border:4px double #b895c5;border-radius:48% 48% 25px 25px / 35px 35px 25px 25px;box-shadow:0 7px #52396166,inset 0 0 0 4px #fff7ea;padding:11px;animation:pop .3s ease-out}.ornament{letter-spacing:7px;color:#b28aaa;font-size:11px}#emblem{font-size:clamp(24px,5vw,48px)}#ribbon{margin:5px -12px;background:linear-gradient(90deg,#8c64b0,#b18bd7,#8c64b0);color:white;font-size:clamp(12px,3vw,22px);padding:6px}#award{font-size:23px;letter-spacing:4px;color:#ae7c30}#rewards div{font-size:12px;padding:3px}#continue{background:#9271ba;color:#fff;border-color:#73509b;margin-top:6px}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@media(max-width:600px){body{padding:4px}main{padding:7px}h1{font-size:19px}#stats{font-size:12px}.controls button{font-size:11px}.controls [data-hold]{width:36px}.crest{padding:5px}#rewards div{font-size:10px}#award{font-size:16px}}</style></head><body>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Michi World XI · La memoria de las sombras</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#f8e2ed,#e6d8f4);color:#514062;font:14px system-ui,sans-serif;min-height:100vh;padding:15px}main{max-width:1120px;margin:auto;background:#fcf5fa;border:1px solid #d7c2df;border-radius:18px;padding:13px;outline:none;user-select:none}header,.row,.mission{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:25px;color:#694781;margin:0}header p{margin:3px 0 8px;color:#856794}#stats{font-weight:750;display:flex;gap:12px;flex-wrap:wrap}button{font:650 13px system-ui;border:1px solid #bda5ce;border-radius:8px;background:#fffafd;color:#65497c;padding:8px;cursor:pointer;touch-action:none}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){transform:translateY(2px)}[hidden]{display:none!important}nav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:9px 0}nav button{padding:7px 0}.active{background:#dec5f0;border-color:#a17abe}.done{background:#d7ead4;border-color:#8eb18c}.mission{background:#eee1f5;border-left:4px solid #a17ac5;border-radius:7px;padding:8px;margin-bottom:7px}#stage{position:relative;overflow:hidden;border:1px solid #a389b9;border-radius:12px;isolation:isolate}canvas{display:block;width:100%;height:auto;touch-action:none}.controls{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px 0 4px}.controls button{min-height:43px}.controls [data-hold]{width:45px;font-size:23px;padding:0;background:#e6d8f3;box-shadow:0 3px #bfa8d1}.controls [data-hold=up]{background:#d8ebd0;color:#456d49}#fire{background:#ddd5f6}#power,#shop{background:#f7e0ac;color:#805929}#use{background:#d4ebea;color:#436c76}#message{text-align:center;min-height:30px;padding:6px;font-weight:650}.equipment,#store{background:#f0e5f5;border:1px solid #e0cde9;border-radius:10px;padding:10px}.meter{height:8px;border-radius:8px;background:#dacbe7;overflow:hidden;margin:7px 0}#fill{height:100%;background:linear-gradient(90deg,#9776c8,#e9b65f)}#ability,#perks,#progress,.help,footer{font-size:12px;color:#765e85;line-height:1.5}#store{margin-top:8px;background:#fffafd}#store h2{font-size:17px;margin:0}.ammo{background:#eee8f7;padding:9px;border-radius:9px}#skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}.skin{display:flex;align-items:center;flex-direction:column;gap:5px;text-align:center;background:#f8f1fb;border:1px solid #e0cfe8;border-radius:9px;padding:8px;font-size:12px}.skin.selected{border:2px solid #a37dc4;background:#ebdcf7}.skin svg{width:72px;height:72px}.skin button{width:100%;font-size:11px}.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.branches>div{background:#f5edfa;border:1px solid #e0cde9;padding:10px;border-radius:9px}.branches button{background:#e5def8}#story{background:#fff9ef;border:1px solid #ead9ce;border-radius:8px;padding:9px;font-size:13px}.help,footer{text-align:center}footer button{font-size:11px}#overlay{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#39274daa;padding:5px}.crest{width:81%;max-width:480px;max-height:96%;overflow:auto;text-align:center;background:radial-gradient(ellipse at top,#fff6c8,#f9e5f0 63%,#e0c8ee);border:4px double #b895c5;border-radius:48% 48% 25px 25px / 35px 35px 25px 25px;box-shadow:0 7px #52396166,inset 0 0 0 4px #fff7ea;padding:11px;animation:pop .3s ease-out}.ornament{letter-spacing:7px;color:#b28aaa;font-size:11px}#emblem{font-size:clamp(24px,5vw,48px)}#ribbon{margin:5px -12px;background:linear-gradient(90deg,#8c64b0,#b18bd7,#8c64b0);color:white;font-size:clamp(12px,3vw,22px);padding:6px}#award{font-size:23px;letter-spacing:4px;color:#ae7c30}#rewards div{font-size:12px;padding:3px}#continue{background:#9271ba;color:#fff;border-color:#73509b;margin-top:6px}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@media(max-width:600px){body{padding:4px}main{padding:7px}h1{font-size:19px}#stats{font-size:12px}.controls button{font-size:11px}.controls [data-hold]{width:36px}.crest{padding:5px}#rewards div{font-size:10px}#award{font-size:16px}}</style></head><body>
 <main id="game" tabindex="0">
-<header><div><h1>🐾 Michi World X</h1><p>Las aldeas encantadas</p></div><div id="stats"></div></header>
+<header><div><h1>🐾 Michi World XI</h1><p>La memoria de las sombras</p></div><div id="stats"></div></header>
 <nav id="levels" aria-label="Niveles"></nav><div class="mission"><b id="mission"></b><span id="goal"></span></div>
 <div id="stage"><canvas id="canvas" width="960" height="440" aria-label="Juego de plataformas"></canvas><div id="overlay" hidden><div class="crest"><div class="ornament">✦ ♡ ✦ ♡ ✦</div><div id="emblem"></div><h2 id="ribbon"></h2><div id="award"></div><div id="rewards"></div><button id="continue">Genial →</button></div></div></div>
 <div class="controls"><button data-hold="left" aria-label="Izquierda">←</button><button data-hold="right" aria-label="Derecha">→</button><button data-hold="up" aria-label="Saltar o trepar">↑</button><button data-hold="down" aria-label="Bajar">↓</button><button id="fire">X · Disparo</button><button id="power">Q · Poder</button><button id="use">E · Usar</button><button id="pause">Ⅱ</button><button id="restart">↻</button><button id="fullscreen">⛶</button></div>
 <div id="message" role="status" aria-live="polite"></div><section class="equipment"><div class="row"><b id="wear"></b><b id="cool"></b></div><div class="meter"><div id="fill"></div></div><div id="ability"></div><div class="row"><span id="perks"></span><button id="shop">🔔 Tienda y mejoras</button></div><div id="progress"></div></section>
 <section id="store" hidden><div class="row"><h2>✦ Boutique de los guardianes ✦</h2><button id="closeShop">Cerrar ×</button></div><p id="wallet"></p><div class="ammo row"><b>💎 Municiones</b><button id="buySmall">🔔 2 · +8 balas</button><button id="buyLarge">🔔 5 · +24 balas</button></div><p>Comprá trajes y sus mejoras exclusivas con campanitas. Evolucioná la potencia y recarga de cada traje con lunitas.</p><div id="skins"></div><div class="branches"><div><b>⚡ Potencia</b><p id="powerInfo"></p><button id="upPower"></button></div><div><b>⏳ Recarga</b><p id="speedInfo"></p><button id="upSpeed"></button></div></div></section>
-<p id="story"></p><p class="help">← → Caminar · ↑ o espacio: saltar/trepar · ↓ Bajar · X Disparo · Q Poder · E Hablar / usar · C Cambiar skin · P Pausa</p><footer>Versión X · Tu progreso se guarda en este navegador. <button id="newGame">Nueva partida</button></footer>
+<p id="story"></p><p class="help">← → Caminar · ↑ o espacio: saltar/trepar · ↓ Bajar · X Disparo · Q Poder · E Hablar / usar · C Cambiar skin · P Pausa</p><footer>Versión XI · Tu progreso se guarda en este navegador. <button id="newGame">Nueva partida</button></footer>
 </main><script>
 const worldModule=(()=>{
 const G=350,W=960,H=440;
@@ -37,17 +37,17 @@ const levels=[
 ["Santuario de los eclipses","#7d85b6","#dbc4e8","#9293c2","🌙","Encendé los altares en orden con E.","altar",3],
 ["Castillo del Rey Sombra","#a88bc3","#efd0e6","#a58bb6","🌸","Derrotá al Rey Sombra y devolvé la luz al reino.","boss",1]];
 function build(n){
-let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0;
+let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],decorations:[],oneWays:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0,xId=0,xiId=0;
 const ground=(w,y=G,y2=y)=>{let a=x;o.surfaces.push({x:a,w,y,y2,ground:true});x+=w;return a};
 const pf=(x,y,w,dx=0,dy=0,form)=>o.surfaces.push({x,y,w,dx,dy,form});
 const wall=(x,y,w,h)=>{let b={x,y,w,h,solid:true};o.walls.push(b);o.surfaces.push(b)};
 const item=(x,y,type)=>{if(type)o.items.push({x,y,type,id:oldId++,order:type==="altar"?order++:0,got:false})};
 const sign=(x,text)=>{if(n<=2)o.signs.push({x,text})};
-const foe=(type,x,required=false,y=G-36)=>{let boss=type==="boss",h=boss?88:type==="crystal"?54:type==="bat"?32:36,hp=boss?(n===5?18:34):type==="crystal"?5:2+Math.floor(n/3)+(required?1:0);o.enemies.push({type,x,y:boss||type==="crystal"?G-h:y,w:boss?94:40,h,hp,max:hp,min:x-(boss?105:80),maxX:x+(boss?180:80),dir:1,required,hit:0,fire:2,drop:5,baseY:y})};
+const foe=(type,x,required=false,y=G-36)=>{let boss=type==="boss",h=boss?88:type==="crystal"?54:type==="bat"?32:36,hp=boss?(n===5?24:48):Math.ceil((type==="crystal"?3:1)+n*.59)+(required?1:0);o.enemies.push({type,x,y:boss||type==="crystal"||type==="snail"||type==="frog"?G-h:y,w:boss?94:40,h,hp,max:hp,min:x-(boss?105:65+n*7),maxX:x+(boss?180:65+n*7),dir:1,required,hit:0,fire:2,drop:5,baseY:y,attack:0})};
 function hill(obj){let a=ground(150,G,G-100),b=ground(175,G-100);ground(150,G-100,G);ground(75);pf(b+20,G-170,120);item(b+65,G-198,"star");item(b+110,G-198,obj||"moon");item(b+140,G-128,"coin")}
 function tunnel(){let a=ground(465);wall(a+115,G-215,220,150);pf(a+22,G-75,85);pf(a+22,G-150,85);pf(a+24,G-215,90);item(a+195,G-28,"star");item(a+270,G-28,"coin");item(a+215,G-243,"moon");sign(a+70,"Pasadizo: explorá arriba y abajo")}
-function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.ladders.push({x:b+123,top:y});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
-function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65,a+300);item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
+function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower",requires:obj||null});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
+function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring",requires:obj||null});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
 function saws(c=2){let a=ground(c*155+145);for(let i=0;i<c;i++)o.saws.push({x:a+92+i*155,y:G-20,amp:n>2?20+n*2:0});item(a+165,G-28,"coin");item(x-40,G-28,"star");sign(a+60,"¡Serruchos! Saltá a tiempo")}
 function pit(g=140){ground(120);x+=g;let a=ground(145);item(a+70,G-28,"star")}
 function bridge(obj){ground(150);let b=x;x+=550+n*9;let c=ground(175);pf(b-35,G-23,115,c-b-45);item(c+45,G-28,"star");item(c+118,G-28,obj||"moon");sign(b-75,"Esperá el puente móvil")}
@@ -90,7 +90,7 @@ function crossing(variant=0){
  for(let [gap,y,width] of layout){
   if(variant===1){y=Math.min(305,Math.max(55,y+(k%2?15:-12)));gap=Math.max(70,gap-8);}
   x+=gap;let left=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1];
-  let moving=n>=3&&k===1&&n<7||n>=7&&k===2;
+  let moving=(n>=2&&k===1&&n<7)||(n>=7&&(k===2||k===5));
   let brittle=n>=4&&k===3||n>=8&&k===4;
   let surface={x:left,y,w:width,form,route:true,dx:moving?(n>=6?36:22):0,dy:moving?(n>=6?35:24):0};
   if(brittle)Object.assign(surface,{crumble:true,delay:n>=8?.78:1.15,fallAt:null});
@@ -98,7 +98,9 @@ function crossing(variant=0){
   // Stable rewards only, never on the moving or falling platform.
   if(k===0)extra(left+width/2,y-28,"moon");
   if(k===layout.length-1)extra(left+width/2,y-28,"star");
-  if(n>=5&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:20,r:n>=8?19:17,len:Math.min(245,y+25),phase:n*.7+variant});}
+  if(n>=3&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:Math.max(-35,y-185),r:n>=8?23:17,len:165,phase:n*.7+variant,rate:1.35+n*.08});}
+  if(n>=4&&k===0){o.hazards.push({type:"airSaw",x:left+width+52,y:y-44,r:18+n*.55,dx:26+n*3,dy:24,phase:k+n*.7,rate:1.1+n*.11});}
+  if(n>=6&&k===3){let altY=Math.min(310,y+135);let alt={x:left-30,y:altY,w:width+38,form,routeAlternate:true,dx:n>=8?24:0,dy:0};o.surfaces.push(alt);route.alternates??=[];route.alternates.push(alt);o.hazards.push({type:"pendulum",x:left+width/2,y:y-10,r:18+n*.3,len:94,phase:n*.8+variant,rate:1.25+n*.1});}
   if(n>=8&&k===4){o.hazards.push({type:"laser",x:left+width+10,y:Math.max(140,y-52),w:Math.max(60,layout[k+1][0]-25),h:10,phase:n*.42+variant});}
   k++;
  }
@@ -148,6 +150,51 @@ function villageZone(second=false){
  tree(base+(second?568:791),G,second?146:175,second?114:140,["sakura","pine","oak","willow","fruit","oak","pine","crystal","willow","twisted"][n-1],true);
  animal(base+(second?548:767),G-37,second?"Bimba":"Chispa",second?"Las ramas de este árbol son plataformas.":"¡Hay un tesoro en la copa del árbol!",second?"squirrel":"bird","#d7b88f");
  o.flags.push({x:base+19,active:false});
+}
+const lore=[
+ ["La Gran Estrella protegía las diez tierras. Una noche se apagó y cayó en pedacitos sobre el jardín.","Soy Pipa. Vi al rey partir hacia la torre aquella noche. No parecía un villano: parecía asustado.","Los recuerdos del reino viven en esas estrellas. Si las reunís, nadie olvidará quiénes éramos.","Antes, el jardín florecía hasta de noche. Ahora las sombras esconden sus raíces.","Los guardianes juraron custodiar la Estrella, pero el hechizo llegó también a ellos.","Los caracoles no eran enemigos. La oscuridad los volvió desconfiados y agresivos.","Las campanas de la próxima aldea pueden despertar a quienes olvidaron la luz.","Llevá nuestros recuerdos contigo, Michi. No estás solo en este viaje."],
+ ["Las tres campanas llamaban a los viajeros cuando caía la noche. Desde el eclipse, no suenan.","Mi abuela decía que la luz tenía tres voces: memoria, esperanza y valor.","El rey buscó una forma de detener el tiempo. Temía perder lo que amaba.","Cuando la corona tocó la Estrella, su luz se partió. Las sombras nacieron de ese miedo.","Una campana sola no basta; las tres juntas pueden abrir el camino del bosque.","Las tablas viejas ya no soportan el peso. El reino se está deshaciendo poco a poco.","Los guardianes del bosque todavía recuerdan la canción de las campanas.","Que vuelvan a sonar, Michi. Que todos sepan que todavía hay esperanza."],
+ ["Los guardianes del bosque eran nuestros amigos. Desde la caída de la Estrella, no nos reconocen.","Las raíces conservan voces antiguas. Dicen que el rey hizo un pacto con su propia sombra.","Liberar a un guardián no es destruirlo. Es romper la magia que lo aprisiona.","La oscuridad crece cuando alguien intenta guardar toda la luz para sí.","Los guardianes protegían una ruta hacia la montaña mecánica.","Las máquinas de la montaña distribuían la luz por todo el reino.","Si los tres guardianes despiertan, el bosque recordará el camino.","No olvides que incluso un monstruo puede tener un corazón asustado."],
+ ["Esta montaña albergaba el reloj que regulaba los amaneceres del reino.","Las máquinas dejaron de obedecer cuando la corona absorbió la Gran Estrella.","Tres palancas aún funcionan. Cada una puede devolver un latido al reloj.","El rey creyó que, si detenía el tiempo, jamás perdería a quienes quería.","Las prensas son parte del reloj roto. Se mueven sin escuchar a nadie.","La laguna guardaba la primera corona, antes de que la sombra la corrompiera.","Al otro lado de la torre no habrá retorno. Reuní lo que necesites antes de cruzar.","Poné el reloj en marcha, Michi. El reino merece un nuevo amanecer."],
+ ["El guardián de la laguna custodiaba una promesa: ninguna luz pertenece a un solo corazón.","Cuando el rey arrebató la Estrella, la laguna reflejó por primera vez una sombra sin dueño.","El guardián intentó detenerlo, pero la corona lo encerró en su propio reflejo.","Dicen que, al liberarlo, recuperarás una parte de la antigua magia del cielo.","La laguna no quiere venganza. Solo que su protector vuelva a ser libre.","Los pequeños gatitos huyeron al bosque cuando las aguas se oscurecieron.","Enfrentá al guardián con valentía. Bajo su hechizo sigue estando nuestro amigo.","Si el guardián despierta, sus patitas te enseñarán a alcanzar alturas imposibles."],
+ ["Los gatitos se escondieron entre las ramas cuando la sombra atravesó el bosque.","Escuchamos tres voces pequeñas. No pudieron encontrar el camino de regreso.","La luz que recuperaste en la laguna te permite saltar incluso en pleno aire.","El miedo del rey se extendió al reino entero. Muchos olvidaron que podían pedir ayuda.","Los fragmentos lunares viajaron hacia las islas suspendidas en el cielo.","Rescatar a los pequeños es recordar por qué vale la pena devolver la luz.","Las ramas guardan refugios. Mirá arriba y escuchá con atención.","Una vez a salvo los gatitos, seguí hacia el archipiélago. La luna te espera."],
+ ["Las islas celestes flotaban gracias a la luz lunar. Tres fragmentos siguen suspendidos allí.","El viento trae ecos de la noche en que la Estrella se quebró.","La luna no desapareció: dividió su luz para que la sombra no pudiera tomarla toda.","El rey busca esos fragmentos. Con ellos podría cerrar el reino para siempre.","Al recuperar los tres fragmentos, la luz volverá a señalar el camino de las minas.","Los cristales de las minas guardan la verdad de aquella noche.","No hay suelo bajo las nubes. La confianza también se aprende saltando.","Cuando vuelvas a ver la luna completa, recordarás el valor de este viaje."],
+ ["Estas minas eran el corazón luminoso del reino. Ahora los cristales obedecen a la corona.","Los centinelas fueron creados para proteger la luz, no para atacar a sus vecinos.","La Gran Estrella se alimentaba de los recuerdos compartidos, nunca del poder de un rey.","Los cristales registraron el pacto. La sombra le prometió al rey que nada cambiaría jamás.","Pero todo cambió: la corona lo convirtió en su prisionero.","Los tres centinelas sostienen el hechizo de las minas. Hay que liberarlos.","En el santuario existen tres altares que pueden deshacer el pacto.","Llevá esta verdad contigo: no se puede proteger la vida impidiendo que avance."],
+ ["Los altares representan memoria, esperanza y valor. Deben despertar en ese orden.","La corona no se romperá solo con fuerza. Hace falta recordar quién era el rey.","Antes de las sombras, él cuidaba a cada habitante del reino.","El primer altar conserva los recuerdos; el segundo, el futuro que aún es posible.","El tercero enciende la valentía necesaria para dejar ir el miedo.","El castillo está más allá del eclipse. Allí la sombra es más fuerte.","Los altares restaurarán la luz que la corona intentó encerrar.","Cuando enfrentes al rey, recordá: queremos liberarlo, no borrar su historia."],
+ ["Villa de la Corona fue la última aldea que el rey visitó antes del eclipse.","Lo vi llorar frente a la Gran Estrella. Tenía miedo de perder su hogar y a su familia.","La sombra le prometió un reino eterno y terminó encerrándolo dentro de su corona.","Todos los recuerdos que recuperaste son la luz que faltaba en este castillo.","El Rey Sombra es poderoso, pero su hechizo se sostiene en el miedo.","Las aldeas están esperando que el amanecer vuelva a cruzar sus ventanas.","No estás peleando solo. Cada vecino que conociste está contigo.","Rompé el hechizo de la corona, Michi. Que el rey vuelva a ver el cielo."]
+ ][n-1];
+function xiBonus(x,y,type){o.items.push({x,y,type,id:"v11-"+xiId++,got:false})}
+function expedition(){
+ // New terrain rather than merely stretching old sections. No extra mandatory mission targets.
+ let count=n-1;
+ for(let k=0;k<count;k++){
+  let a=ground(128);o.flags.push({x:a+38,active:false});
+  if((k+n)%3===0){
+   let b=ground(390+n*28);let types=["snail","frog","bat","spider","ghost","crystal"].slice(0,Math.min(6,2+Math.floor(n/2)));
+   foe(types[(k+n)%types.length],b+130,false,G-100);
+   if(n>=5)foe(types[(k+n+2)%types.length],b+315,false,G-115);
+   pf(b+55,G-83,96,0,0,"branch");pf(b+236,G-133,90,0,0,"crystal");xiBonus(b+280,G-161,"star");xiBonus(b+44,G-28,"gem");
+  }else if((k+n)%3===1){
+   let b=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1],steps=3+Math.floor(n/3),yy=G-65;
+   const route={name:"Paso de las sombras",start:o.surfaces.at(-1),steps:[]};
+   for(let j=0;j<steps;j++){
+    x+=Math.min(175,80+n*8+j*4);let y=G-[65,135,84,176,108,196][j%6],ww=Math.max(64,108-n*4);
+    let s={x,y,w:ww,form,route:true,dx:j===1?24+n*2:0,dy:j===1?24:0};
+    if(j===2&&n>=5)Object.assign(s,{crumble:true,delay:1.5-n*.06,fallAt:null});
+    o.surfaces.push(s);route.steps.push(s);x+=ww;
+    if(j===1&&n>=4)o.hazards.push({type:"airSaw",x:x+45,y:y-40,r:17+n*.6,dx:30,dy:26,rate:1+n*.12,phase:k});
+    if(j===3&&n>=6){o.surfaces.push({x:s.x-12,y:Math.min(306,y+105),w:ww+25,form,routeAlternate:true});o.hazards.push({type:"pendulum",x:s.x+ww/2,y:y-5,r:18,len:82,phase:k+n,rate:1.7})}
+    if(j===steps-1)xiBonus(s.x+ww/2,y-28,"star");
+   }
+   x+=115;let end=ground(155);route.end=o.surfaces.at(-1);o.routes.push(route);xiBonus(end+45,G-28,"gem");
+  }else{
+   let w=440+n*36;let b=ground(w);
+   let h1=G-85,h2=G-152;pf(b+62,h1,90,0,0,"branch");pf(b+210,h2,85,26,20,"crystal");
+   o.hazards.push({type:n<4?"rocks":"crusher",x:b+Math.round(w*.55),y:35,w:62,h:100,r:n<4?20:undefined,phase:k*.8+n*.3});
+   if(n>=7)o.hazards.push({type:"laser",x:b+75,y:G-56,w:w-150,h:10,phase:n*.4+k});
+   xiBonus(b+100,h1-28,"moon");xiBonus(b+w-50,G-28,"gem");
+  }
+ }
 }
 function house(){
  let a=ground(400),hx=a+105,hy=G-106;
@@ -214,20 +261,21 @@ case 1:hill();saws();mark();tunnel();arena(["snail"]);pit();branches();break;
 case 2:tower("chime",225);trail(1);hill("chime");arena(["frog"]);mark();trail(2);spring("chime");pit();break;
 case 3:arena(["snail"],true);trail(1);tunnel();arena(["frog"],true);mark();trail(2);branches();arena(["ghost"],true);break;
 case 4:tower("lever",245,true);trail(1);saws(3);tunnel();mark();trail(1);tower("lever",255);bridge();trail(1);spring("lever",245);break;
-case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);villageZone(true);boss();break;
+case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);expedition();villageZone(true);boss();break;
 case 6:branches("kitten");trail(2);tunnel();arena(["spider","frog"]);mark();trail(2);tower("kitten",260);islands("kitten");trail(1);break;
 case 7:islands("fragment");trail(1);bridge();arena(["bat","crystal"]);trail(1);mark();islands("fragment");trail(1);tower(null,240,true);bridge("fragment");trail(1);break;
 case 8:arena(["crystal"],true);trail(2);tunnel();tower(null,245,true);trail(1);arena(["crystal"],true);mark();trail(2);saws(3);bridge();trail(1);arena(["crystal"],true);break;
 case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);mark();tower("altar",250,true);trail(2);islands();spring("altar",260);trail(2);break;
-case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);villageZone(true);boss();break}
-if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10)villageZone(true);let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
+case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);expedition();villageZone(true);boss();break}
+if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let i=0;i<o.npcs.length;i++){let a=o.npcs[i];a.text=lore[i%lore.length];a.homeX=a.x;a.activity=["garden","sweep","read","carry","water","wander","repair","rest"][i%8];a.phase=i*.91+n*.6;a.range=a.activity==="wander"?25:a.activity==="carry"?14:0}for(let i=0;i<o.trees.length;i++){let tr=o.trees[i];if(!tr.style)tr.style=["oak","sakura","pine","willow","fruit","twisted","crystal"][(i+n)%7]}return o}
 function activeSurface(s,t){return !s.crumble||s.fallAt===null||t<s.fallAt}
 function pos(s,t){let q=(1-Math.cos(t*.73))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
 function hazardState(h,t){
  let phase=t+(h.phase||0);
  if(h.type==="crusher"){let q=phase%4.8,down=q<1.65?0:q<2.0?(q-1.65)/.35:q<2.65?1:q<3.45?1-(q-2.65)/.8:0;return {...h,y:h.y+down*(G-h.h-h.y),active:q>=1.65&&q<3.45,warn:q>=.85&&q<1.65,down}}
  if(h.type==="rocks"){let q=phase%4.4;return {...h,y:q<1.4?h.y:h.y+Math.min(G-h.r-h.y,(q-1.4)**2*370),active:q>=1.4&&q<2.55,warn:q>=.65&&q<1.4,show:q<2.55}}
- if(h.type==="pendulum"){let a=Math.sin(phase*1.65)*.86;return {...h,anchorX:h.x,anchorY:h.y,x:h.x+Math.sin(a)*h.len,y:h.y+Math.cos(a)*h.len,active:true}}
+ if(h.type==="airSaw")return {...h,x:h.x+Math.sin(phase*(h.rate||1.8))*(h.dx||0),y:h.y+Math.cos(phase*(h.rate||1.8))*(h.dy||0),active:true};
+ if(h.type==="pendulum"){let a=Math.sin(phase*(h.rate||1.65))*.86;return {...h,anchorX:h.x,anchorY:h.y,x:h.x+Math.sin(a)*h.len,y:h.y+Math.cos(a)*h.len,active:true}}
  if(h.type==="laser"){let q=phase%4.3;return {...h,active:q>=1.15&&q<2.45,warn:q>=.55&&q<1.15}}
  if(h.type==="wind"){let q=phase%5;return {...h,active:q>=1.3&&q<3.3,warn:q>=.8&&q<1.3}}
  return h
@@ -338,7 +386,10 @@ for(let x of o.pads){rect(x,G-10,68,10,3,"#79649c","#54436c");for(let i=0;i<3;i+
 for(let a of o.saws){let x=a.x+Math.sin(t*1.6)*a.amp;c.save();c.translate(x,a.y);c.rotate(t*5);poly(Array.from({length:32},(_,i)=>{let z=i*Math.PI/16,r=i%2?19:27;return[Math.cos(z)*r,Math.sin(z)*r]}),"#bfc6d7","#60536f");oval(0,0,14,14,"#efeaf4","#8b7892");oval(0,0,6,6,"#b37a9f","#745578");c.restore()}
 for(let h of o.hazards){
  let z=hazardState(h,t);
- if(z.type==="crusher"){
+ if(z.type==="airSaw"){
+ if(!visible(z.x-z.r,z.r*2))continue;
+ c.save();c.translate(z.x,z.y);c.rotate(t*5.2);poly(Array.from({length:32},(_,i)=>{let angle=i*Math.PI/16,r=i%2?z.r*.76:z.r;return [Math.cos(angle)*r,Math.sin(angle)*r]}),"#c9c4df","#655879");oval(0,0,z.r*.48,z.r*.48,"#ebe2f6","#85729b");oval(0,0,4,4,"#b17eaa");c.restore();
+ }else if(z.type==="crusher"){
  if(!visible(z.x,z.w))continue;
  line(z.x+z.w/2,0,z.x+z.w/2,z.y,"#514660",12);line(z.x+z.w/2,0,z.x+z.w/2,z.y,"#c3b4d5",6);
  rect(z.x-4,z.y,z.w+8,z.h,5,"#9386ae","#5c4b79");rect(z.x,z.y+8,z.w,z.h-18,3,"#c1b3d4","#75648c");
@@ -359,12 +410,15 @@ for(let h of o.hazards){
  txt(z.dir>0?"» » »":"« « «",z.x+z.w/2,z.y+23,22,"#566eaa",true);c.restore();
  }
 }
+for(let gate of o.oneWays||[]){if(visible(gate.x-40,80)){
+ let y=gate.y-22;rect(gate.x-34,y-15,67,19,5,"#fff0d6","#b79aab");txt("→",gate.x,y,18,"#8b659c",true);
+}}
 for(let a of o.signs){line(a.x,G-110,a.x,G,"#936e54",5);rect(a.x-126,G-153,252,46,8,"#fff1cc","#98734f");txt(a.text,a.x,G-125,13,"#795439",true)}
 for(let a of o.flags){let y=a.active?G-64:G-37;line(a.x,G,a.x,G-66,"#735881",3);poly([[a.x,y],[a.x+33,y+11],[a.x,y+23]],a.active?"#65b58a":"#dba2c8","#8c638b");txt(a.active?"✓":"E",a.x+10,y+15,13,"white",true)}
 for(let a of o.items){if(!visible(a.x))continue;let y=a.y+Math.sin(t*2+a.x)*2;if(a.type==="lever"||a.type==="altar"){rect(a.x-15,y+7,30,19,4,"#8b74ae","#604978");if(a.type==="lever"){line(a.x,y+9,a.x+(a.got?12:-10),y-8,"#655078",5);oval(a.x+(a.got?12:-10),y-8,7,7,a.got?"#62b183":"#d77b9e")}else{oval(a.x,y-3,14,15,a.got?["#dc80b0","#6bb59c","#ecc15a"][a.order]:"#a49db3");txt(a.order+1,a.x,y+2,14,"white",true)}if(!a.got)txt("E",a.x,y-24,12);continue}if(a.got)continue;if(a.type==="star")star(a.x,y,13);else if(a.type==="gem")poly([[a.x,y-15],[a.x+13,y-2],[a.x,y+14],[a.x-13,y-2]],"#9275de","#59418e");else if(a.type==="supply"){y-=210*(a.fall||0);rect(a.x-20,y-13,40,27,5,"#deb87c","#926a49");txt("💎",a.x,y+8,19);txt("+6",a.x,y-20,13)}else if(a.type==="moon"){oval(a.x,y,15,15,"#e2d9ff","#7761b9");oval(a.x+1,y,10,11,"#a89ae4");oval(a.x+6,y-4,8,9,"#e2d9ff")}else{oval(a.x,y,17,17,a.type==="coin"?"#ffdc8d":"#fff1dd","#ab84a1");txt(({coin:"🔔",chime:"🔔",fragment:"🌙",heart:"💗",shield:"🛡️",kitten:"🐱"})[a.type],a.x,y+8,25);if(a.type==="chime")star(a.x+15,y-14,5,"#d6b1ed")}}
 for(let a of o.npcs){
  if(!visible(a.x))continue;
- c.save();c.translate(a.x,a.y+20+Math.sin(t*2+a.x)*1.1);
+ let talking=o.dialogue?.npc===a,act=a.activity,anim=t*5+a.phase;let move=talking?0:Math.sin(anim);c.save();c.translate(a.x,a.y+20+(talking?0:Math.sin(t*2+a.x)*1.1));if(talking)c.scale(o.dialogue.face,1);
  let color=a.color,edge="#79617a",kind=a.kind||"cat";
  if(kind==="bird"||kind==="owl"){
   oval(0,4,15,16,color,edge);oval(-9,7,7,9,"#a993c2",edge);oval(9,7,7,9,"#a993c2",edge);
@@ -388,10 +442,21 @@ for(let a of o.npcs){
   if(kind==="raccoon"){oval(-7,-5,7,5,"#94839d");oval(7,-5,7,5,"#94839d")}
   face(0,-6,7,.93);rect(-11,11,22,5,2,"#d3a6c9");star(0,15,4);
  }
+ if(!talking){
+ if(act==="garden"||act==="water"){
+  c.save();c.translate(22,10);c.rotate(move*.22);rect(-6,-9,15,11,3,"#92b6be","#6e8a9a");line(9,-5,17,-12,"#789fae",4);oval(-9,-5,5,6,"#c0d7db","#789fae");c.restore();
+  for(let k=0;k<3;k++){let q=(t*2+k/3)%1;oval(39+q*7,4+q*15,1.7,3,"#a2c9de")}
+ }else if(act==="sweep"){line(12,0,28+move*9,21,"#93705a",3);poly([[23+move*9,13],[33+move*9,13],[36+move*9,21],[20+move*9,21]],"#d8b88e","#a48569");}
+ else if(act==="read"){poly([[-13,5],[0,8],[13,5],[13,17],[0,20],[-13,17]],"#faf0d9","#9b81a6");line(0,8,0,20,"#b69ab7",1);line(-9,11,-3,13,"#ad9ca9",1);line(3,13,9,11,"#ad9ca9",1)}
+ else if(act==="carry"){rect(10,3,17,15,3,"#caa37b","#9f7d68");line(10,8,27,8,"#ad896c",2);oval(18,1,4,4,"#d4bce7")}
+ else if(act==="repair"){line(15,8,25+move*4,-5+move*5,"#b38b70",4);rect(21+move*4,-11+move*5,11,6,2,"#ada0be","#746786");if(move>.75)star(32,4,4,"#f7d88d")}
+ else if(act==="wander"){oval(-6,18+move*2,5,3,color,edge);oval(6,18-move*2,5,3,color,edge)}
+ else if(act==="rest"){c.save();c.globalAlpha=.65;txt("z",20,-19+move*2,10,"#a187b6");txt("z",27,-28+move*2,8,"#a187b6");c.restore()}
+ }
  c.restore();
- let labelY=a.y-(kind==="rabbit"?56:43);rect(a.x-34,labelY,68,17,6,"#fff9ed","#b59bc4");txt(a.name,a.x,labelY+12,11,"#60466f",true);
+ let labelY=a.y-(kind==="rabbit"?56:43);
  let closest=o.npcs.filter(b=>Math.abs(b.x-p.x-17)<65&&Math.abs(b.y-p.y)<48).sort((b,d)=>Math.abs(b.x-p.x-17)-Math.abs(d.x-p.x-17))[0];
- if(closest===a){rect(a.x-39,labelY-22,78,18,6,"#efe1f8","#9f7cb9");txt("E · Hablar",a.x,labelY-9,11,"#60466f",true)}
+ if(closest===a&&!o.dialogue){rect(a.x-12,labelY-5,24,21,6,"#fff7e7","#b39bc9");txt("E",a.x,labelY+9,12,"#73538c",true)}
 }
 let x=o.length-60;rect(x-32,G-70,64,70,6,"#f4d7e4","#906593");poly([[x-42,G-68],[x,G-106],[x+42,G-68]],"#ae8ace","#6c4e8b");rect(x-14,G-40,28,40,8,ready?"#7bb994":"#9f89af","#634d76");txt(ready?"✓":"🔒",x,G-48,20);
 // Original vector sprites with the same outlines, cheeks and palette as Michi.
@@ -452,12 +517,15 @@ c.save();c.translate(p.x+17,p.y+20);c.scale(p.face,1);if(p.immune)c.globalAlpha=
 rect(10,10,365,30,8,"#fff8edee","#b59bc4");txt("Nivel "+n+" · "+th[0],192,30,15,"#5a406f",true);
 rect(W-155,10,145,30,7,"#fff8edee","#b59bc4");let progress=Math.min(1,(p.x+34)/o.length);rect(W-145,29,125,5,2,"#ddd0e6");rect(W-145,29,125*progress,5,2,"#a282c7");txt("Recorrido "+Math.floor(progress*100)+"%",W-82,24,11,"#60466f",true);
 if(o.dialogue){
- let a=o.dialogue.npc,x=Math.max(175,Math.min(W-175,a.x-cam)),y=G-137;
- rect(x-164,y-44,328,72,12,"#fff9ee","#a887b2");
- poly([[x-10,y+28],[x+12,y+28],[x,y+39]],"#fff9ee","#a887b2");
- txt(a.name,x,y-25,14,"#785593",true);
- let words=a.text.split(" "),lines=[],l="";for(let word of words){let next=l?l+" "+word:word;if(next.length>43&&l){lines.push(l);l=word}else l=next}if(l)lines.push(l);
- lines.forEach((line,i)=>txt(line,x,y-6+i*15,12,"#5d456e"));
+ let d=o.dialogue,a=d.npc,x=Math.max(220,Math.min(W-220,a.x-cam)),words=a.text.split(" "),lines=[],l="";
+ for(let word of words){let next=l?l+" "+word:word;if(next.length>49&&l){lines.push(l);l=word}else l=next}if(l)lines.push(l);
+ let h=56+lines.length*17,y=G-102-h;
+ c.save();c.globalAlpha=Math.min(1,.35+d.age*5);
+ rect(x-211,y,422,h,13,"#fff9ee","#a887b2");
+ poly([[x-10,y+h],[x+12,y+h],[x,y+h+12]],"#fff9ee","#a887b2");
+ txt(a.name,x,y+20,15,"#785593",true);
+ lines.forEach((line,i)=>txt(line,x,y+41+i*17,13,"#5d456e"));
+ txt("E · Continuar",x,y+h-8,10,"#947ba4");c.restore();
 }
 let boss=o.enemies.find(e=>e.type==="boss"&&e.hp);if(boss&&p.x>=boss.arena&&p.x<=boss.arena+860){let phase=boss.hp/boss.max<.34?3:boss.hp/boss.max<.67?2:1;txt((n===10?"Rey Sombra":"Guardián de la Laguna")+" · Fase "+phase,W/2,57,15,"#513763",true);rect(W/2-150,65,300,13,5,"#e6cee5","#855c85");rect(W/2-150,65,300*boss.hp/boss.max,13,5,"#c15a84");txt("💎 Próxima caja: "+Math.ceil(boss.drop)+" s",W/2,98,13)}
 if(injury){c.fillStyle="#ae527522";c.fillRect(0,0,W,H);oval(W/2,H/2,80,80,"#fff1f2bb");txt(injury.shield?"🛡️":"💔",W/2,H/2,65);txt(injury.shield?"Escudo perdido":"−1 corazón",W/2,H/2+55,24,"#a65377",true)}
@@ -530,26 +598,59 @@ function finish(){if(won)return;won=true;clear();let old=maxHP(),all=stars()===t
 const nearLadder=()=>o.ladders.find(l=>Math.abs(p.x+17-l.x)<32&&p.y+38>=l.top-3&&p.y<G);
 function up(){if(paused||shop||won||panel||cinema||injury)return;if(nearLadder()&&p.y+38>nearLadder().top+3&&!p.flight)return;if(p.flight)return;if(!p.ground&&coyote<=0&&profile.double&&!p.air){p.vy=-590;p.air=true}else buffer=.16}
 function nearNPC(){return o.npcs.filter(a=>Math.abs(a.x-p.x-17)<65&&Math.abs(a.y-p.y)<48).sort((a,b)=>Math.abs(a.x-p.x-17)-Math.abs(b.x-p.x-17))[0]}
-function use(){if(paused||shop||won||panel||cinema||injury)return;let a=o.items.find(a=>!a.got&&["lever","altar"].includes(a.type)&&Math.abs(a.x-p.x-17)<48&&Math.abs(a.y-p.y-19)<45);if(a){collect(a);return}let f=o.flags.find(f=>Math.abs(f.x-p.x-17)<55&&Math.abs(p.y+38-G)<40);if(f){f.active=true;checkpoint=f.x-17;msg("¡Bandera izada! Punto seguro guardado.");return}let npc=nearNPC();if(npc){o.dialogue={npc,until:t+5.5};msg(npc.name+": "+npc.text);return}msg("Acercate a un personaje, bandera, palanca o altar.")}
-function respawn(){for(let s of o.surfaces)if(s.crumble)s.fallAt=null;o.dialogue=null;p.x=checkpoint;p.y=G-38;p.vy=0;p.ground=true;p.surface=null;p.ladder=null;p.flight=p.barrier=0;p.air=false;p.immune=1.7;shots=[];bad=[];cam=Math.max(0,Math.min(o.length-W,p.x-W*.34))}
+function use(){if(paused||shop||won||panel||cinema||injury)return;if(o.dialogue){o.dialogue=null;clear();return}let a=o.items.find(a=>!a.got&&["lever","altar"].includes(a.type)&&Math.abs(a.x-p.x-17)<48&&Math.abs(a.y-p.y-19)<45);if(a){collect(a);return}let f=o.flags.find(f=>Math.abs(f.x-p.x-17)<55&&Math.abs(p.y+38-G)<40);if(f){f.active=true;checkpoint=f.x-17;msg("¡Bandera izada! Punto seguro guardado.");return}let npc=nearNPC();if(npc){o.dialogue={npc,age:0,duration:Math.max(4.8,Math.min(10,2+npc.text.length*.055)),face:p.x+17<npc.x?-1:1};clear();msg(npc.name+": "+npc.text);return}msg("Acercate a un personaje, bandera, palanca o altar.")}
+function respawn(){for(let gate of o.oneWays)if(checkpoint<gate.x-17)gate.passed=false;for(let s of o.surfaces)if(s.crumble)s.fallAt=null;o.dialogue=null;p.x=checkpoint;p.y=G-38;p.vy=0;p.ground=true;p.surface=null;p.ladder=null;p.flight=p.barrier=0;p.air=false;p.immune=1.7;shots=[];bad=[];cam=Math.max(0,Math.min(o.length-W,p.x-W*.34))}
 function hurt(fall=false){if(injury||!fall&&(p.immune>0||p.barrier>0))return false;let shield=!fall&&p.shield>0;if(shield)p.shield--;else p.hp--;injury={age:0,fall,shield};clear();hud();return true}
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function damage(e,d,special=false){if(!e.hp||e.hit>0)return false;if(e.armor&&!special)return true;e.hp=Math.max(0,e.hp-d);e.hit=.22;if(!e.hp&&e.type==="boss"){if(n===5&&!profile.double){profile.double=true;o.newDouble=true;save()}cinema={kind:"boss",age:0,boss:{...e},duration:7.8};o.dialogue=null;shots=[];bad=[];clear();msg("El hechizo comienza a romperse…")}hud();return true}
 function fire(){if(paused||shop||won||panel||cinema||injury||fireCD>0)return;if(!profile.ammo){msg("Sin balas: comprá munición o usá Q");return}profile.ammo--;fireCD=.25;shots.push({x:p.x+17+p.face*23,y:p.y+17,vx:p.face*540,vy:0,r:8,life:1.5,d:1+(profile.wear==="mage"&&perk()?1:0)});save();hud()}
 function special(){if(paused||shop||won||panel||cinema||injury||cd>0||skin().family==="normal")return;let f=skin().family,r=rank().power,range=f==="mage"?520+r*75+(profile.wear==="rose"&&perk()?180:0):160+r*40;let targets=o.enemies.filter(e=>e.hp&&e.hit<=0&&Math.hypot(e.x+e.w/2-p.x-17,e.y+e.h/2-p.y-19)<range).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));if(["mage","tiger"].includes(f)&&!targets.length){msg("No hay enemigos al alcance. Carga conservada.");return}cdMax=cd=recharge();if(f==="mage")shots.push({x:p.x+17,y:p.y+19,vx:0,vy:0,r:25,life:3,d:value(),target:targets[0],special:true});if(f==="tiger")for(let e of targets.slice(0,r+1)){damage(e,value(),true);if(cinema)break}if(f==="wing"){p.flight=value();p.ground=false;p.ladder=null}if(f==="guard"){p.barrier=value();p.barrierDamage=r+1+(profile.wear==="gold"&&perk()?2:0)}msg("¡Poder especial!");powerHud()}
-function enemyAI(e,dt){e.hit=Math.max(0,e.hit-dt);e.fire-=dt;let delta=p.x-e.x,near=Math.abs(delta)<250,speed=52+n*5;e.armor=e.type==="snail"&&Math.sin(t*1.6)>.72;if(e.type==="snail"&&!e.armor||["frog","ghost","bat","boss"].includes(e.type)){if(near&&e.type!=="boss")e.dir=delta>0?1:-1;e.x+=e.dir*speed*(e.type==="boss"?2.1:e.type==="bat"?1.5:1)*dt;if(e.x<e.min||e.x>e.maxX){e.x=Math.max(e.min,Math.min(e.maxX,e.x));e.dir*=-1}}if(e.type==="frog")e.y=G-e.h-Math.max(0,Math.sin(t*4))*80;if(e.type==="ghost")e.y=G-e.h-15+Math.sin(t*3)*14;if(e.type==="spider")e.y=G-e.h-(1+Math.cos(t*1.5))*90;if(e.type==="bat")e.y+=((near&&Math.sin(t*2)>.1?Math.min(G-e.h,p.y):e.baseY)-e.y)*dt*2;
-let shoot=(y,vx,vy=0)=>bad.push({x:e.x+e.w/2,y,vx,vy,life:4});if((e.type==="crystal"||e.type==="ghost"&&n>=6)&&Math.abs(delta)<350&&e.fire<=0){e.fire=2;shoot(e.y+e.h/2,Math.sign(delta||1)*230)}
-if(e.type==="boss"&&p.x>=e.arena&&p.x<=e.arena+860){let phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;e.drop-=dt;if(e.drop<=0){e.drop=8;if(o.items.filter(a=>a.type==="supply"&&!a.got).length<2)o.items.push({x:Math.max(e.arena+50,Math.min(e.arena+815,p.x+(p.x<e.x?-65:85))),y:G-28,type:"supply",fall:1,got:false});msg("¡Caja de 6 balas!") }if(e.fire<=0){e.fire=2-phase*.25;let d=Math.sign(delta||1);shoot(G-22,d*(220+phase*30));if(phase>=2)shoot(G-88,d*245);if(phase===3)shoot(G-50,d*210,-35)}}}
-function tick(dt){if(paused||shop||panel)return;if(cinema){cinema.age+=dt;if(cinema.kind==="boss"&&cinema.boss){let target=Math.max(0,Math.min(o.length-W,cinema.boss.x+cinema.boss.w/2-W/2));cam+=(target-cam)*Math.min(1,dt*3.8)}if(cinema.age>(cinema.kind==="final"?8:cinema.duration||7.8)){let c=cinema;cinema=null;if(c.after)c.after();else msg(n===10?"¡La sombra ha desaparecido! Buscá la salida.":"¡El guardián es libre! Buscá la salida.")}return}if(injury){injury.age+=dt;if(injury.age>.8){let i=injury;injury=null;if(p.hp<=0){p.hp=p.maxHp;respawn()}else if(i.fall)respawn();else p.immune=1.6;hud()}return}if(won)return;
+function enemyAI(e,dt){
+ e.hit=Math.max(0,e.hit-dt);e.fire-=dt;e.attack=Math.max(0,(e.attack||0)-dt);
+ let delta=p.x-e.x,near=Math.abs(delta)<(195+n*18),speed=44+n*8;
+ e.armor=e.type==="snail"&&Math.sin(t*(1.4+n*.12))>(.86-n*.045);
+ if(e.type==="snail"&&!e.armor||["frog","ghost","bat","boss"].includes(e.type)){
+  if(near&&e.type!=="boss")e.dir=delta>0?1:-1;
+  let phase=e.type==="boss"?(e.hp/e.max<.34?3:e.hp/e.max<.67?2:1):1;
+  let multiplier=e.type==="boss"?1.6+phase*.23:e.type==="bat"?1.28:e.type==="frog"&&e.attack>0?1.6:1;
+  if(e.type==="snail"&&n>=6&&near)multiplier=1.45;
+  e.x+=e.dir*speed*multiplier*dt;
+  if(e.x<e.min||e.x>e.maxX){e.x=Math.max(e.min,Math.min(e.maxX,e.x));e.dir*=-1}
+ }
+ if(e.type==="frog"){if(n>=4&&near&&e.fire<=0){e.attack=.7;e.fire=Math.max(1.1,3.2-n*.17)}e.y=G-e.h-Math.max(0,Math.sin(t*(3+n*.31)))*(65+n*6+(e.attack>0?22:0))}
+ if(e.type==="ghost")e.y=G-e.h-15+Math.sin(t*(2+n*.18))*(12+n*2);
+ if(e.type==="spider")e.y=G-e.h-(1+Math.cos(t*(1+n*.12)))*(64+n*5);
+ if(e.type==="bat")e.y+=((near&&Math.sin(t*(1.5+n*.18))>.12?Math.min(G-e.h,p.y):e.baseY)-e.y)*dt*(1.5+n*.22);
+ let shoot=(y,vx,vy=0)=>bad.push({x:e.x+e.w/2,y,vx,vy,life:3.5,source:e.type});
+ if((e.type==="crystal"||e.type==="ghost"&&n>=5||e.type==="spider"&&n>=7||e.type==="bat"&&n>=9)&&Math.abs(delta)<(270+n*12)&&e.fire<=0){
+  e.fire=Math.max(.95,3.0-n*.19);let v=155+n*14,d=Math.sign(delta||1);
+  let dy=p.y+19-(e.y+e.h/2),dx=Math.max(50,Math.abs(delta));shoot(e.y+e.h/2,d*v,Math.max(-140,Math.min(140,dy/dx*v)));
+  if(n>=9&&e.type==="crystal")shoot(e.y+e.h/2,d*v,-85);
+ }
+ if(e.type==="boss"&&p.x>=e.arena&&p.x<=e.arena+860){
+  let phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
+  e.drop-=dt;if(e.drop<=0){e.drop=n===10?7:8;if(o.items.filter(a=>a.type==="supply"&&!a.got).length<2)o.items.push({x:Math.max(e.arena+50,Math.min(e.arena+815,p.x+(p.x<e.x?-65:85))),y:G-28,type:"supply",fall:1,got:false});msg("¡Caja de 6 balas!")}
+  if(e.fire<=0){e.fire=(n===10?1.85:2.35)-phase*.23;let d=Math.sign(delta||1),v=185+n*9+phase*19;shoot(G-22,d*v);if(phase>=2)shoot(G-88,d*(v-20));if(phase===3)shoot(G-50,d*(v-35),-35);if(n===10&&phase===3)shoot(e.y+20,d*(v-55),65)}
+ }
+}
+function tick(dt){if(paused||shop||panel)return;if(o.dialogue){o.dialogue.age+=dt;if(o.dialogue.age>=o.dialogue.duration){o.dialogue=null;clear();msg("Continuá tu viaje, Michi.")}return}if(cinema){cinema.age+=dt;if(cinema.kind==="boss"&&cinema.boss){let target=Math.max(0,Math.min(o.length-W,cinema.boss.x+cinema.boss.w/2-W/2));cam+=(target-cam)*Math.min(1,dt*3.8)}if(cinema.age>(cinema.kind==="final"?8:cinema.duration||7.8)){let c=cinema;cinema=null;if(c.after)c.after();else msg(n===10?"¡La sombra ha desaparecido! Buscá la salida.":"¡El guardián es libre! Buscá la salida.")}return}if(injury){injury.age+=dt;if(injury.age>.8){let i=injury;injury=null;if(p.hp<=0){p.hp=p.maxHp;respawn()}else if(i.fall)respawn();else p.immune=1.6;hud()}return}if(won)return;
 let old=t;t+=dt;
 for(let s of o.surfaces)if(s.crumble&&s.fallAt!==null&&t>=s.fallAt+4.5)s.fallAt=null;
 if(p.surface&&!activeSurface(p.surface,t)){p.ground=false;p.surface=null;coyote=0;p.vy=Math.max(30,p.vy)}
-if(o.dialogue&&t>o.dialogue.until)o.dialogue=null;
+for(let a of o.npcs){a.x=a.homeX+Math.sin(t*.8+a.phase)*a.range;}
+
 cd=Math.max(0,cd-dt);fireCD=Math.max(0,fireCD-dt);p.immune=Math.max(0,p.immune-dt);p.barrier=Math.max(0,p.barrier-dt);powerHud();let was=p.ground;if(p.ground&&p.surface){let a=pos(p.surface,old),b=pos(p.surface,t);p.x+=b.x-a.x;p.y+=b.y-a.y}
 let l=p.ladder||nearLadder();if(l&&!p.flight&&((keys.up&&p.y+38>l.top+2)||(keys.down&&p.y+38<G-2)))p.ladder=l;
 let bottom=p.y+38;if(p.ladder){l=p.ladder;p.x=l.x-17;p.vy=0;p.y=Math.max(l.top-38,Math.min(G-38,p.y+((keys.down?1:0)-(keys.up?1:0))*180*dt));p.ground=false;if((keys.up&&p.y+38<=l.top+.1)||(keys.down&&p.y+38>=G-.1)){p.ladder=null;p.ground=true;was=true;p.air=false}else if((keys.left||keys.right)&&!keys.up&&!keys.down){p.ladder=null;p.ground=false;was=false}}
 if(!p.ladder){let ox=p.x,oy=p.y,speed=265*(profile.wear==="normal"&&perk()?1.12:1)*(profile.wear==="moon"&&perk()&&p.flight?1.3:1);if(keys.left){p.x-=speed*dt;p.face=-1}if(keys.right){p.x+=speed*dt;p.face=1}for(let h of o.hazards){if(h.type!=="wind")continue;let z=hazardState(h,t);if(z.active&&hit(p,z))p.x+=z.dir*(65+n*4)*dt}
-p.x=Math.max(0,Math.min(o.length-34,p.x));for(let b of o.walls)if(p.y+38>b.y+2&&p.y<b.y+b.h-1){if(ox+34<=b.x+2&&p.x+34>b.x)p.x=b.x-34;else if(ox>=b.x+b.w-2&&p.x<b.x+b.w)p.x=b.x+b.w}
+p.x=Math.max(0,Math.min(o.length-34,p.x));
+for(let gate of o.oneWays){
+ let required=o.items.find(a=>!a.got&&a.type===gate.requires&&a.x>=gate.wallX&&a.x<=gate.wallX+105&&Math.abs(a.y-(gate.y-28))<4);
+ if(required&&["chime","lever","altar","kitten","fragment"].includes(required.type)&&ox<gate.x-17&&p.x>=gate.x-17){p.x=gate.x-17-.1;msg("Antes de cruzar, completá la misión de esta torre.");}
+ if(gate.passed&&ox>=gate.x-17&&p.x<gate.x-17)p.x=gate.x-17;
+ if(!required&&p.x>=gate.x-17&&p.y+38>gate.y+65)gate.passed=true;
+}
+for(let b of o.walls)if(p.y+38>b.y+2&&p.y<b.y+b.h-1){if(ox+34<=b.x+2&&p.x+34>b.x)p.x=b.x-34;else if(ox>=b.x+b.w-2&&p.x<b.x+b.w)p.x=b.x+b.w}
 coyote=p.ground?.12:Math.max(0,coyote-dt);buffer=Math.max(0,buffer-dt);let jumped=false;if(buffer&&coyote){p.vy=-620;p.ground=false;p.air=false;buffer=coyote=0;jumped=true}bottom=p.y+38;if(p.flight>0){p.flight=Math.max(0,p.flight-dt);p.vy=keys.down?110:keys.up?-185:-70}else p.vy+=1180*dt;p.y=Math.max(-100,p.y+p.vy*dt);if(p.vy<0)for(let b of o.walls)if(p.x+31>b.x&&p.x+3<b.x+b.w&&oy>=b.y+b.h-2&&p.y<b.y+b.h){p.y=b.y+b.h;p.vy=0}
 p.ground=false;p.surface=null;if(p.vy>=0){let foot=p.x+17,a=o.surfaces.filter(s=>activeSurface(s,t)).map(s=>pos(s,t)).filter(s=>{if(s.ground?foot<s.x||foot>s.x+s.w:p.x+31<=s.x||p.x+3>=s.x+s.w)return false;let y=height(s,foot);return s.ground&&was&&!jumped&&Math.abs(bottom-y)<13||bottom<=y+2&&p.y+38>=y}).sort((a,b)=>height(a,foot)-height(b,foot))[0];if(a){p.y=height(a,foot)-38;p.vy=0;p.ground=true;p.surface=a.source;p.air=false;if(a.source.crumble&&a.source.fallAt===null){a.source.fallAt=t+a.source.delay;msg("¡La plataforma tiembla! Saltá antes de que caiga.")}}}
 if(p.ground&&p.y+38>=G-2&&o.pads.some(x=>p.x+17>x&&p.x+17<x+68)){p.vy=-960;p.ground=false;p.surface=null;coyote=0}}
@@ -560,11 +661,11 @@ for(let h of o.hazards){let z=hazardState(h,t);if(!z.active||z.type==="wind")con
  if(collision&&hurt())return
 }
 for(let s of o.saws)if(Math.hypot(p.x+17-s.x-Math.sin(t*1.6)*s.amp,p.y+22-s.y)<35&&hurt())return;
-for(let e of o.enemies){if(!e.hp)continue;enemyAI(e,dt);if(hit(p,e)){if(p.barrier){damage(e,p.barrierDamage,true);if(cinema)return}else if(p.vy>=0&&bottom<=e.y+15){damage(e,1+(skin().family==="tiger"&&rank().power>=2?1:0)+(profile.wear==="tabby"&&perk()?1:0),true);p.y=e.y-38;p.vy=-490;p.air=false;if(cinema)return}else if(!e.hit&&hurt())return}}
+for(let e of o.enemies){if(!e.hp||Math.abs(e.x-p.x)>1100)continue;enemyAI(e,dt);if(hit(p,e)){if(p.barrier){damage(e,p.barrierDamage,true);if(cinema)return}else if(p.vy>=0&&bottom<=e.y+15){damage(e,1+(skin().family==="tiger"&&rank().power>=2?1:0)+(profile.wear==="tabby"&&perk()?1:0),true);p.y=e.y-38;p.vy=-490;p.air=false;if(cinema)return}else if(!e.hit&&hurt())return}}
 for(let s of shots){if(s.target?.hp){let dx=s.target.x+s.target.w/2-s.x,dy=s.target.y+s.target.h/2-s.y,d=Math.hypot(dx,dy)||1;s.vx=dx/d*720;s.vy=dy/d*720}s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(!s.special&&o.walls.some(b=>s.x>b.x&&s.x<b.x+b.w&&s.y>b.y&&s.y<b.y+b.h)){s.life=0;continue}for(let e of o.enemies)if(e.hp&&hit({x:s.x-s.r,y:s.y-s.r,w:2*s.r,h:2*s.r},e)&&damage(e,s.d,s.special)){s.life=0;break}if(cinema)return}shots=shots.filter(s=>s.life>0);
-for(let s of bad){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(hit({x:s.x-10,y:s.y-10,w:20,h:20},p)){s.life=0;if(hurt())return}}bad=bad.filter(s=>s.life>0);
+for(let s of bad){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(o.walls.some(b=>s.x>b.x&&s.x<b.x+b.w&&s.y>b.y&&s.y<b.y+b.h)){s.life=0;continue}if(hit({x:s.x-10,y:s.y-10,w:20,h:20},p)){s.life=0;if(hurt())return}}bad=bad.filter(s=>s.life>0);
 for(let a of o.items){if(a.fall>0)a.fall=Math.max(0,a.fall-dt);if(!a.got&&!a.fall&&!["altar","lever"].includes(a.type)&&Math.abs(a.x-p.x-17)<30&&Math.abs(a.y-p.y-19)<34)collect(a)}
-if(p.x>o.length-85&&p.ground&&p.y+38>=G-2){if(ready())finish();else msg("La salida está cerrada. Completá la misión.")}let f=o.flags.find(f=>!f.active&&Math.abs(f.x-p.x-17)<55&&Math.abs(p.y+38-G)<40);if(f)msg("E · Izar bandera");let npc=nearNPC();if(npc&&!o.dialogue&&!f)msg("E · Hablar con "+npc.name);cam+=(Math.max(0,Math.min(o.length-W,p.x-W*.34))-cam)*Math.min(1,dt*9)}
+if(p.x>o.length-85&&p.ground&&p.y+38>=G-2){if(ready())finish();else msg("La salida está cerrada. Completá la misión.")}let f=o.flags.find(f=>!f.active&&Math.abs(f.x-p.x-17)<55&&Math.abs(p.y+38-G)<40);if(f)msg("E · Izar bandera");let npc=nearNPC();if(npc&&!o.dialogue&&!f)msg("E · Hablar");cam+=(Math.max(0,Math.min(o.length-W,p.x-W*.34))-cam)*Math.min(1,dt*9)}
 function loop(now){let dt=last?Math.min(.033,(now-last)/1000):0;last=now;tick(dt);render(ctx,{o,p,t,cam,n,skin:skin(),rank:rank().power,perk:perk(),ready:ready(),shots,bad,paused,shop,cinema,injury,keys});requestAnimationFrame(loop)}
 function pause(){if(panel||cinema||won||shop)return;paused=!paused;clear();$("pause").textContent=paused?"▶":"Ⅱ";focus()}
 function cycle(){let a=profile.owned;profile.wear=a[(a.indexOf(profile.wear)+1)%a.length];save();hud();powerHud()}
