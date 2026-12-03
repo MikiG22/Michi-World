@@ -16,7 +16,6 @@ c.save();c.translate(-cam,0);let visible=(x,w=100)=>x+w>=cam-100&&x<=cam+W+100;
 for(let tr of o.trees){
  if(!visible(tr.x-tr.w/2,tr.w))continue;
  let {x,y,h,w,decor}=tr,leaf=["#78a982","#9ebc85","#7cba9b","#9d99bf","#80b4a6","#78a583","#b2b9dd","#9a9bb9","#98a1c4","#ad90c0"][n-1];
- line(x,y,x,y-h*.77,decor?13:31,"#785e64");
  // wood outline and lighter central bark
  line(x,y,x,y-h*.77,"#86614d",decor?15:34);line(x-4,y-4,x-4,y-h*.70,"#b3876e",decor?4:8);
  line(x,y-h*.47,x-w*.28,y-h*.72,"#88624e",8);line(x,y-h*.50,x+w*.31,y-h*.76,"#88624e",8);
