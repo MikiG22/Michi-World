@@ -25,9 +25,9 @@ export const levels=[
 ["Santuario de los eclipses","#7d85b6","#dbc4e8","#9293c2","🌙","Encendé los altares en orden con E.","altar",3],
 ["Castillo del Rey Sombra","#a88bc3","#efd0e6","#a58bb6","🌸","Derrotá al Rey Sombra y devolvé la luz al reino.","boss",1]];
 export function build(n){
-let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],length:0},x=0,order=0,oldId=0,newId=0;
+let o={surfaces:[],walls:[],ladders:[],pads:[],saws:[],items:[],enemies:[],flags:[],signs:[],houses:[],npcs:[],trees:[],hazards:[],routes:[],length:0},x=0,order=0,oldId=0,newId=0,ixId=0;
 const ground=(w,y=G,y2=y)=>{let a=x;o.surfaces.push({x:a,w,y,y2,ground:true});x+=w;return a};
-const pf=(x,y,w,dx=0,dy=0)=>o.surfaces.push({x,y,w,dx,dy});
+const pf=(x,y,w,dx=0,dy=0,form)=>o.surfaces.push({x,y,w,dx,dy,form});
 const wall=(x,y,w,h)=>{let b={x,y,w,h,solid:true};o.walls.push(b);o.surfaces.push(b)};
 const item=(x,y,type)=>{if(type)o.items.push({x,y,type,id:oldId++,order:type==="altar"?order++:0,got:false})};
 const sign=(x,text)=>{if(n<=2)o.signs.push({x,text})};
@@ -57,6 +57,42 @@ const village=[
 ["Templo de la luna","Nox","Las trampas tienen un ritmo. Observá antes de saltar."],
 ["Posada del castillo","Drako","¡Ya casi llegaste! Guardá munición para el Rey Sombra."]
 ][n-1];
+const extra=(x,y,type)=>o.items.push({x,y,type,id:"v9-"+ixId++,got:false});
+function crossing(variant=0){
+ const layout=[
+ [[82,280,125],[84,210,118],[100,268,132]],
+ [[105,265,103],[116,174,86],[115,232,93],[104,295,100]],
+ [[118,258,92],[129,145,75],[135,200,82],[130,112,82],[115,258,90]],
+ [[134,265,86],[123,165,75],[135,72,75],[145,190,80],[128,282,78]],
+ [[135,260,76],[142,150,68],[134,65,76],[153,205,75],[142,282,79]],
+ [[135,245,84],[144,120,68],[150,205,68],[150,65,76],[160,245,68],[125,285,76]],
+ [[145,265,73],[155,98,67],[170,185,64],[162,65,65],[156,238,72],[155,285,70]],
+ [[157,266,70],[155,68,62],[175,185,60],[170,58,62],[175,220,64],[156,282,70]],
+ [[160,260,66],[165,65,59],[181,195,59],[175,50,62],[180,210,58],[172,288,65]],
+ [[165,265,65],[172,60,56],[188,192,55],[186,46,58],[192,222,55],[175,285,60],[165,162,64]]
+ ][n-1];
+ let a=ground(130),route={name:["Sendero de pétalos","Escalones del cielo","Barranco del bosque","Engranajes suspendidos","Risco de la laguna","Copa de los árboles","Islas del viento","Abismo de cristales","Escalera del eclipse","El vacío del castillo"][n-1],start:o.surfaces.at(-1),steps:[]};
+ o.flags.push({x:a+40,active:false});
+ o.signs.push({x:a+62,text:n>=8?"Salto doble · calculá el momento":n>=4?"¡Sin suelo! Saltá entre las islas":"Saltá de isla en isla"});
+ let k=0;
+ for(let [gap,y,width] of layout){
+  if(variant===1){y=Math.min(305,Math.max(55,y+(k%2?15:-12)));gap=Math.max(70,gap-8);}
+  x+=gap;let left=x,form=["petal","cloud","branch","gear","lily","branch","cloud","crystal","moon","castle"][n-1];
+  let moving=n>=3&&k===1&&n<7||n>=7&&k===2;
+  let brittle=n>=4&&k===3||n>=8&&k===4;
+  let surface={x:left,y,w:width,form,route:true,dx:moving?(n>=6?36:22):0,dy:moving?(n>=6?35:24):0};
+  if(brittle)Object.assign(surface,{crumble:true,delay:n>=8?.78:1.15,fallAt:null});
+  o.surfaces.push(surface);route.steps.push(surface);x+=width;
+  // Stable rewards only, never on the moving or falling platform.
+  if(k===0)extra(left+width/2,y-28,"moon");
+  if(k===layout.length-1)extra(left+width/2,y-28,"star");
+  if(n>=5&&k===2){let hx=left+width+48;o.hazards.push({type:"pendulum",x:hx,y:20,r:n>=8?19:17,len:Math.min(245,y+25),phase:n*.7+variant});}
+  if(n>=8&&k===4){o.hazards.push({type:"laser",x:left+width+10,y:Math.max(140,y-52),w:Math.max(60,layout[k+1][0]-25),h:10,phase:n*.42+variant});}
+  k++;
+ }
+ x+=n>=8?150:115;let b=ground(145);route.end=o.surfaces.at(-1);o.routes.push(route);
+ extra(b+47,G-28,"gem");if(n>=5)extra(b+100,G-28,"heart");
+}
 function house(){
  let a=ground(400),hx=a+105,hy=G-106;
  o.houses.push({x:hx,y:hy,w:150,name:village[0],kind:n});
@@ -116,7 +152,7 @@ function trail(count){
  }
 }
 
-ground(270);item(52,G-28,"gem");item(115,G-28,"star");item(194,G-28,"coin");sign(140,"↑ Saltar / trepar · X disparar");house();
+ground(270);item(52,G-28,"gem");item(115,G-28,"star");item(194,G-28,"coin");sign(140,"↑ Saltar / trepar · X disparar");house();crossing();
 switch(n){
 case 1:hill();saws();mark();tunnel();arena(["snail"]);pit();branches();break;
 case 2:tower("chime",225);trail(1);hill("chime");arena(["frog"]);mark();trail(2);spring("chime");pit();break;
@@ -127,8 +163,8 @@ case 6:branches("kitten");trail(2);tunnel();arena(["spider","frog"]);mark();trai
 case 7:islands("fragment");trail(1);bridge();arena(["bat","crystal"]);trail(1);mark();islands("fragment");trail(1);tower(null,240,true);bridge("fragment");trail(1);break;
 case 8:arena(["crystal"],true);trail(2);tunnel();tower(null,245,true);trail(1);arena(["crystal"],true);mark();trail(2);saws(3);bridge();trail(1);arena(["crystal"],true);break;
 case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);mark();tower("altar",250,true);trail(2);islands();spring("altar",260);trail(2);break;
-case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);boss();break}
-let a=ground(220);item(a+58,G-28,"star");o.length=x;return o}
+case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);boss();break}
+if(n>=7&&n<10)crossing(1);let a=ground(220);item(a+58,G-28,"star");o.length=x;return o}
 export function activeSurface(s,t){return !s.crumble||s.fallAt===null||t<s.fallAt}
 export function pos(s,t){let q=(1-Math.cos(t*.73))/2;return {...s,x:s.x+(s.dx||0)*q,y:s.y+(s.dy||0)*q,source:s}}
 export function hazardState(h,t){
