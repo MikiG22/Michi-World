@@ -85,8 +85,8 @@ function ridge(w){
 function brokenBridge(w,wind=false){
  ground(92);let a=x,gap=w-200; x+=gap;let b=ground(108);
  let count=Math.max(2,Math.ceil(gap/125));for(let i=0;i<count;i++){
- let xx=a+(i+.5)*gap/count-39,y=G-50-(i%2)*46;
- crumble(xx,y,78);if(i===Math.floor(count/2))bonus(xx+39,y-28,"star");
+ let width=Math.max(65,96-n*3-(i%3)*3),xx=a+(i+.5)*gap/count-width/2,y=G-(n>=7?[50,110,70,126][i%4]:[50,96,65][i%3]);
+ crumble(xx,y,width);if(i===Math.floor(count/2))bonus(xx+width/2,y-28,"star");
  }
  if(wind)o.hazards.push({type:"wind",x:a-12,y:G-225,w:gap+24,h:280,phase:0,dir:n%2?1:-1});
  bonus(b+56,G-28,"coin");
