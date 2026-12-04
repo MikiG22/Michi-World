@@ -539,10 +539,13 @@ function drawGardenTerrain(left,top,size,detail=true,platforms=worldModule.garde
  // Raised earth sides first, so connecting platforms form continuous walls.
  for(const p of platforms){c.fillStyle="#aa795b";c.fillRect(p.x,p.y+1.1,p.w,p.h+1.6);}
  for(const p of platforms){const g=c.createLinearGradient(p.x,p.y,p.x,p.y+p.h);g.addColorStop(0,"#c7dc8d");g.addColorStop(1,"#a3c77a");c.fillStyle=g;c.fillRect(p.x,p.y,p.w,p.h);}
- // Draw only exposed edges. Each line is derived from the actual platform collision rectangle.
+ // Merge continuous exposed edges into single strokes for smooth gameplay.
+ function runs(length,test,draw){let first=-1;for(let i=0;i<=length;i++){let yes=i<length&&test(i+.5);if(yes&&first<0)first=i;else if(!yes&&first>=0){draw(first,i);first=-1}}}
  for(const p of platforms){
-  for(let i=0;i<p.w;i++){let x=p.x+i+.5;if(!solid(x,p.y-.5)){line(x-.5,p.y,x+.5,p.y,grassEdge,.6);line(x-.5,p.y+.8,x+.5,p.y+.8,"#dae9a2",.45);}if(!solid(x,p.y+p.h+.5)){line(x-.5,p.y+p.h,x+.5,p.y+p.h,grassEdge,.75);line(x-.5,p.y+p.h+1.6,x+.5,p.y+p.h+1.6,"#93664e",.45);if(i%2===0)oval(x,p.y+p.h-.75,1.15,.85,"#a2c579");}}
-  for(let i=0;i<p.h;i++){let y=p.y+i+.5;if(!solid(p.x-.5,y))line(p.x,y-.5,p.x,y+.5,grassEdge,.65);if(!solid(p.x+p.w+.5,y))line(p.x+p.w,y-.5,p.x+p.w,y+.5,grassEdge,.65);}
+  runs(p.w,u=>!solid(p.x+u,p.y-.5),(a,b)=>{line(p.x+a,p.y,p.x+b,p.y,grassEdge,.6);line(p.x+a,p.y+.8,p.x+b,p.y+.8,"#dae9a2",.45)});
+  runs(p.w,u=>!solid(p.x+u,p.y+p.h+.5),(a,b)=>{line(p.x+a,p.y+p.h,p.x+b,p.y+p.h,grassEdge,.75);line(p.x+a,p.y+p.h+1.6,p.x+b,p.y+p.h+1.6,"#93664e",.45);for(let u=a+1;u<b;u+=3.5)oval(p.x+u,p.y+p.h-.75,1.15,.85,"#a2c579")});
+  runs(p.h,u=>!solid(p.x-.5,p.y+u),(a,b)=>line(p.x,p.y+a,p.x,p.y+b,grassEdge,.65));
+  runs(p.h,u=>!solid(p.x+p.w+.5,p.y+u),(a,b)=>line(p.x+p.w,p.y+a,p.x+p.w,p.y+b,grassEdge,.65));
  }
  if(detail){
   function flower(x,y){for(let i=0;i<5;i++){let a=i*Math.PI*2/5-Math.PI/2;oval(x+Math.cos(a)*1.05,y+Math.sin(a)*1.05,.95,.95,"#fff4df");}oval(x,y,.75,.75,"#e9b950");}
