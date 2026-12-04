@@ -263,7 +263,7 @@ function challenge(kind){
   const span=460+n*10,rope={x:b-45,y:75,len:155,travel:span+90,phase:n*.2};
   o.ropes.push(rope);x=b+span;let end=ground(175);
   o.hazards.push({type:"pendulum",x:b+span*.54,y:30,len:225,r:15+n*.45,rate:1.25+n*.06,phase:n*.4});
-  pf(b+span*.45,310,78,0,0,form);reward(end+65,G-28,"moon");
+  reward(end+65,G-28,"moon");
   o.signs.push({x:a+25,text:"Saltá al agarre · E para colgarte"});
  }else{
   // Collect blocks at the bank; use E on each glowing socket to build the bridge.
