@@ -88,17 +88,17 @@ function tunnel(extra=false){
  rock(left,-160,right-left,270);
  if(n===1&&!extra){
   m.columnPuzzle=true;m.sequence=[2,0,3,1];m.input=[];m.solved=false;m.opening=false;m.openAge=0;m.feedback=0;
-  const layouts=[[270,48,-1],[355,48,1],[445,48,-1],[535,48,1]];
+  const layouts=[[292,48,-1],[377,48,1],[462,48,-1],[547,48,1]];
   const symbols=["flor","huella","luna","estrella"];
   layouts.forEach(([xx,ww,dir],i)=>{
    const gate={x:left+xx,y:110,w:ww,h:G-110,solid:true,mazeRock:true,tunnelColumn:true,direction:dir,disabled:false,columnNumber:i+1};
-   const lever={x:left+65+i*50,y:G-26,type:"lever",id:"tunnel-column-"+i,got:false,mechanism:o.mechanisms.length,tunnelColumn:true,columnNumber:i+1,label:"ABCD"[i],symbol:symbols[i]};
+   const lever={x:left+55+i*52,y:G-26,type:"lever",id:"tunnel-column-"+i,got:false,mechanism:o.mechanisms.length,tunnelColumn:true,columnNumber:i+1,label:"ABCD"[i],symbol:symbols[i]};
    const mech={lever,gate,platform:{disabled:true},active:false,columnPuzzle:true,progress:0,direction:dir,closedY:110,delay:i*.26};
    o.walls.push(gate);o.surfaces.push(gate);m.blocks.push(gate);o.items.push(lever);o.mechanisms.push(mech);
   });
-  o.hazards.push({type:"thorns",x:left+326,y:G-15,w:18,h:15});
-  o.mazes.push(m);item(left+337,G-70,"star");item(left+423,G-28,"coin");item(left+610,G-28,"moon");
-  sign(a+35,"Pasadizo de raíces|Descifrá el orden de las cuatro palancas");
+  o.hazards.push({type:"thorns",x:left+346,y:G-15,w:18,h:15});
+  o.mazes.push(m);item(left+355,G-70,"star");item(left+438,G-28,"coin");item(left+610,G-28,"moon");
+  sign(a+35,"Pasadizo de raíces|Las cuatro palancas están al comienzo");
   return;
  }
  let style=n===1?0:(n+(extra?3:0))%5;let layout=[[[100,110,70,135],[230,268,62,82],[355,110,72,128],[490,257,64,93]],[[85,110,85,110],[205,290,95,60],[330,110,70,155],[490,240,95,110]],[[95,240,70,110],[220,110,100,120],[365,275,85,75],[505,110,65,135]],[[110,110,50,155],[240,255,100,95],[385,110,60,100],[505,285,80,65]],[[90,285,100,65],[230,110,90,140],[370,245,70,105],[510,110,85,120]]][style];for(let [xx,yy,ww,hh] of layout){if(yy===110)hh=Math.min(hh,100);else if(yy>220){yy=Math.max(yy,270);hh=G-yy;}rock(left+xx,yy,ww,hh);}o.hazards.push({type:"thorns",x:left+176,y:G-15,w:18,h:15});pf(left+310,250,75,0,0,"branch");
@@ -790,11 +790,15 @@ if(m.paw){
  }
  let yy=Math.max(0,b.y),hh=b.y+b.h-yy;rect(b.x,yy,b.w,hh,2,"#927460","#6e574e");for(let k=0;k<b.w;k+=24){line(b.x+k,yy+5,b.x+k+8,Math.min(yy+hh-4,yy+22),"#b99c82",2);}if(b.y<0){line(b.x,110,b.x+b.w,110,"#6e8867",8);for(let k=0;k<b.w;k+=42)line(b.x+k,110,b.x+k+9,130,"#98785c",3);} }
  if(m.columnPuzzle){
-  const cx=m.x+140,cy=166;
-  rect(cx-108,cy-27,216,74,9,"#f2d9dd","#a2877c");
-  txt(m.solved?"¡Combinación correcta!":"Descifrá la combinación",cx,cy-7,13,"#795a54",true);
-  txt("☾   →   ✿   →   ★   →   🐾",cx,cy+14,19,"#855e80",true);
-  for(let i=0;i<4;i++){let col=m.solved||i<m.input.length?"#8ab99a":m.feedback>0?"#dc9ba7":"#c1acaa";oval(cx-24+i*16,cy+32,5,5,col,"#977b76");}
+  const cx=m.x+133,cy=166;
+  // Separate control station: a single accessible bank, entirely before the first column.
+  rect(m.x+29,G-44,211,44,6,"#bca3c5","#80678d");
+  rect(m.x+32,G-44,205,8,3,"#e4d2ec","#a58eb4");
+  rect(cx-112,cy-30,224,84,9,"#f2d9dd","#a2877c");
+  txt("4 PALANCAS · A B C D",cx,cy-12,13,"#795a54",true);
+  txt(m.solved?"¡Combinación correcta!":"Descifrá la combinación",cx,cy+4,12,"#795a54",true);
+  txt("☾   →   ✿   →   ★   →   🐾",cx,cy+24,18,"#855e80",true);
+  for(let i=0;i<4;i++){let col=m.solved||i<m.input.length?"#8ab99a":m.feedback>0?"#dc9ba7":"#c1acaa";oval(cx-24+i*16,cy+43,5,5,col,"#977b76");}
   if(m.opening){rect(m.x+267,140,310,29,7,"#f7e2c9","#a2877c");txt("¡Pasadizo desbloqueado!",m.x+422,159,15,"#6d7758",true);}
  }
  txt("Entrada",m.x+20,G-12,11,"#f8e8d2",true);txt("Salida",m.x+m.w-20,G-12,11,"#f8e8d2",true);}
