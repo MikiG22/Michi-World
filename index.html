@@ -235,6 +235,7 @@ function secretDoor(){
  for(let i=0;i<5;i++){let br={x:tx+(i%2?4:-94),y:G-66*(i+1),w:91};tr.branches.push(br);o.surfaces.push({...br,treeBranch:true})}o.trees.push(tr);
  // Hatch is above the top edge of the canvas, reachable from the last limb.
  if(kind==="hatch"){entrance={x:tx-48,y:-32,kind};}
+ if(n===1&&kind==="hatch")sign(a+45,"subi lo más alto que puedas,|y apretá E");
  if(kind==="pipe"){entrance={x:a+320,y:G-28,kind};o.pipes.push({x:a+320,y:G,secret:true});o.pipes.push({x:a+82,y:G,secret:false});}
  if(kind==="pit"){let start=x;x+=170;entrance={x:start+85,y:G+53,kind};ground(150);}
  let gateX=x+170;
