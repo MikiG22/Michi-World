@@ -90,16 +90,22 @@ function tunnel(extra=false){
  if(extra){rock(left+610,110,65,130);o.hazards.push({type:"thorns",x:left+575,y:G-18,w:25,h:18});}o.mazes.push(m);if(extra){o.items.push({x:left+195,y:G-48,type:"coin",id:"v18-tunnel-coin",got:false},{x:left+565,y:G-28,type:"moon",id:"v18-tunnel-moon",got:false});}else{item(left+195,G-48,"star");item(left+315,G-28,"coin");item(left+565,G-28,"moon");}sign(a+35,"Pasadizo de raíces|Buscá la salida entre los obstáculos")
 }
 function pawMaze(){
- let a=ground(920),m={x:a+90,w:740,y:30,blocks:[],paw:true};
+ let a=ground(920),m={x:a+90,w:720,y:0,blocks:[],paw:true};
  function block(xx,y,w,h,grass=false){let b={x:m.x+xx,y,w,h,solid:true,mazeRock:true,grass};o.walls.push(b);o.surfaces.push(b);m.blocks.push(b)}
- // Open ends and alternating ceiling/floor walls, sized for the original single jump.
- block(0,-160,740,210);block(0,50,55,152);block(55,172,95,30,true);
- block(210,250,65,100,true);block(275,250,48,30,true);
- block(335,50,65,126);block(270,146,65,30);
- block(465,230,65,120,true);block(530,230,65,30,true);
- block(620,50,55,136);block(675,156,65,30,true);
- o.mazes.push(m);item(m.x+242,222,"coin");item(m.x+495,202,"star");item(m.x+705,G-28,"moon");
- sign(a+25,"Laberinto de huellitas|Saltá sobre los muros y pasá por debajo de las raíces");
+ // Reference silhouette: roof, left L, central T with right shelf, hanging tooth, right tower.
+ // The lower left opening is 73 px tall; the right exit is above the tower.
+ block(0,-160,720,210);
+ block(0,50,75,227);
+ block(75,245,170,32,true);
+ block(310,145,80,G-145);
+ block(150,145,160,32,true);
+ // Upper grass is rendered continuously across the central stem.
+ block(390,245,160,32,true);
+ block(455,50,75,130);
+ block(605,145,115,G-145,true);
+ o.mazes.push(m);
+ item(m.x+120,217,"coin");item(m.x+230,117,"star");item(m.x+500,217,"moon");
+ sign(a+25,"Laberinto de huellitas|Entrá por abajo y subí por los escalones");
 }
 function tower(obj,h=235,lift=false){if(n>=6)h=Math.max(h,340);let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower",requires:obj||null});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,y);item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
 function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring",requires:obj||null});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,G-h);item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
@@ -527,16 +533,22 @@ if(b.built&&!b.disabled){rect(b.x,b.y,b.w,42,4,"#d4b8e7","#806399");line(b.x+4,b
 if(b.ground){poly([[b.x,b.y],[b.x+b.w,b.y2],[b.x+b.w,H],[b.x,H]],"#c7a8b7");poly([[b.x,b.y],[b.x+b.w,b.y2],[b.x+b.w,b.y2+14],[b.x,b.y+14]],"#75a68a","#447b5b");for(let x=b.x+20;x<b.x+b.w-5;x+=65)if(visible(x))txt(th[4],x,height(b,x)-5,14)}else if(b.solid){rect(b.x+5,b.y+7,b.w,b.h,4,"#55416a55");rect(b.x,b.y,b.w,b.h,4,"#b69dc9","#73578f");for(let y=b.y+25;y<b.y+b.h;y+=25){line(b.x+2,y,b.x+b.w-2,y,"#826a9b");for(let x=b.x+25;x<b.x+b.w;x+=50)line(x,y-20,x,y,"#826a9b")}rect(b.x-2,b.y,b.w+4,10,3,"#d6c0e6","#755a95")}else{rect(b.x+5,b.y+7,b.w,22,5,"#48325855");rect(b.x,b.y,b.w,22,5,"#ac91ce","#694e86");rect(b.x+2,b.y+2,b.w-4,8,3,b.dx||b.dy?"#efb966":"#80b693","#507d68");if(b.dx||b.dy)txt(b.dy?"↕":"↔",b.x+b.w/2,b.y+20,14)}}
 for(let site of o.builds||[]){for(let l of site.letters){if(l.used||l.held||!visible(l.x-18,36))continue;rect(l.x-17,l.y-13,34,34,5,"#d6b8e8","#806399");txt(l.letter,l.x,l.y+11,22,"#65497c",true)}}
 for(let m of o.mazes||[]){if(!visible(m.x,m.w))continue;if(m.paw){
- for(let b of m.blocks){let y=Math.max(0,b.y),h=b.y+b.h-y;if(h<=0)continue;
- rect(b.x,y,b.w,h,4,"#d4a58f","#8b625d");
- c.save();c.beginPath();c.rect(b.x+2,y+2,b.w-4,h-4);c.clip();
- for(let j=0;j<h;j+=25){for(let k=0;k<b.w;k+=32){let xx=b.x+k+12+(j%50?9:0),yy=y+j+13;oval(xx,yy,12,8,"#e4b69e","#bf8c79");}}
- for(let j=24;j<h-8;j+=58){for(let k=24;k<b.w-12;k+=67){let xx=b.x+k,yy=y+j;oval(xx,yy+4,7,5,"#f5d5be");for(let i=0;i<3;i++)oval(xx-7+i*7,yy-4-(i===1?3:0),2.7,3.4,"#f5d5be");}}
- c.restore();
- if(b.grass){rect(b.x,b.y,b.w,9,3,"#a8c994","#668b70");for(let k=9;k<b.w-4;k+=13)oval(b.x+k,b.y+7,7,4,"#a8c994");for(let k=18;k<b.w-8;k+=43){oval(b.x+k,b.y-3,4,4,"#f9d5e6");oval(b.x+k,b.y-3,1.6,1.6,"#fff0b3");}}
- if(b.y<0){line(b.x,48,b.x+b.w,48,"#8fb28b",5);for(let k=20;k<b.w;k+=56){line(b.x+k,50,b.x+k+5,64,"#73977c",2);oval(b.x+k+5,60,5,3,"#a8c994");}}
- }
- txt("🐾",m.x+175,115,22);txt("🐾",m.x+430,115,22);txt("🐾",m.x+590,115,22);continue;
+ const edge="#90674e",stone="#d79b70",light="#e8b386",shade="#c58a64";
+ function paw(xx,yy,k=1){oval(xx,yy+3*k,7*k,5*k,"#ffe0b9");for(let i=0;i<4;i++)oval(xx+(-9+i*6)*k,yy-(i===1||i===2?7:4)*k,2.5*k,3.3*k,"#ffe0b9")}
+ function grass(xx,yy,ww){rect(xx,yy,ww,10,4,"#a6c75f","#718f4c");for(let k=6;k<ww-3;k+=12)oval(xx+k,yy+8,6,4,"#a6c75f");line(xx+4,yy+2,xx+ww-4,yy+2,"#cde88a",2);for(let k=23;k<ww-12;k+=73){oval(xx+k-4,yy-3,5,3,"#86aa58");oval(xx+k+4,yy-3,5,3,"#86aa58");for(let i=0;i<5;i++){let q=i*Math.PI*2/5;oval(xx+k+Math.cos(q)*4,yy-5+Math.sin(q)*4,2.8,2.8,"#fff3df")}oval(xx+k,yy-5,2,2,"#f0c36f")}}
+ function masonry(xx,yy,ww,hh){if(hh<=0)return;rect(xx,yy,ww,hh,3,stone,edge);c.save();c.beginPath();c.rect(xx+2,yy+2,ww-4,hh-4);c.clip();for(let j=0;j<hh;j+=30){for(let k=-12;k<ww;k+=39){let u=xx+k+19+(j%60?16:0),v=yy+j+15;oval(u,v,16+(k%3),11,light,shade);oval(u-4,v-4,7,2,"#f0c29a")}}for(let j=26;j<hh-8;j+=64){for(let k=24;k<ww-12;k+=84)paw(xx+k,yy+j,.72)}c.restore()}
+ masonry(m.x,G,m.w,H-G);
+ for(let b of m.blocks){let yy=Math.max(0,b.y),hh=b.y+b.h-yy;masonry(b.x,yy,b.w,hh)}
+ // Grass only on exposed tops, including the full T-shaped upper shelf.
+ grass(m.x,0,m.w);grass(m.x+75,245,170);grass(m.x+150,145,240);
+ grass(m.x+390,245,160);grass(m.x+605,145,115);
+ grass(m.x,G,310);grass(m.x+390,G,215);
+ // Bell and bow, feline plaques and little vines match the reference artwork.
+ let bx=m.x+360;poly([[bx-5,19],[bx-30,7],[bx-29,28],[bx-8,23]],"#e9a0b1","#aa667d");poly([[bx+5,19],[bx+30,7],[bx+29,28],[bx+8,23]],"#e9a0b1","#aa667d");oval(bx,22,11,11,"#f2c66f","#aa7c45");line(bx-8,23,bx+8,23,"#ba8847",2);oval(bx,27,2.5,3,"#99663c");
+ for(let xx of [m.x+28,m.x+m.w-28]){poly([[xx-15,21],[xx-12,4],[xx-3,12],[xx+3,12],[xx+12,4],[xx+15,21]],"#f1c6a2",edge);oval(xx,22,16,12,"#f1c6a2",edge);paw(xx,21,.6)}
+ for(let xx of [m.x+20,m.x+m.w-20]){line(xx,32,xx-5,75,"#638a53",2);for(let i=0;i<4;i++)oval(xx+(i%2?3:-6),39+i*9,5,3,"#99bc69","#638a53")}
+ txt("→",m.x+28,G-17,20,"#fff3d7",true);txt("→",m.x+665,115,20,"#795641",true);
+ continue;
 }rect(m.x,110,m.w,G-110,0,"#c7ae99");for(let k=0;k<Math.floor(m.w/38);k++){let xx=m.x+18+k*38;oval(xx,145+(k*71)%177,3,2,"#a68978");}for(let b of m.blocks){let yy=Math.max(0,b.y),hh=b.y+b.h-yy;rect(b.x,yy,b.w,hh,2,"#927460","#6e574e");for(let k=0;k<b.w;k+=24){line(b.x+k,yy+5,b.x+k+8,Math.min(yy+hh-4,yy+22),"#b99c82",2);}if(b.y<0){line(b.x,110,b.x+b.w,110,"#6e8867",8);for(let k=0;k<b.w;k+=42)line(b.x+k,110,b.x+k+9,130,"#98785c",3);}}txt("Entrada",m.x+20,G-12,11,"#f8e8d2",true);txt("Salida",m.x+m.w-20,G-12,11,"#f8e8d2",true);}
 for(let pipe of o.pipes||[]){if(!visible(pipe.x-25,50))continue;rect(pipe.x-20,G-47,40,47,3,"#87ad9c","#577d77");rect(pipe.x-25,G-52,50,14,4,"#a1c6af","#577d77");oval(pipe.x,G-49,18,4,"#456f65");if(Math.abs(p.x+17-pipe.x)<95){let yy=G-85+Math.sin(t*4)*3;rect(pipe.x-17,yy-16,34,26,6,"#cce8f4","#78978a");txt("↓",pipe.x,yy+3,20,"#456f65",true);}if(pipe.secret){oval(pipe.x+15,G-32,3,3,"#e7d4ad");oval(pipe.x+17,G-33,2.5,2.5,"#87ad9c")}}
 for(let s of o.secrets||[]){if(s.kind==="hatch"&&visible(s.x-30,60)){line(s.x-23,6,s.x+23,6,"#947b8e",3);oval(s.x+14,3,2,2,"#e5ce97")}if(s.kind==="pit"&&visible(s.x-20,40)){for(let k=0;k<3;k++)oval(s.x+(k%2?4:-4),G+12+k*17,2,2,"#e8d6af")}}
