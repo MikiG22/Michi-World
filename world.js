@@ -46,12 +46,12 @@ function leverWorks(a,b,y){
  a.mechanism=index;o.mechanisms.push({lever:a,platform,gate,active:false});
 }
 function hill(obj){let a=ground(150,G,G-100),b=ground(175,G-100);ground(150,G-100,G);ground(75);pf(b+20,G-170,120);item(b+65,G-198,"star");item(b+110,G-198,obj||"moon");item(b+140,G-128,"coin")}
-function tunnel(){
- let a=ground(780),left=a+70,right=a+710,m={x:left,w:right-left,y:85,blocks:[]};
+function tunnel(extra=false){
+ let length=extra?900:780,a=ground(length),left=a+70,right=a+length-70,m={x:left,w:right-left,y:85,blocks:[]};
  function rock(x,y,w,h){let b={x,y,w,h,solid:true,mazeRock:true};o.walls.push(b);o.surfaces.push(b);m.blocks.push(b)}
  rock(left,-160,right-left,270);
  rock(left+100,110,70,135);rock(left+230,G-82,62,82);rock(left+355,110,72,128);rock(left+490,G-93,64,93);o.hazards.push({type:"thorns",x:left+180,y:G-19,w:32,h:19});
- o.mazes.push(m);item(left+195,G-48,"star");item(left+315,G-28,"coin");item(left+520,G-95,"moon");sign(a+35,"Pasadizo de raíces|Buscá la salida entre los obstáculos")
+ if(extra){rock(left+610,110,65,130);o.hazards.push({type:"thorns",x:left+575,y:G-18,w:25,h:18});}o.mazes.push(m);if(extra){o.items.push({x:left+195,y:G-48,type:"coin",id:"v18-tunnel-coin",got:false},{x:left+520,y:G-121,type:"moon",id:"v18-tunnel-moon",got:false});}else{item(left+195,G-48,"star");item(left+315,G-28,"coin");item(left+520,G-95,"moon");}sign(a+35,"Pasadizo de raíces|Buscá la salida entre los obstáculos")
 }
 function tower(obj,h=235,lift=false){let a=ground(390),b=a+145,y=G-h;wall(b,y,105,h);pf(b-32,y,170);if(lift)pf(b-125,G-15,110,0,y-G+15);else o.ladders.push({x:b-18,top:y});o.oneWays.push({x:b+137,y,wallX:b,kind:"tower",requires:obj||null});item(b+25,y-28,"star");item(b+76,y-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,y);item(a+42,G-28,"coin");sign(a+60,"Mantené ↑ para trepar")}
 function spring(obj,h=230){let a=ground(430),b=a+165;wall(b,G-h,105,h);o.pads.push(a+65);o.oneWays.push({x:b+105,y:G-h,wallX:b,kind:"spring",requires:obj||null});item(b+25,G-h-28,"star");item(b+77,G-h-28,obj||"moon");if(obj==="lever")leverWorks(o.items.at(-1),b,G-h);item(a+30,G-28,"coin");sign(a+60,"Trampolín: pisalo y avanzá")}
@@ -342,13 +342,13 @@ case 1:hill();saws();mark();tunnel();arena(["snail"]);pit();branches();break;
 case 2:tower("chime",225);trail(1);hill("chime");arena(["frog"]);mark();trail(2);spring("chime");pit();break;
 case 3:arena(["snail"],true);trail(1);tunnel();arena(["frog"],true);mark();trail(2);branches();arena(["ghost"],true);break;
 case 4:tower("lever",245,true);trail(1);saws(3);tunnel();mark();trail(1);tower("lever",255);bridge();trail(1);spring("lever",245);break;
-case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);expedition();villageZone(true);boss();break;
+case 5:hill();trail(1);arena(["frog","bat"]);trail(1);bridge();saws();trail(2);tunnel(true);expedition();villageZone(true);boss();break;
 case 6:branches("kitten");trail(2);tunnel();arena(["spider","frog"]);mark();trail(2);tower("kitten",260);islands("kitten");trail(1);break;
 case 7:islands("fragment");trail(1);bridge();arena(["bat","crystal"]);trail(1);mark();islands("fragment");trail(1);tower(null,240,true);bridge("fragment");trail(1);break;
 case 8:arena(["crystal"],true);trail(2);tunnel();tower(null,245,true);trail(1);arena(["crystal"],true);mark();trail(2);saws(3);bridge();trail(1);arena(["crystal"],true);break;
 case 9:tower("altar",250);trail(2);arena(["ghost","spider"]);tunnel();trail(2);mark();tower("altar",250,true);trail(2);islands();spring("altar",260);trail(2);break;
 case 10:arena(["snail","ghost"]);trail(2);tunnel();saws(3);trail(1);bridge();mark();arena(["frog","crystal","bat"]);trail(2);tower(null,270);spring(null,265);trail(1);crossing(1);expedition();villageZone(true);boss();break}
-if(n===8){denseMine();denseMine()}if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let pipe of o.pipes){let b={x:pipe.x-25,y:G-52,w:50,h:52,solid:true,pipe:true};o.walls.push(b);o.surfaces.push(b);pipe.surface=b;if(pipe.bonus)o.secrets.push({kind:"pipe",x:pipe.x,y:G-52,id:"bonus-"+n,key:"bonus-"+n,bonus:true,returnX:pipe.x,returnY:G-90});}for(let s of o.secrets)if(s.kind==="pipe")s.returnY=G-52-38;
+if([2,4,7,8,9].includes(n))tunnel(true);if(n===8){denseMine();denseMine()}if(n>=7&&n<10)crossing(1);if(n!==5&&n!==10){expedition();villageZone(true)}let a=ground(220);item(a+58,G-28,"star");o.length=x;for(let pipe of o.pipes){let b={x:pipe.x-25,y:G-52,w:50,h:52,solid:true,pipe:true};o.walls.push(b);o.surfaces.push(b);pipe.surface=b;if(pipe.bonus)o.secrets.push({kind:"pipe",x:pipe.x,y:G-52,id:"bonus-"+n,key:"bonus-"+n,bonus:true,returnX:pipe.x,returnY:G-90});}for(let s of o.secrets)if(s.kind==="pipe")s.returnY=G-52-38;
  // Increase foreground vegetation on genuinely flat safe ground, with climbable branches.
  let flat=o.surfaces.filter(s=>s.ground&&s.y===G&&s.y2===G&&s.w>=380);
  for(let i=0;i<flat.length;i++){let s=flat[i];if(i% (n===8?1:2)!==0)continue;let tx=s.x+s.w*.32;if(o.pads.some(p=>Math.abs(p+34-tx)<150)||o.mechanisms.some(m=>Math.abs(m.lever.x-tx)<180)||o.mazes.some(m=>tx>m.x-100&&tx<m.x+m.w+100)||o.houses.some(h=>Math.abs(h.x+h.w/2-tx)<125)||o.trees.some(t=>Math.abs(t.x-tx)<125)||o.doors.some(d=>Math.abs(d.x-tx)<100))continue;let h=180+(i%3)*35,w=142;let tr={x:tx,y:G,h,w,style:["oak","sakura","willow","fruit","crystal"][i%5],decor:false,foreground:true,branches:[]};for(let k=0;k<3;k++){let br={x:tx+(k%2?6:-70),y:G-h*(.28+k*.27),w:67};tr.branches.push(br);o.surfaces.push({...br,treeBranch:true})}o.trees.push(tr)}
