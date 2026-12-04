@@ -63,18 +63,18 @@ function enemyAI(e,dt){
  let delta=p.x+17-(e.x+e.w/2);if(e.type!=="boss"&&Math.abs(delta)<320+n*22)e.alert=true;let near=e.type==="boss"?Math.abs(delta)<320+n*22:!!e.alert,speed=(64+n*10)*1.18;
  e.armor=e.type==="snail"&&Math.sin(t*(1.4+n*.12))>(.86-n*.045);
  if(e.type==="snail"&&!e.armor||["frog","ghost","bat","boss","crystal","spider"].includes(e.type)){
-  if(near)e.dir=delta>0?1:-1;
+  if(near&&Math.abs(delta)>14)e.dir=delta>0?1:-1;
   let phase=e.type==="boss"?(e.hp/e.max<.34?3:e.hp/e.max<.67?2:1):1;
   let multiplier=e.type==="boss"?1.6+phase*.23:e.type==="bat"?1.28:e.type==="frog"&&e.attack>0?1.6:1;
   if(e.type==="snail"&&n>=6&&near)multiplier=1.45;
-  if(near&&e.type!=="boss")multiplier=Math.max(multiplier*1.45,(255+n*10)/speed)*(1+.22*Math.max(0,Math.sin(t*3.3+e.min)));if(!e.platform){let next=e.x+e.dir*speed*multiplier*dt,blocked=o.walls.some(b=>!b.disabled&&next+e.w>b.x&&next<b.x+b.w&&e.y+e.h>b.y&&e.y<b.y+b.h);if(!blocked){let flying=["bat","ghost","spider"].includes(e.type),foot=next+e.w/2,land=o.surfaces.some(s=>s.ground&&foot>=s.x&&foot<=s.x+s.w);if(flying||e.type==="boss"||land)e.x=next;}}
+  if(near&&e.type!=="boss")multiplier=(105+n*9+(e.type==="frog"&&e.attack>0?30:0))/speed;else if(e.type==="boss")multiplier=(115+phase*34+n*3)/speed;if(!e.platform){let move=e.dir*speed*multiplier*dt;if(near)move=Math.sign(delta)*Math.min(Math.abs(move),Math.max(0,Math.abs(delta)-12));let next=e.x+move,blocked=o.walls.some(b=>!b.disabled&&next+e.w>b.x&&next<b.x+b.w&&e.y+e.h>b.y&&e.y<b.y+b.h);if(!blocked){let flying=["bat","ghost","spider"].includes(e.type),foot=next+e.w/2,land=o.surfaces.some(s=>s.ground&&foot>=s.x&&foot<=s.x+s.w);if(flying||e.type==="boss"||land)e.x=next;}}
   if(!e.platform){let min=near&&e.type!=="boss"?0:e.min,max=near&&e.type!=="boss"?o.length-e.w:e.maxX;if(e.x<min||e.x>max){e.x=Math.max(min,Math.min(max,e.x));e.dir*=-1}}
  }
- if(e.type==="frog"){if(near&&e.fire<=0){e.attack=.7;e.fire=Math.max(1.1,3.2-n*.17)}e.y=G-e.h-Math.max(0,Math.sin(t*(3+n*.31)))*(65+n*6+(e.attack>0?22:0))}
+ if(e.type==="frog"&&!e.platform){if(near&&e.fire<=0){e.attack=.7;e.fire=Math.max(1.1,3.2-n*.17)}e.y=G-e.h-Math.max(0,Math.sin(t*(3+n*.31)))*(65+n*6+(e.attack>0?22:0))}
  if(e.type==="ghost"){let target=near?p.y:G-e.h-15;e.y+=(target-e.y)*Math.min(1,dt*3);e.y+=Math.sin(t*(2+n*.18))*dt*18;}
- if(e.type==="spider")e.y=G-e.h-(1+Math.cos(t*(1+n*.12)))*(64+n*5);
+ if(e.type==="spider"&&!near)e.y=G-e.h-(1+Math.cos(t*(1+n*.12)))*(64+n*5);
  if(e.type==="bat")e.y+=((near&&Math.sin(t*(1.5+n*.18))>.12?Math.min(G-e.h,p.y):e.baseY)-e.y)*dt*(1.5+n*.22);
- if(near&&!e.platform&&e.type==="spider")e.y+=(p.y-e.y)*Math.min(1,dt*12);let shoot=(y,vx,vy=0)=>bad.push({x:e.x+e.w/2,y,vx,vy,life:3.5,source:e.type});
+ if(near&&!e.platform&&e.type==="spider")e.y+=(p.y-e.y)*Math.min(1,dt*3);let shoot=(y,vx,vy=0)=>bad.push({x:e.x+e.w/2,y,vx,vy,life:3.5,source:e.type});
  if((e.type==="crystal"||e.type==="ghost"&&n>=5||e.type==="spider"&&n>=7||e.type==="bat"&&n>=9)&&Math.abs(delta)<(270+n*12)&&e.fire<=0){
   e.fire=Math.max(.95,2.86-n*.19);let v=163+n*15,d=Math.sign(delta||1);
   let dy=p.y+19-(e.y+e.h/2),dx=Math.max(50,Math.abs(delta));shoot(e.y+e.h/2,d*v,Math.max(-140,Math.min(140,dy/dx*v)));
@@ -83,7 +83,7 @@ function enemyAI(e,dt){
  if(e.type==="boss"&&p.x>=e.arena&&p.x<=e.arena+860){
   let phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
   e.drop-=dt;if(e.drop<=0){e.drop=n===10?7:8;if(o.items.filter(a=>a.type==="supply"&&!a.got).length<2)o.items.push({x:Math.max(e.arena+50,Math.min(e.arena+815,p.x+(p.x<e.x?-65:85))),y:G-28,type:"supply",fall:1,got:false});msg("¡Caja de 6 balas!")}
-  if(e.fire<=0){e.fire=(n===10?1.76:2.23)-phase*.23;let d=Math.sign(delta||1),v=185+n*9+phase*19;shoot(G-22,d*v);if(phase>=2)shoot(G-88,d*(v-20));if(phase===3)shoot(G-50,d*(v-35),-35);if(n===10&&phase===3)shoot(e.y+20,d*(v-55),65)}
+  if(e.fire<=0){e.fire=(n===10?1.85:2.3)-phase*.30;let d=Math.sign(delta||1),v=185+n*9+phase*19;shoot(G-22,d*v);if(phase>=2)shoot(G-88,d*(v-20));if(phase===3)shoot(G-50,d*(v-35),-35);if(phase===3)shoot(e.y+20,d*(v-55),65);if(n===10&&phase===3)shoot(G-110,d*(v-70),-55)}
  }
 }
 function tick(dt){if(!profile.catName||!$("intro").hidden||paused||shop||panel)return;
@@ -91,7 +91,7 @@ if(p.secretRoom){let r=p.secretRoom;let ox=r.x,oy=r.y;if(keys.right)r.face=1;if(
 r.age+=dt;
 return}
 if(o.dialogue){o.dialogue.age+=dt;if(o.dialogue.age>=o.dialogue.duration){o.dialogue=null;clear();msg("Continuá tu viaje, "+profile.catName+".")}return}if(cinema){cinema.age+=dt;if(cinema.kind==="boss"&&cinema.boss){let target=Math.max(0,Math.min(o.length-W,cinema.boss.x+cinema.boss.w/2-W/2));cam+=(target-cam)*Math.min(1,dt*3.8)}if(cinema.age>(cinema.kind==="final"?8:cinema.duration||7.8)){let c=cinema;cinema=null;if(c.after)c.after();else if(o.newDouble){o.powerNotice={until:t+6,text:"Salto doble permanente · ↑ dos veces"};msg("¡NUEVO PODER! Salto doble desbloqueado.")}else msg(n===10?"¡La sombra ha desaparecido! Buscá la salida.":"¡El guardián es libre! Buscá la salida.")}return}if(injury){injury.age+=dt;if(injury.age>.8){let i=injury;injury=null;if(p.hp<=0){p.hp=p.maxHp;respawn()}else if(i.fall){let safe=p.safe;if(safe){p.x=safe.x;p.y=safe.y;p.vy=0;p.ground=false;p.surface=null;p.rope=null;p.ladder=null;p.flight=0;p.immune=2;cam=Math.max(0,Math.min(o.length-W,p.x-W*.34))}else{p.x=24;p.y=G-38;p.vy=0;p.immune=2}}else p.immune=1.6;hud()}return}if(won)return;
-if(p.ground&&p.surface&&!p.surface.crumble&&!p.surface.dx&&!p.surface.dy&&!o.hazards.some(h=>Math.abs(h.x-p.x-17)<95))p.safe={x:p.x,y:p.y};let old=t;t+=dt;
+if(p.ground&&p.surface&&!p.surface.crumble&&!p.surface.dx&&!p.surface.dy&&!o.hazards.some(h=>{let z=hazardState(h,t);return Math.abs(z.x-p.x-17)<95}))p.safe={x:p.x,y:p.y};let old=t;t+=dt;
 for(let s of o.surfaces)if(s.crumble&&s.fallAt!==null&&t>=s.fallAt+4.5)s.fallAt=null;
 if(p.surface&&!activeSurface(p.surface,t)){p.ground=false;p.surface=null;coyote=0;p.vy=Math.max(30,p.vy)}
 for(let a of o.npcs){a.x=a.homeX+Math.sin(t*.8+a.phase)*a.range;}
@@ -112,7 +112,7 @@ for(let site of o.builds){let slot=site.slots.find(s=>s.disabled);if(slot&&p.let
 p.ground=false;p.surface=null;if(p.vy>=0){let foot=p.x+17,a=o.surfaces.filter(s=>activeSurface(s,t)).map(s=>pos(s,t)).filter(s=>{if(s.ground?foot<s.x||foot>s.x+s.w:p.x+31<=s.x||p.x+3>=s.x+s.w)return false;let y=height(s,foot);return s.ground&&was&&!jumped&&Math.abs(bottom-y)<13||bottom<=y+2&&p.y+38>=y}).sort((a,b)=>height(a,foot)-height(b,foot))[0];if(a){p.y=height(a,foot)-38;p.vy=0;p.ground=true;p.surface=a.source;p.air=false;if(a.source.crumble&&a.source.fallAt===null){a.source.fallAt=t+a.source.delay;msg("¡La plataforma tiembla! Saltá antes de que caiga.")}}}
 if(p.ground){let pad=o.springPads.find(a=>Math.abs(p.y+38-a.y)<4&&p.x+17>=a.x&&p.x+17<=a.x+a.w);if(pad){p.vy=-pad.power;p.ground=false;p.surface=null;p.air=false;coyote=0}}if(p.ground&&p.y+38>=G-2&&o.pads.some(x=>p.x+17>x&&p.x+17<x+68)){p.vy=-960;p.ground=false;p.surface=null;coyote=0}}
 let hiddenPit=o.secrets.find(s=>s.kind==="pit"&&Math.abs(p.x+17-s.x)<51&&p.y+38>=s.y&&p.vy>0);if(hiddenPit){enterSecret(hiddenPit);return}if(p.y>H+48){hurt(true);return}
-for(let h of o.hazards){let z=hazardState(h,t);if(!z.active||z.type==="wind")continue;let collision=false;
+for(let h of o.hazards){let z=hazardState(h,t);if(z.active===false||z.type==="wind")continue;let collision=false;
  if(z.r){let x=Math.max(p.x+5,Math.min(z.x,p.x+29)),y=Math.max(p.y+4,Math.min(z.y,p.y+35));collision=(x-z.x)**2+(y-z.y)**2<z.r*z.r}
  else collision=hit({x:p.x+5,y:p.y+4,w:24,h:31},z);
  if(collision&&hurt(z.type==="crusher"))return
