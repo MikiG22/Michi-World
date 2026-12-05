@@ -264,7 +264,7 @@ function secretDoor(){
  let gateX=x+170;
  let bank=ground(390);
  // Full-height door cannot be bypassed by flight. Key can only be acquired inside the concealed chamber.
- let door={x:gateX,y:-160,w:n===1?112:56,h:G+160,solid:true,door:true,disabled:false,key:"key-"+n};o.doors.push(door);o.walls.push(door);o.surfaces.push(door);
+ let door={x:gateX,y:-160,w:n<=2?112:56,h:G+160,solid:true,door:true,disabled:false,key:"key-"+n};o.doors.push(door);o.walls.push(door);o.surfaces.push(door);
  let secret={...entrance,id:"secret-"+n,key:door.key,door,found:false,returnX:kind==="pit"?a+500:entrance.x,returnY:G-38};
  o.secrets.push(secret);
  // A second ordinary tube is a decoy; it gives no reward or passage.
@@ -979,7 +979,7 @@ if(m.paw){
 for(let pipe of o.pipes||[]){if(!visible(pipe.x-25,50))continue;rect(pipe.x-20,G-47,40,47,3,"#87ad9c","#577d77");rect(pipe.x-25,G-52,50,14,4,"#a1c6af","#577d77");oval(pipe.x,G-49,18,4,"#456f65");if(Math.abs(p.x+17-pipe.x)<95){let yy=G-85+Math.sin(t*4)*3;rect(pipe.x-17,yy-16,34,26,6,"#cce8f4","#78978a");txt("↓",pipe.x,yy+3,20,"#456f65",true);}if(pipe.secret){oval(pipe.x+15,G-32,3,3,"#e7d4ad");oval(pipe.x+17,G-33,2.5,2.5,"#87ad9c")}}
 for(let s of o.secrets||[]){if(s.kind==="hatch"&&visible(s.x-30,60)){line(s.x-23,6,s.x+23,6,"#947b8e",3);oval(s.x+14,3,2,2,"#e5ce97")}if(s.kind==="pit"&&visible(s.x-20,40)){for(let k=0;k<3;k++)oval(s.x+(k%2?4:-4),G+12+k*17,2,2,"#e8d6af")}}
 for(let d of o.doors||[]){if(!visible(d.x-20,d.w+40))continue;
- if(n===1){
+ if(n===1||n===2&&d.key==="key-2"){
   // Rounded orange brickwork and three-panel wooden door from the approved illustration.
   const x=d.x,w=d.w,mid=x+w/2,top=G-153,edge="#9c5134",mortar="#a85b3d";
   rect(x,-12,w,G+12,3,mortar,edge);
@@ -1332,7 +1332,7 @@ let garden=o.mazes.find(m=>m.garden&&Math.abs(p.x+17-m.entry)<85&&Math.abs(p.y+3
 if(garden){let maze=worldModule.makeGardenMaze(garden);p.secretRoom={secret:{returnX:garden.returnX,returnY:G-38},maze,x:maze.start.x,y:maze.start.y,face:p.face,age:0,guard:0};p.rope=null;p.flight=0;clear();msg("Laberinto de huellitas · usá las cuatro flechas");return;}
 let secret=o.secrets.find(s=>s.kind==="hatch"&&Math.abs(p.x+17-s.x)<43&&Math.abs(p.y+19-s.y)<48);
 if(secret){enterSecret(secret);return}
-let door=o.doors.find(d=>!d.disabled&&(n===1?Math.abs(p.x+17-(d.x+d.w/2))<d.w/2+85:Math.abs(p.x+17-d.x)<85)&&Math.abs(p.y+38-G)<75);
+let door=o.doors.find(d=>!d.disabled&&((n===1||n===2&&d.key==="key-2")?Math.abs(p.x+17-(d.x+d.w/2))<d.w/2+85:Math.abs(p.x+17-d.x)<85)&&Math.abs(p.y+38-G)<75);
 if(door){if(p.keysFound.includes(door.key)){door.disabled=true;msg("¡La llave abrió la puerta!");hud()}else msg(door.skyFinalDoor?"Necesitás la llave del cofre de las islas.":"La cerradura necesita una llave. Escuchá las pistas de los vecinos.");return}
 
 if(p.rope){p.rope=null;p.vy=-270;p.ground=false;msg("¡Soltá la polea!");return}
