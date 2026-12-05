@@ -148,7 +148,7 @@ function crossing(variant=0){
   o.ropes.push({x:b+170,y:54,len:28,travel:665,offset:0,skyGarden:true});
   foe("snail",middleLeft.x+55,false,middleLeft.y-36);const snail=o.enemies.at(-1);snail.platform=middleLeft;snail.y=middleLeft.y-snail.h;
   foe("bat",b+642,false,149);const bat=o.enemies.at(-1);bat.min=b+605;bat.maxX=b+735;bat.baseY=149;bat.y=149;
-  o.skyChests=[{x:b+857,y:upperRight.y,key:"sky-key-2",opened:false}];
+  o.skyChests=[{x:b+857,y:upperRight.y,key:"sky-key-2",opened:false,openedAt:null,keyTaken:false,takenAt:null}];
   const skyReward=(xx,y,type)=>{extra(b+xx,y,type);o.items.at(-1).skyReward=true;};
   skyReward(105,77,"star");skyReward(115,261,"coin");skyReward(165,261,"coin");skyReward(205,167,"coin");skyReward(430,165,"coin");skyReward(480,165,"coin");skyReward(425,77,"coin");skyReward(675,77,"moon");
   o.signs.push({x:a+55,text:"Islas del cielo|Buscá el cofre de la llave"});
@@ -942,7 +942,25 @@ for(let l of o.ladders){let bottom=l.bottom??G;line(l.x-10,l.top,l.x-10,bottom,"
 for(const a of o.skyChests||[]){if(!visible(a.x-35,70))continue;let x=a.x,y=a.y;
  if(!a.opened){const glow=c.createRadialGradient(x,y-24,5,x,y-24,55);glow.addColorStop(0,"#fff0a9bb");glow.addColorStop(1,"#fff0a900");oval(x,y-24,55,55,glow);for(let i=0;i<5;i++){let q=-Math.PI+i*Math.PI/4;line(x+Math.cos(q)*35,y-24+Math.sin(q)*35,x+Math.cos(q)*43,y-24+Math.sin(q)*43,"#ffe49b",2.8);}}
  rect(x-29,y-26,58,26,5,"#b76d8c","#865071");rect(x-29,y-6,58,6,2,"#ecb85f","#aa7948");rect(x-29,y-28,58,7,2,"#f1c77f","#ac8054");
- if(!a.opened){const lid=c.createLinearGradient(0,y-48,0,y-25);lid.addColorStop(0,"#f0afbd");lid.addColorStop(1,"#c479a0");rect(x-29,y-48,58,23,10,lid,"#8e5074");for(const xx of [x-22,x+13]){rect(xx,y-46,8,40,3,"#f4ca75","#b98c57");line(xx+2,y-43,xx+2,y-9,"#ffe8a6",1.5);}rect(x-29,y-28,58,6,2,"#efc174","#ac8054");oval(x,y-23,10,9,"#f9d68a","#b98c57");poly([[x-8,y-25],[x-7,y-34],[x-2,y-29],[x+2,y-29],[x+7,y-34],[x+8,y-25]],"#f9d68a","#b98c57");oval(x,y-23,2,3,"#92664a");}else{c.save();c.translate(x-27,y-26);c.rotate(-.45);rect(0,-15,54,15,5,"#d99aab","#8e607d");c.restore();txt("✓",x,y-32,18,"#75946e",true);}if(!a.opened&&Math.abs(p.x+17-x)<65){rect(x-38,y-68,76,20,5,"#fff1dc","#ac8bad");txt("E · Abrir",x,y-54,12,"#745a83",true);}}
+ if(!a.opened){const lid=c.createLinearGradient(0,y-48,0,y-25);lid.addColorStop(0,"#f0afbd");lid.addColorStop(1,"#c479a0");rect(x-29,y-48,58,23,10,lid,"#8e5074");for(const xx of [x-22,x+13]){rect(xx,y-46,8,40,3,"#f4ca75","#b98c57");line(xx+2,y-43,xx+2,y-9,"#ffe8a6",1.5);}rect(x-29,y-28,58,6,2,"#efc174","#ac8054");oval(x,y-23,10,9,"#f9d68a","#b98c57");poly([[x-8,y-25],[x-7,y-34],[x-2,y-29],[x+2,y-29],[x+7,y-34],[x+8,y-25]],"#f9d68a","#b98c57");oval(x,y-23,2,3,"#92664a"); }else{
+ const age=Math.max(0,t-a.openedAt),q=Math.min(1,age/.38);
+ c.save();c.translate(x-27,y-26);c.rotate(-.85*q);rect(0,-18,54,18,5,"#d99aab","#8e607d");rect(0,-18,54,5,2,"#f2ca83","#b98c57");c.restore();
+ rect(x-24,y-25,48,8,3,"#6d3f60");
+ const lift=Math.min(1,age/.48),takeAge=a.keyTaken?Math.max(0,t-a.takenAt):0;
+ if(!a.keyTaken||takeAge<.55){
+  let ky=y-21-39*lift+(lift===1?Math.sin(age*4)*2:0)-takeAge*50;
+  c.save();c.globalAlpha=a.keyTaken?Math.max(0,1-takeAge/.55):1;
+  const glow=c.createRadialGradient(x,ky,2,x,ky,30);glow.addColorStop(0,"#fff1abdd");glow.addColorStop(1,"#fff1ab00");oval(x,ky,30,30,glow);
+  c.save();c.translate(x,ky);c.rotate(-.42);
+  rect(-3,0,7,25,2,"#efb84f","#a16a38");rect(3,14,9,5,1,"#f4c96c","#a16a38");rect(3,21,7,5,1,"#f4c96c","#a16a38");
+  oval(0,-7,10,10,"#ffd77d","#a16a38");oval(0,-7,4.2,4.2,"#fff1cc","#b58040");line(-3,2,-3,19,"#ffedaa",1.6);c.restore();
+  for(let i=0;i<3;i++){let aa=age*1.5+i*Math.PI*2/3;star(x+Math.cos(aa)*20,ky+Math.sin(aa)*17,3.5,"#fff1b5");}c.restore();
+ }else txt("✓",x,y-32,18,"#75946e",true);
+ }
+ if(!a.keyTaken&&Math.abs(p.x+17-x)<65&&Math.abs(p.y+38-y)<45){
+  let by=a.opened?y-96:y-68;
+  rect(x-62,by,124,20,5,"#fff1dc","#ac8bad");txt(a.opened?"E · Recoger llave":"E · Abrir",x,by+14,12,"#745a83",true);
+ }}
 for(let x of o.pads){rect(x,G-10,68,10,3,"#79649c","#54436c");for(let i=0;i<3;i++)line(x+8+i*17,G-9,x+20+i*17,G-19,"#8a75a7",4);rect(x-2,G-23,72,10,4,"#ed9caf","#98547c");txt("↑",x+34,G-30,19)}
 for(let a of o.saws){let x=a.x+Math.sin(t*1.6)*a.amp;c.save();c.translate(x,a.y);c.rotate(t*5);poly(Array.from({length:32},(_,i)=>{let z=i*Math.PI/16,r=i%2?19:27;return[Math.cos(z)*r,Math.sin(z)*r]}),"#bfc6d7","#60536f");oval(0,0,14,14,"#efeaf4","#8b7892");oval(0,0,6,6,"#b37a9f","#745578");c.restore()}
 for(let h of o.hazards){
@@ -1198,8 +1216,13 @@ function use(){if(paused||shop||won||panel||cinema||injury||!profile.catName)ret
 if(p.secretRoom){let r=p.secretRoom;if(r.cave){let k=r.cave.key,e=r.cave.exit;if(!r.got&&r.cave.barrels.find(b=>b.hasKey).broken&&Math.hypot(r.x-k.x,r.y+19-k.y)<53){r.got=true;if(!p.keysFound.includes(r.secret.key))p.keysFound.push(r.secret.key);earn(n+":secret:"+r.secret.id,"moons",2);save();hud();msg("¡Llave recogida! Bajá hasta el cartel de salida.");return}if(Math.abs(r.x-e.x)<65&&Math.abs(r.y+38-e.y)<35){if(!r.got){msg("Primero encontrá la llave en la plataforma superior derecha.");return}leaveSecret();return}return;}if(r.maze?.garden){let m=r.maze;if(Math.hypot(r.x-m.end.x,r.y-m.end.y)<8){if(m.world){m.world.done=true;m.world.gate.disabled=true;}leaveSecret();msg("¡Laberinto completado!");}else msg("Buscá la salida abajo a la derecha.");return;}if(r.maze){if(Math.hypot(r.x-r.maze.end.x,r.y-r.maze.end.y)<30)leaveSecret();else msg("Buscá la salida del laberinto.");return;}if(!r.got&&Math.abs(r.x-700)<55&&Math.abs(r.y-268)<65&&(r.secret.bonus||r.guard<=0)){r.got=true;if(!p.keysFound.includes(r.secret.key))p.keysFound.push(r.secret.key);earn(n+":secret:"+r.secret.id,"moons",2);save();msg(r.secret.bonus?"¡Tesoro del relojero! La luz verde indica que la compuerta está abierta.":"¡Llave recogida! E para abrir la puerta.");return}if(Math.abs(r.x-760)<70){if(!r.secret.bonus&&!p.keysFound.includes(r.secret.key)){msg("Derrotá al guardián y recuperá la llave.");return}leaveSecret();return}return}
 if(o.dialogue){o.dialogue=null;clear();return}
 let puzzle=o.mazes.find(m=>m.columnPuzzle&&m.opening);if(puzzle)return;
-const chest=(o.skyChests||[]).find(a=>!a.opened&&Math.abs(p.x+17-a.x)<53&&Math.abs(p.y+38-a.y)<45);
-if(chest){chest.opened=true;if(!p.keysFound.includes(chest.key))p.keysFound.push(chest.key);msg("¡Encontraste la llave de la puerta final!");hud();return}
+const chest=(o.skyChests||[]).find(a=>!a.keyTaken&&Math.abs(p.x+17-a.x)<53&&Math.abs(p.y+38-a.y)<45);
+if(chest){
+ if(!chest.opened){chest.opened=true;chest.openedAt=t;msg("¡Una llave! Apretá E para recogerla.");return}
+ chest.keyTaken=true;chest.takenAt=t;
+ if(!p.keysFound.includes(chest.key))p.keysFound.push(chest.key);
+ msg("¡Llave recogida! Ya podés abrir la puerta final.");hud();return
+}
 let columnLever=o.items.filter(a=>a.tunnelColumn&&Math.abs(a.x-p.x-17)<26&&Math.abs(a.y-p.y-19)<45).sort((a,b)=>Math.abs(a.x-p.x-17)-Math.abs(b.x-p.x-17))[0];
 if(columnLever){collect(columnLever);return}
 let garden=o.mazes.find(m=>m.garden&&Math.abs(p.x+17-m.entry)<85&&Math.abs(p.y+38-G)<70);
