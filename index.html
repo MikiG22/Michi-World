@@ -604,10 +604,10 @@ function advanceBellBridge(q,t,dt){
  if(q.progress>=1){q.bridge.disabled=false;q.gate.disabled=true;return true;}return false;
 }
 // Secret train guardian: coordinates are local to the 960x440 chamber.
-function makeGhostTrain(got=false){return {stage:got?"exit":"fight",hp:got?0:8,age:0,scroll:0,attackIn:2.3,attackCount:0,warning:0,low:true,shots:[],orbs:[],cool:0,immune:0,message:got?"E · Salí de la estación":"Derrotá al fantasma · X para disparar"};}
-function trainBoss(q){return {x:749+Math.sin(q.scroll*.0072)*15,y:177+Math.sin(q.scroll*.016)*9};}
+function makeGhostTrain(got=false){return {stage:got?"exit":"fight",hp:got?0:14,maxHP:14,phase:1,age:0,scroll:0,attackIn:1.65,attackCount:0,warning:0,low:true,pattern:"low",shots:[],orbs:[],cool:0,immune:0,message:got?"E · Salí de la estación":"Derrotá al fantasma · X para disparar"};}
+function trainBoss(q){return {x:749+Math.sin(q.scroll*(q.phase===2?.0105:.0072))*(q.phase===2?24:15),y:177+Math.sin(q.scroll*(q.phase===2?.023:.016))*(q.phase===2?17:9)};}
 function trainJump(r){if((r.train.stage==="fight"||r.train.stage==="exit")&&r.y>=309.5){r.vy=-510;return true;}return false;}
-function trainShoot(r){let q=r.train;if(q.stage!=="fight"||q.cool>0)return false;q.cool=.42;q.shots.push({x:r.x+24*(r.face||1),y:r.y-29,vx:500*(r.face||1)});return true;}
+function trainShoot(r){let q=r.train;if(q.stage!=="fight"||q.cool>0)return false;q.cool=.48;q.shots.push({x:r.x+24*(r.face||1),y:r.y-29,vx:500*(r.face||1)});return true;}
 function trainInteract(r){let q=r.train;if(q.stage==="key"&&q.age>=1.7&&Math.abs(r.x-265)<65&&Math.abs(r.y-310)<45){q.stage="exit";q.age=0;r.got=true;q.message="¡Llave conseguida! Andá a la puerta de la estación";return "key";}if(q.stage==="exit"&&Math.abs(r.x-817)<65&&Math.abs(r.y-310)<45&&r.got){q.stage="done";return "exit";}return null;}
 function moveGhostTrain(r,keys,dt){let q=r.train;r.age+=dt;q.age+=dt;q.scroll+=dt*(q.stage==="exit"?Math.max(0,125-q.age*70):125);q.immune=Math.max(0,q.immune-dt);q.cool=Math.max(0,q.cool-dt);
  const dx=(keys.right?1:0)-(keys.left?1:0);if(dx)r.face=dx;
@@ -615,11 +615,22 @@ function moveGhostTrain(r,keys,dt){let q=r.train;r.age+=dt;q.age+=dt;q.scroll+=d
  r.vy+=1100*dt;r.y+=r.vy*dt;if(r.y>=310){r.y=310;r.vy=0;}
  if(q.stage!=="fight")return null;
  q.attackIn-=dt;q.warning=q.attackIn<.65?Math.max(0,q.attackIn):0;
- if(q.attackIn<=0){q.orbs.push({x:645,y:q.low?289:194,low:q.low});q.attackCount++;q.low=!q.low;q.attackIn=2.7;}
+ if(q.attackIn<=0){
+  const speed=q.phase===2?340:300;
+  const spawn=(x,y)=>q.orbs.push({x,y,low:y===289,speed,phase:q.phase});
+  if(q.pattern==="double"){spawn(645,289);spawn(750,289);}
+  else if(q.pattern==="mixed"){spawn(645,205);spawn(805,289);}
+  else spawn(645,q.pattern==="low"?289:205);
+  q.attackCount++;
+  const patterns=q.phase===2?["double","high","mixed","low"]:["low","high","low"];
+  q.pattern=patterns[q.attackCount%patterns.length];q.low=q.pattern==="low"||q.pattern==="double";
+  q.attackIn=q.phase===2?1.65:2.15;
+ }
  const b=trainBoss(q);
  for(const a of q.shots){a.x+=a.vx*dt;if(Math.abs(a.x-b.x)<66&&a.y>b.y-85&&a.y<b.y+115){a.got=true;q.hp=Math.max(0,q.hp-1);}}
  q.shots=q.shots.filter(a=>!a.got&&a.x>-40&&a.x<1000);
- let hurt=false;for(const a of q.orbs){a.x-=275*dt;if(Math.abs(a.x-r.x)<27&&Math.abs(a.y-(r.y-27))<24&&!a.got&&q.immune===0){a.got=true;q.immune=1.6;hurt=true;}}
+ if(q.phase===1&&q.hp>0&&q.hp<=7){q.phase=2;q.attackCount=0;q.pattern="double";q.low=true;q.attackIn=Math.max(.85,Math.min(q.attackIn,1.25));q.message="¡El fantasma se enfureció! Esquivá sus ráfagas.";}
+ let hurt=false;for(const a of q.orbs){a.x-=(a.speed||300)*dt;if(Math.abs(a.x-r.x)<27&&Math.abs(a.y-(r.y-27))<24&&!a.got&&q.immune===0){a.got=true;q.immune=1.6;hurt=true;}}
  q.orbs=q.orbs.filter(a=>!a.got&&a.x>-40);
  if(q.hp===0){q.stage="key";q.age=0;q.shots=[];q.orbs=[];q.message="¡Derrotaste al fantasma! Recuperá la llave dorada.";return "defeated";}
  return hurt?"hurt":null;
@@ -761,20 +772,20 @@ if(p.secretRoom?.train){
  function train(){let x=652,y=floor+6;rect(x+86,y-103,154,114,8,"#b489b2","#725987");rect(x+77,y-111,174,16,7,"#d8afd0","#82648f");for(let i=0;i<2;i++){let xx=x+103+i*65;rect(xx,y-79,46,54,11,"#66597e","#e4c4dd");rect(xx+6,y-73,34,41,7,"#f9d9b4");line(xx+23,y-73,xx+23,y-31,"#bda0bb",3);}rect(x-29,y-62,143,74,24,"#b88cc1","#715689");rect(x-17,y-91,23,31,4,"#8f78aa","#604e83");rect(x-23,y-95,35,10,4,"#ccaed8","#786295");oval(x-17,y-27,31,36,"#8c77b1","#584b7d");oval(x-22,y-27,23,26,"#e8c5c5","#987c9e");glow(x-22,y-27,36,"#ffdc9d77");paw(x-22,y-27,1.1,"#ffeed0");poly([[x-31,y+2],[x+4,y+2],[x-4,y+36],[x-59,y+36]],"#b9a0d0","#745e9b");for(let i=0;i<3;i++)line(x-27+i*10,y+9,x-38+i*13,y+29,"#836ca8",3);for(let xx of [x+12,x+76,x+184])wheel(xx,350,24);for(let i=0;i<5;i++){let a=(clock*.5+i*.21)%1;oval(x-17-a*56,y-102-a*69,12+a*14,8+a*9,"#d6c9e040");}}
  if(q.stage==="exit"||q.stage==="done"){rect(70,floor,890,45,4,"#ad90b2","#776087");line(75,floor+2,955,floor+2,"#c4d3bc",7);for(let i=0;i<12;i++)flower(90+i*75,floor-4,.7);glow(817,258,85,"#ffe3b078");rect(777,196,80,114,24,"#ba99ca","#78659f");rect(788,208,58,102,19,"#ffe4b8","#d2ad95");paw(817,251,1.2,"#c293a2");txt("E · Salir",817,184,14,"#fff1d6",true);}
  else {train();cart();
- let k=q.stage==="fight"?1:Math.max(0,1-q.age/1.6);if(k>0){let {x,y}=worldModule.trainBoss(q);c.save();c.translate(x,y);c.scale(k,k);c.globalAlpha=k;glow(0,0,112,"#abebff45");let z=grad(-80,-100,90,100,[[0,"#e0f8ff"],[.5,"#9fd9ef"],[1,"#85abd9"]]);
+ let k=q.stage==="fight"?1:Math.max(0,1-q.age/1.6);if(k>0){let {x,y}=worldModule.trainBoss(q);c.save();c.translate(x,y);c.scale(k,k);c.globalAlpha=k;glow(0,0,112,q.phase===2?"#eea2f466":"#abebff45");let z=grad(-80,-100,90,100,q.phase===2?[[0,"#f4dfff"],[.5,"#c4a0ed"],[1,"#8f83ce"]]:[[0,"#e0f8ff"],[.5,"#9fd9ef"],[1,"#85abd9"]]);
  c.beginPath();c.moveTo(-73,0);c.bezierCurveTo(-100,-75,-43,-110,14,-88);c.bezierCurveTo(90,-90,95,-142,67,-142);c.bezierCurveTo(134,-146,126,-48,70,-15);c.bezierCurveTo(132,61,59,99,2,76);c.bezierCurveTo(-66,110,-105,48,-73,0);c.closePath();c.fillStyle=z;c.fill();c.strokeStyle="#e0f7ff";c.lineWidth=3;c.stroke();
  let hand=q.warning>0?20*Math.sin(clock*18):0;c.save();c.translate(-94-hand,40);oval(0,0,23,24,z,"#d6f4ff");for(let i=0;i<4;i++)oval(-14+i*10,-18,7,15,z,"#d6f4ff");c.restore();
  poly([[-52,-28],[-12,-7],[-20,12],[-42,6]],"#526b9d");poly([[18,-8],[51,-29],[44,8],[23,14]],"#526b9d");oval(-56,27,10,6,"#e7addd");oval(50,27,10,6,"#e7addd");c.beginPath();c.moveTo(-46,22);c.quadraticCurveTo(0,79,46,22);c.quadraticCurveTo(3,42,-46,22);c.closePath();c.fillStyle="#fff7f1";c.fill();c.strokeStyle="#5a6a9f";c.lineWidth=2;c.stroke();for(let i=-2;i<=2;i++)line(i*12,34-Math.abs(i)*2,i*10,49-Math.abs(i)*4,"#a69bc9",1.4);
  c.save();c.translate(0,-86);c.rotate(.13);rect(-39,-51,78,53,8,"#8072b6","#e0c9e9");rect(-43,-10,86,12,4,"#dfa2d0","#af7fae");oval(0,3,55,9,"#a28ac7","#e8d5f0");paw(0,-30,1.05,"#eac1d7");c.restore();poly([[-3,64],[-27,51],[-27,79],[0,70],[27,79],[27,51],[3,64]],"#e4a3c9","#a16eaf");oval(0,66,7,7,"#f3c0db");oval(0,84,11,12,"#f6d17e","#b38a68");paw(0,84,.5,"#be966a");c.restore();}
  }
- for(let a of q.orbs){glow(a.x,a.y,24,"#abeaff88");oval(a.x,a.y,15,15,"#c6f1f7","#688ebf");oval(a.x,a.y,8,8,"#fff0b0");star(a.x,a.y,5,"#b6a1cd");}
+ for(let a of q.orbs){glow(a.x,a.y,24,a.phase===2?"#f0a6ff99":"#abeaff88");oval(a.x,a.y,15,15,a.phase===2?"#e0c1f8":"#c6f1f7",a.phase===2?"#9670bf":"#688ebf");oval(a.x,a.y,8,8,"#fff0b0");star(a.x,a.y,5,"#b6a1cd");}
  for(let a of q.shots){glow(a.x,a.y,14,"#ffd1ed99");star(a.x,a.y,8,"#ffe6af");}
- if(q.stage==="fight"&&q.warning>0){txt("!",630,186,27,"#ffe3a7",true);txt(q.low?"¡Saltá!":"Ataque alto",600,212,12,"#fff1d4",true);}
+ if(q.stage==="fight"&&q.warning>0){txt("!",630,186,27,"#ffe3a7",true);txt(q.pattern==="double"?"¡Doble ataque!":q.pattern==="mixed"?"¡Ataque combinado!":q.low?"¡Saltá!":"Ataque alto",600,212,12,"#fff1d4",true);}
  if(q.stage==="key"&&q.age>=1.7){let x=265,y=264+Math.sin(clock*3)*4;glow(x,y,48,"#ffdf9dbb");c.save();c.translate(x,y);c.rotate(-.5);poly([[-13,-7],[-12,-26],[-3,-19],[4,-19],[12,-26],[13,-7]],"#ffdc8b","#b48a52");oval(0,-7,13,12,"#ffd174","#b48a52");oval(0,-7,5,5,"#fff0c9","#b48a52");rect(-4,4,8,29,2,"#f4bc62","#b48a52");rect(3,18,11,6,2,"#ffd67f","#b48a52");rect(3,27,8,6,2,"#ffd67f","#b48a52");c.restore();star(x+27,y-17,6);txt("E · Recoger llave",265,205,14,"#fff1d4",true);}
  c.save();c.translate(r.x,r.y);c.scale(r.face||1,1);if(q.immune>0&&Math.floor(clock*14)%2)c.globalAlpha=.45;
  path(z=>{z.moveTo(-15,-11);z.quadraticCurveTo(-40,-6,-31,-23)},skin.mark,8);oval(0,-12,17,13,skin.fur,"#756383");oval(-9,-3,8,4.5,skin.fur,"#756383");oval(9,-3,8,4.5,skin.fur,"#756383");poly([[-23,-30],[-20,-57],[-7,-43],[7,-43],[20,-57],[23,-30]],skin.mark,"#756383");poly([[-17,-45],[-17,-51],[-9,-43]],"#edb2d0");poly([[17,-45],[17,-51],[9,-43]],"#edb2d0");oval(0,-28,23,19,skin.fur,"#756383");oval(-11,-41,9,5,skin.mark);oval(11,-41,9,5,skin.mark);oval(-8,-29,3,5,"#4a415f");oval(8,-29,3,5,"#4a415f");oval(-15,-21,4.5,3,"#eeaccb");oval(15,-21,4.5,3,"#eeaccb");txt("ω",0,-17,12,"#a46d85");oval(0,-8,4,4,"#f1cb7e","#b38a59");c.restore();
  rect(10,10,330,31,8,"#e9d9f1ed","#b7a0c9");txt("Nivel 3 · El tren de las almas perdidas",175,31,15,"#614d7d",true);rect(794,10,156,31,8,"#e9d9f1ed","#b7a0c9");txt("♥ "+p.hp+"/"+p.maxHp,872,31,20,"#c478a8",true);
- if(q.stage==="fight"){rect(583,48,335,13,6,"#494066","#a699c8");rect(586,51,329*q.hp/8,7,3,"#c3a1de");txt("Fantasma guardián",750,82,13,"#f6e7ff",true);}
+ if(q.stage==="fight"){rect(583,48,335,13,6,"#494066","#a699c8");rect(586,51,329*q.hp/q.maxHP,7,3,q.phase===2?"#e9a0d4":"#c3a1de");txt(q.phase===2?"Fantasma guardián · Fase 2":"Fantasma guardián · Fase 1",750,82,13,"#f6e7ff",true);}
  rect(10,48,278,25,6,"#44375eea","#aa97c4");txt("← → Mover · ↑ Saltar · X Disparar · E",149,65,11,"#fff0e8",true);
  rect(134,401,692,30,8,"#44375eea","#aa97c4");txt(q.message,480,421,14,"#fff0e8",true);
  return;
